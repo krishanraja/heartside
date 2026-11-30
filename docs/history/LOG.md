@@ -4,6 +4,11 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-11-30
+
+- stamped at `c18616a`: no product commit since; as_of re-stamped. Audit: the 15 Nov n8n timer bullet (superseded by the 17 Nov entry in NOW.md) rolled here, and the Open Generative AI line reworded as decided. The North Star check (2026-11-17, 13 days old) is carried forward unchanged: only a session that re-reads the North Star can re-date it, and the steward never writes `holds`.
+- rolled from NOW.md: n8n reached 8,000 of its 10,000 monthly executions on 14 Nov, mostly from the four order workflows polling every 10 to 30 minutes. Until the 6 Dec reset they run slower: send and note every 4 h, printed card every 6 h, mark fulfilled every 12 h. Their alert windows are widened so each email still goes once. Buddy's admission cleanup runs every 3 h and its webhook is unchanged. Seven background Mindmake workflows are paused until 6 Dec. (2026-11-15)
+
 ## 2026-11-27
 
 - stamped at `c18616a`: only a canon sync landed since `6acbff0`, so no product claim changed; head and as_of re-stamped. The North Star check line (2026-11-17, 10 days old against a limit of 7) is carried forward unchanged and the audit finding stays open: only a session that re-reads the North Star can re-date it, and the steward never writes `holds`.

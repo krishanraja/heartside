@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-11-27
+as_of: 2026-11-30
 head: c18616a
 lifecycle: live
 production_url: https://heartside.io
@@ -50,8 +50,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 - n8n is held under its 10,000 monthly cap until the 6 Dec reset. Since 18 Nov the order workflows run every 6 h (send, note) and daily (card, mark fulfilled), and two more Mindmake agents are paused. n8n/README.md now says Buddy and every webhook are tested through n8n's test URL, a manual run or the offline checks, never the live webhooks, because each live call spends the cap. (2026-11-17)
 - merged to main in pull request #153 on 2026-11-16, not yet pushed to the live theme: a social landing at any gift's page with ?view=social and ?hook=, cart attributes that carry utm_* to the order, the Example badges removed sitewide, and "What people say" switched off pending verified permission (docs/evidence/2026-11-16-social-landing.md). (2026-11-16)
 - merged to main in pull request #153 on 2026-11-16, not yet pushed to the live theme: the first gift's page shows the painting the moment it is ready, at the next question's boundary, and the note's questions follow it; the tick and Add to cart wait for them (Ruling, Krish, 2026-11-16). Landing to painting is 7 taps when the painting is back by the end of the studio, 7 plus the answers given when it lands mid-questions, and 15 as before when it lands after the note (docs/evidence/2026-11-16-social-landing.md, section 4). (2026-11-16)
-- Open Generative AI (a front end over the Muapi.ai reseller) was evaluated for the painter on 15 Nov and nothing was installed. Teeinblue already offers GPT, Flux Kontext and Gemini per photo layer, an outside painter breaks the automated print path, and Muapi's terms give no retention promise for uploaded photos (docs/evidence/2026-11-15-open-generative-ai-evaluation.md). (2026-11-15)
-- n8n reached 8,000 of its 10,000 monthly executions on 14 Nov, mostly from the four order workflows polling every 10 to 30 minutes. Until the 6 Dec reset they run slower: send and note every 4 h, printed card every 6 h, mark fulfilled every 12 h. Their alert windows are widened so each email still goes once. Buddy's admission cleanup runs every 3 h and its webhook is unchanged. Seven background Mindmake workflows are paused until 6 Dec. (2026-11-15)
+- The Open-Generative-AI tool (a front end over the Muapi.ai reseller) was evaluated for the painter on 15 Nov and nothing was installed. Teeinblue already offers GPT, Flux Kontext and Gemini per photo layer, an outside painter breaks the automated print path, and Muapi's terms give no retention promise for uploaded photos (docs/evidence/2026-11-15-open-generative-ai-evaluation.md). Decided and closed. (2026-11-15)
 - the dachshund carrying a heart letter (design/brand-v5/) is the favicon at every size and, through the theme push's new `logo` input, the top-left header icon (heartside-icon-dachshund.png in Shopify Files, 44 px, 36 on phones, rounded corners). (2026-11-10)
 
 ## What changed recently
