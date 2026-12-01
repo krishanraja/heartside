@@ -4,6 +4,12 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-01
+
+- reconciled at `ee834f1`: only a North Star number commit landed since `c18616a` (U5, $0 against $3,178); head and as_of re-stamped. Two undated-open bullets rolled here (the 15 Nov n8n timers are superseded by the 18 Nov line above them) and the two pull request #153 bullets now say that no theme push is recorded as of 2026-12-01. The North Star check line (2026-11-17) is carried forward unchanged: only a session that re-reads the North Star can re-date it.
+- rolled from NOW.md: Open Generative AI (a front end over the Muapi.ai reseller) was evaluated for the painter on 15 Nov and nothing was installed. Teeinblue already offers GPT, Flux Kontext and Gemini per photo layer, an outside painter breaks the automated print path, and Muapi's terms give no retention promise for uploaded photos (docs/evidence/2026-11-15-open-generative-ai-evaluation.md). (2026-11-15)
+- rolled from NOW.md: n8n reached 8,000 of its 10,000 monthly executions on 14 Nov, mostly from the four order workflows polling every 10 to 30 minutes. Until the 6 Dec reset they run slower: send and note every 4 h, printed card every 6 h, mark fulfilled every 12 h. Their alert windows are widened so each email still goes once. Buddy's admission cleanup runs every 3 h and its webhook is unchanged. Seven background Mindmake workflows are paused until 6 Dec. (2026-11-15)
+
 ## 2026-11-27
 
 - stamped at `c18616a`: only a canon sync landed since `6acbff0`, so no product claim changed; head and as_of re-stamped. The North Star check line (2026-11-17, 10 days old against a limit of 7) is carried forward unchanged and the audit finding stays open: only a session that re-reads the North Star can re-date it, and the steward never writes `holds`.
