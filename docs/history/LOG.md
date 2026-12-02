@@ -201,3 +201,7 @@ describes current behaviour; NOW.md and the state doc do.
 
 - reconciled at `6710125`: first NOW.md, written by hand at enrolment in the docs steward fleet.
 - archived: `docs/archive/` is this repository's existing archive directory and stays where it is; its index is `docs/archive/README.md`. It holds `AD-BRIEF.md`, `ADMIN-RUN-2026-10-04.md`, `CLAUDE-CODE-PROMPT-2026-10-05.md`, `CLAUDE-CODE-PROMPT-2026-10-05b.md`, `COWORK-PROMPT-2026-10-05-ALL.md`, `COWORK-PROMPT-2026-10-05.md`, `COWORK-PROMPT-2026-10-06-AUDIT-FIXES.md`, `HANDOFF-2026-10-04.md`, `SHOPIFY-BROWSER-PROMPT.md` and `STORE-STATE.md`.
+
+## 2026-12-02
+
+- reconciled at `ee834f1`: re-stamped `as_of`; dated the n8n cap line in "Where it is right now" so it no longer reads as undated and open. The North Star check line (2026-11-17) is left for a session to re-date, since the steward never writes `holds`.
