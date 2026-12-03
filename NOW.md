@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-01
+as_of: 2026-12-03
 head: ee834f1
 lifecycle: live
 production_url: https://heartside.io
@@ -47,7 +47,7 @@ The three current core products are active in Shopify: illustrated mug ($45), un
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
-- n8n is held under its 10,000 monthly cap until the 6 Dec reset. Since 18 Nov the order workflows run every 6 h (send, note) and daily (card, mark fulfilled), and two more Mindmake agents are paused. n8n/README.md now says Buddy and every webhook are tested through n8n's test URL, a manual run or the offline checks, never the live webhooks, because each live call spends the cap. (2026-11-17)
+- n8n is held under its 10,000 monthly cap until the 6 Dec reset. Since 18 Nov the order workflows run every 6 h (send, note) and daily (card, mark fulfilled), and two more Mindmake agents are paused. n8n/README.md now says Buddy and every webhook are tested through n8n's test URL, a manual run or the offline checks, never the live webhooks, because each live call spends the cap. No record of the reset or of any change to that cap exists in this repository as of 2026-12-03. (2026-11-17)
 - merged to main in pull request #153 on 2026-11-16; no push to the live theme is recorded as of 2026-12-01: a social landing at any gift's page with ?view=social and ?hook=, cart attributes that carry utm_* to the order, the Example badges removed sitewide, and "What people say" switched off pending verified permission (docs/evidence/2026-11-16-social-landing.md). (2026-11-16)
 - merged to main in pull request #153 on 2026-11-16; no push to the live theme is recorded as of 2026-12-01: the first gift's page shows the painting the moment it is ready, at the next question's boundary, and the note's questions follow it; the tick and Add to cart wait for them (Ruling, Krish, 2026-11-16). Landing to painting is 7 taps when the painting is back by the end of the studio, 7 plus the answers given when it lands mid-questions, and 15 as before when it lands after the note (docs/evidence/2026-11-16-social-landing.md, section 4). (2026-11-16)
 - the dachshund carrying a heart letter (design/brand-v5/) is the favicon at every size and, through the theme push's new `logo` input, the top-left header icon (heartside-icon-dachshund.png in Shopify Files, 44 px, 36 on phones, rounded corners). (2026-11-10)
