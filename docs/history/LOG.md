@@ -4,6 +4,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-05
+
+- stamped at `ee834f1`: no product commits since 2026-12-01; NOW.md re-dated. The n8n cap bullet and its Next line now say the run count since 18 Nov is unrecorded, so the old dated claim is no longer presented as current.
+
 ## 2026-12-01
 
 - reconciled at `ee834f1`: only a North Star number commit landed since `c18616a` (U5, $0 against $3,178); head and as_of re-stamped. Two undated-open bullets rolled here (the 15 Nov n8n timers are superseded by the 18 Nov line above them) and the two pull request #153 bullets now say that no theme push is recorded as of 2026-12-01. The North Star check line (2026-11-17) is carried forward unchanged: only a session that re-reads the North Star can re-date it.
