@@ -4,6 +4,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-09
+
+- stamped at `ee834f1`: no product commits since 2026-12-01; NOW.md re-dated. The North Star check line (2026-11-17, holds) is left as written, since only a session that re-read the North Star can re-date it.
+
 ## 2026-12-05
 
 - stamped at `ee834f1`: no product commits since 2026-12-01; NOW.md re-dated. The n8n cap bullet and its Next line now say the run count since 18 Nov is unrecorded, so the old dated claim is no longer presented as current.
