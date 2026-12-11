@@ -541,7 +541,7 @@ html.hs2-js .hs2-anim-float { animation: hs2-float 6s ease-in-out infinite; }
 .hs2-phone.is-playing .hs2-phone__bars i.is-on::after { animation: hs2-fill var(--leak-s, 4.5s) linear both; }
 .hs2-phone__who { display: flex; align-items: center; gap: 8px; padding: 8px 10px 10px; color: var(--cream); font-size: 12px; min-width: 0; }
 .hs2-phone__who img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; border: 2px solid var(--blush); }
-.hs2-phone__who span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hs2-phone__who span { overflow-wrap: anywhere; }
 .hs2-phone__screen { position: relative; border-radius: calc(var(--pw) * 0.09); overflow: hidden; aspect-ratio: 9 / 16; background: var(--paper); }
 .hs2-phone__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity 0.25s ease; }
 .hs2-phone__canvas.is-swapping { opacity: 0.35; }
@@ -612,7 +612,7 @@ html.hs2-js .hs2-anim-float { animation: hs2-float 6s ease-in-out infinite; }
   .hs2-carousel-nav button { width: 34px; height: 34px; }
   .hs2-closure { padding-top: 8px; }
   .hs2-benefits__sub { display: none; }
-  .hs2-card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hs2-card p { overflow-wrap: anywhere; }
   .hs2-phone { --pw: 108px; }
   .hs2-leak__head p { font-size: 13px; line-height: 1.45; }
 }
@@ -742,15 +742,25 @@ html.hs2-js .hs2-signoff.is-in .hs2-signoff__paw svg { --r: -8deg; animation: hs
 /* the live preview's own thumbnail: shown only once Teeinblue's preview is on the page */
 .hs2-product__thumb-preview { display: none !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink); font-size: 12px; font-weight: 700; }
 .hs2-product__media[data-tib="on"] .hs2-product__thumb-preview { display: inline-flex !important; }
-/* one picture at a time: Teeinblue's preview, or the photo picked below it. The preview
-   keeps its width while hidden, because Teeinblue sizes its slider from it. */
+/* One picture at a time, in one box (27 Oct). The live preview and the product photo share one
+   grid cell, so the stage is as tall as the taller of the two and never changes height when the
+   shopper switches between them or between thumbnails. The one not on show is hidden with
+   visibility, so Teeinblue still sizes its slider from it. Photos sit whole on paper (contain),
+   never cropped to a different shape than the preview, and hs2.js swaps a photo only once the new
+   one has decoded, so the box is never blank. */
 .hs2-product__media { position: relative; }
-.hs2-product__media[data-tib="on"]:not([data-show="photo"]) .hs2-product__main { display: none; }
-.hs2-product__media[data-tib="on"][data-show="photo"] .hs2-product__tib { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; pointer-events: none; }
+.hs2-product__stage { display: grid; grid-template: "stage" auto / minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: #FFFDF9; }
+.hs2-product__stage > * { grid-area: stage; min-width: 0; }
+.hs2-product__stage .hs2-product__main img { aspect-ratio: var(--hs2-ratio, 1); object-fit: contain; background: #FFFDF9; transition: opacity .2s ease; }
+.hs2-product__stage .hs2-product__main img.is-swapping { opacity: .6; }
+.hs2-product__media[data-tib="on"]:not([data-show="photo"]) .hs2-product__main { visibility: hidden; pointer-events: none; }
+.hs2-product__media[data-tib="on"][data-show="photo"] .hs2-product__tib { visibility: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .hs2-product__stage .hs2-product__main img { transition: none; } }
 @media (max-width: 899px) {
-  .hs2-product__thumbs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; margin: 0 -20px; padding: 0 20px 2px; }
-  .hs2-product__thumbs::-webkit-scrollbar { display: none; }
-  .hs2-product__thumbs button { width: 64px; height: 64px; border-radius: 10px; }
+  /* every thumbnail on the page, wrapping in rows: no sideways scroll on a phone */
+  .hs2-product__thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
+  .hs2-product__thumbs button { width: auto; height: auto; aspect-ratio: 1; border-radius: 10px; }
+  .hs2-product__thumbs button[hidden] { display: none; }
 }
 .hs2-product__poster { padding: 26px 18px 34px; }
 .hs2-product__info { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
@@ -966,3 +976,512 @@ html.hs2-tib-folded .tee-btn-wrapper--personalize { display: none !important; }
 .hs2-next__x { flex: 0 0 auto; width: 36px; height: 36px; border: 0; background: transparent; color: #fbf6f1; font-size: 22px; line-height: 1; cursor: pointer; opacity: 0.7; }
 html.hs2-has-next .tee-btn-wrapper--personalize { display: none !important; }
 .hs2-next-inline { display: block; margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: #fbf6f1; color: #121010; font-weight: 700; text-decoration: none; text-align: center; border: 1.5px solid #121010; }
+
+/* ======================================================= the gift view (product.gift, v3)
+   One screen, no scroll, on every device (Krish, 21 Oct: "radical simplicity of the UI and UX
+   on all devices"). The page reads: the gift as it will print, its name and price, who it is
+   from and to, the color, the dog's photo, Add to cart. Teeinblue's word fields stay on the
+   page (they make the print file) but live behind "Change a word", which turns the details
+   column into a panel that scrolls on its own. hs2.js giftFit sizes the screen to the window,
+   the preview to the room left, and zooms the details down if they still don't fit. */
+html:has(#buy[data-hs2-v3]):not(.hs2-v3-editing), html:has(#buy[data-hs2-v3]):not(.hs2-v3-editing) body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html:has(#buy[data-hs2-v3]) .shopify-section-group-footer-group { display: none !important; }
+#buy[data-hs2-v3] { height: var(--hs2-v3-h, calc(100svh - var(--hs2-clear, 72px))); padding: 10px 16px 12px; gap: 12px; flex-wrap: nowrap; flex-direction: column; align-items: stretch; overflow: hidden; }
+#buy[data-hs2-v3] .hs2-product__media { flex: 1 1 0; min-height: 0; position: relative; top: auto; align-items: center; justify-content: center; gap: 0; }
+#buy[data-hs2-v3] .hs2-product__thumbs { display: none !important; }
+#buy[data-hs2-v3] .hs2-product__media { overflow: hidden; }
+#buy[data-hs2-v3] .hs2-product__example { display: none; position: absolute; z-index: 2; top: 8px; left: 8px; max-width: calc(100% - 16px); padding: 6px 9px; border-radius: 8px; background: rgba(18, 16, 16, .88); color: #fff; font: 600 12px/1.3 "HS DM Sans", "DM Sans", system-ui, sans-serif; }
+#buy[data-hs2-v3] [data-hs2-media][data-hs2-sample] .hs2-product__example { display: block; }
+#buy[data-hs2-v3] .hs2-product__tib, #buy[data-hs2-v3] .hs2-product__main { width: 100%; flex: none; margin: 0 auto; }
+#buy[data-hs2-v3] .hs2-product__media[data-tib="on"] .hs2-product__tib { background: transparent; }
+/* scaled down (giftFit), the preview keeps the width Teeinblue laid its slider out at */
+#buy[data-hs2-v3] .hs2-product__tib[style*="zoom"] { width: max-content; }
+@media (min-width: 900px) { #buy[data-hs2-v3] .hs2-product__tib, #buy[data-hs2-v3] .hs2-product__main { width: min(100%, 640px); } }
+#buy[data-hs2-v3] .hs2-product__info { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; align-items: baseline; }
+#buy[data-hs2-v3] .hs2-product__info > * { grid-column: 1 / -1; min-width: 0; }
+#buy[data-hs2-v3] .hs2-product__info > h1 { grid-column: 1; grid-row: 1; font-size: 26px; line-height: 1.1; margin: 0; }
+#buy[data-hs2-v3] .hs2-product__price { font-size: 24px; line-height: 1.1; }
+#buy[data-hs2-v3] .hs2-product__ship { grid-column: 1 / -1; }
+#buy[data-hs2-v3] .hs2-product__info > h1 + div { display: contents; }
+#buy[data-hs2-v3] .hs2-product__price { grid-column: 2; grid-row: 1; text-align: right; }
+#buy[data-hs2-v3] .hs2-product__ship { font-size: 14px; margin-top: -4px; }
+#buy[data-hs2-v3] .hs2-product__when { display: none !important; }
+/* who it's from, with "Change a word" */
+#buy[data-hs2-v3] .hs2-answers { background: transparent; border: 0; border-radius: 0; padding: 0; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+#buy[data-hs2-v3] .hs2-answers__top { order: 2; flex: none; }
+#buy[data-hs2-v3] .hs2-answers__title, #buy[data-hs2-v3] .hs2-answers__status, #buy[data-hs2-v3] .hs2-answers__note { display: none !important; }
+#buy[data-hs2-v3] .hs2-answers__who { order: 1; margin: 0; font-size: 16px; }
+#buy[data-hs2-v3] .hs2-answers__edit { background: transparent; border: 0; padding: 0 2px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); cursor: pointer; }
+/* Teeinblue: color as a row of round swatches, the photo as one row, no Preview or quantity */
+#buy[data-hs2-v3] .tee-option__title, #buy[data-hs2-v3] .tee-form-header { display: none !important; }
+#buy[data-hs2-v3] .tee-btn--recustomize { background: transparent !important; color: var(--ink) !important; text-decoration: underline; text-underline-offset: 3px; padding: 0 4px !important; min-height: 44px; font-size: 14px !important; }
+#buy[data-hs2-v3] .tee-option-inner { display: flex !important; flex-wrap: nowrap !important; gap: 10px !important; margin: 0 !important; }
+#buy[data-hs2-v3] .tee-radio { flex: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+#buy[data-hs2-v3] .tee-radio .tee-radio-label { width: 40px !important; height: 40px !important; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; border: 0 !important; background: transparent !important; justify-content: center !important; font-size: 0 !important; }
+#buy[data-hs2-v3] .tee-radio .tee-radio-label span { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; }
+#buy[data-hs2-v3] .tee-radio[data-hs2-swatch] .tee-radio-label::before { width: 30px; height: 30px; }
+#buy[data-hs2-v3] .tee-radio.active .tee-radio-label, #buy[data-hs2-v3] .tee-radio:has(input:checked) .tee-radio-label { box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--ink) !important; border: 0 !important; background: transparent !important; }
+#buy[data-hs2-v3] .tee-variants { margin: 0 !important; padding: 0 !important; }
+#buy[data-hs2-v3] .tee-customization-wrapper { display: flex !important; flex-direction: column; gap: 12px; }
+#buy[data-hs2-v3] .tee-field { margin-bottom: 12px !important; }
+#buy[data-hs2-v3] .tee-field--photo { margin: 0 !important; }
+#buy[data-hs2-v3] .tee-field--photo .tee-field__header { display: none !important; }
+#buy[data-hs2-v3] .tee-field--photo .tee-photo { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 12px !important; }
+#buy[data-hs2-v3] .tee-field--photo .tee-photo-head { width: 56px !important; height: 56px !important; min-height: 0 !important; flex: none !important; overflow: hidden !important; border-radius: 12px !important; }
+#buy[data-hs2-v3] .tee-field--photo .tee-photo-head * { max-width: 100% !important; max-height: 100% !important; }
+#buy[data-hs2-v3] .tee-field--photo .tee-photo-placeholder { width: 56px !important; height: 56px !important; min-height: 0 !important; padding: 0 !important; }
+#buy[data-hs2-v3] .tee-field--photo .tee-photo-action { display: flex !important; align-items: center; gap: 10px; margin: 0 !important; padding: 0 !important; }
+#buy[data-hs2-v3] .tee-form-action:has(.tee-btn--preview), #buy[data-hs2-v3] .tee-quantity { display: none !important; }
+#buy[data-hs2-v3] .tee-form-actions { padding: 0 !important; margin: 0 !important; }
+#buy[data-hs2-v3] [data-hs2-proof-wait] { margin: 6px 0 0; color: var(--ink); font-size: 12px; line-height: 1.35; text-align: center; }
+#buy[data-hs2-v3] .tee-form-atc-wrapper { margin: 0 !important; }
+#buy[data-hs2-v3] .hs2-product__fine { font-size: 12.5px; line-height: 1.4; text-align: center; color: var(--muted); display: block; padding: 0; margin: -4px 0 0; border: 0; }
+#buy[data-hs2-v3] .hs2-product__fine > div { display: inline; }
+#buy[data-hs2-v3] .hs2-product__fine > div + div::before { content: " "; }
+#buy[data-hs2-v3] .hs2-product__legal { display: block !important; margin-top: 2px; font-size: 11.5px; }
+#buy[data-hs2-v3] .hs2-product__legal a { color: inherit; }
+#buy[data-hs2-v3] form { gap: 0; }
+/* "Change a word": the details become a panel that scrolls on its own; Done closes it */
+html.hs2-v3-editing #buy[data-hs2-v3] .hs2-product__media { display: none; }
+html.hs2-v3-editing #buy[data-hs2-v3] .hs2-product__info { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; zoom: 1 !important; align-content: start; padding-bottom: 12px; }
+html.hs2-v3-editing #buy[data-hs2-v3] .hs2-answers { position: sticky; top: 0; z-index: 2; background: var(--cream); }
+html.hs2-v3-editing #buy[data-hs2-v3] .tee-field { display: none !important; }
+html.hs2-v3-editing #buy[data-hs2-v3] .tee-field.hs2-v3-active { display: block !important; }
+html.hs2-v3-direct #buy[data-hs2-v3] .tee-field:not(.tee-field--photo) { display: none !important; }
+html.hs2-v3-direct #buy[data-hs2-v3] .tee-field.hs2-v3-active { display: block !important; }
+.hs2-gift-edit-nav { display: none; }
+html.hs2-v3-editing #buy[data-hs2-v3] .hs2-gift-edit-nav, html.hs2-v3-direct #buy[data-hs2-v3] .hs2-gift-edit-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 14px; font-size: 13px; font-weight: 600; }
+.hs2-gift-edit-nav button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.hs2-gift-edit-nav button:disabled { opacity: .35; cursor: default; }
+.hs2-gift-edit-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 899px) {
+  html:has(#buy[data-hs2-v3]) [id$="__hs2_memo"] { display: none !important; }
+}
+@media (min-width: 900px) {
+  #buy[data-hs2-v3] { flex-direction: row; align-items: stretch; gap: 56px; padding: 16px 40px 20px; max-width: 1200px; }
+  #buy[data-hs2-v3] .hs2-product__media { flex: 1 1 0; height: 100%; }
+  #buy[data-hs2-v3] .hs2-product__info { flex: 0 0 480px; align-self: center; max-height: 100%; }
+  #buy[data-hs2-v3] .hs2-product__info > h1 { font-size: 36px; }
+  #buy[data-hs2-v3] .hs2-product__price { font-size: 30px; }
+  html.hs2-v3-editing #buy[data-hs2-v3] .hs2-product__media { display: flex; }
+  html.hs2-v3-editing #buy[data-hs2-v3] .hs2-product__info { flex: 0 0 440px; height: 100%; align-self: stretch; }
+}
+/* The isolated artwork preview has a place as well as a name. Keep both readable. */
+#buy[data-hs2-city-art-preview] .hs2-answers { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+#buy[data-hs2-city-art-preview] .hs2-answers__who { grid-column: 1; grid-row: 1; }
+#buy[data-hs2-city-art-preview] .hs2-answers__top { grid-column: 2; grid-row: 1; }
+#buy[data-hs2-city-art-preview] .hs2-answers > p:has([data-hs2-artwork-city]) { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 14px; }
+#buy[data-hs2-city-art-preview] [data-hs2-artwork-status] { grid-column: 1 / -1; grid-row: 3; margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+#buy[data-hs2-city-art-preview] .hs2-answers__photo { grid-column: 1 / -1; grid-row: 4; }
+#buy[data-hs2-city-art-preview] [data-hs2-artwork-source] { grid-column: 1 / -1; grid-row: 4; width: fit-content; font-size: 14px; min-height: 44px; display: flex; align-items: center; text-decoration: underline; }
+#buy[data-hs2-city-art-preview] [data-hs2-artwork-source][hidden] { display: none; }
+/* Frame finishes need names. Mug color dots cannot represent wood or white reliably. */
+#buy[data-hs2-city-art-preview] .tee-radio .tee-radio-label { width: auto !important; height: auto !important; min-height: 44px !important; padding: 8px 14px !important; border: 1px solid var(--ink) !important; border-radius: 8px !important; font-size: 14px !important; }
+#buy[data-hs2-city-art-preview] .tee-radio .tee-radio-label span { position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip: auto !important; }
+#buy[data-hs2-city-art-preview] .tee-radio .tee-radio-label::before { display: none !important; }
+#buy[data-hs2-city-art-preview] .tee-radio.active .tee-radio-label, #buy[data-hs2-city-art-preview] .tee-radio:has(input:checked) .tee-radio-label { box-shadow: none !important; background: var(--ink) !important; color: var(--cream) !important; }
+#buy[data-hs2-city-art-preview] #teeAtcButton:disabled { opacity: .55; cursor: not-allowed; }
+#buy[data-hs2-city-art-preview] [data-hs2-art-personality],
+#buy[data-hs2-city-art-preview] .tee-field--photo { display: none !important; }
+#buy[data-hs2-blanket-art-preview] [data-hs2-tib-edit] { display: none !important; }
+#buy[data-hs2-blanket-purchase] [data-hs2-art-personality],
+#buy[data-hs2-blanket-purchase] [data-hs2-handoff] { display: none !important; }
+#buy[data-hs2-blanket-purchase] .hs2-product__placement-note { margin: 0; padding: 12px 16px; font-size: 13px; line-height: 1.4; }
+.hs-art-choices { font: inherit; margin-block: 8px; }
+.hs-art-choices summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.hs-art-choices label { display: block; font-size: 13px; margin-block: 8px; }
+.hs-art-choices select { display: block; width: 100%; min-height: 44px; font: inherit; background: #fffdf9; color: #121010; border: 1px solid #9a8b80; border-radius: 8px; padding: 8px; }
+.hs-art-choices p { font-size: 12px; line-height: 1.4; margin-block: 8px; }
+/* Draft review: readable controls and substantial art, without the live one-screen zoom. */
+html:has(#buy[data-hs2-city-art-preview]), body:has(#buy[data-hs2-city-art-preview]) { height: auto !important; overflow: auto !important; }
+#buy[data-hs2-city-art-preview] { height: auto !important; min-height: calc(100svh - 60px); overflow: visible !important; }
+#buy[data-hs2-city-art-preview] .hs2-product__info { max-height: none; zoom: 1 !important; }
+#buy[data-hs2-city-art-preview] .hs2-product__media { min-height: 300px; height: 42svh; flex: none; }
+.hs-art-draft-status { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.hs-art-wrap-reference { margin: 0; width: 100%; align-self: center; }
+.hs-art-wrap-reference img { display: block; width: 100%; height: auto; }
+.hs-art-wrap-reference figcaption { margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+#buy[data-hs2-mug-art-preview] #tee-artwork-form,
+#buy[data-hs2-mug-art-preview] [data-hs2-tib-edit] { display: none !important; }
+@media (min-width: 900px) {
+  #buy[data-hs2-city-art-preview] .hs2-product__media { flex: 1 1 0; height: 75svh; }
+  #buy[data-hs2-city-art-preview] .hs-art-wrap-reference { flex: 1 1 0; min-width: 0; }
+  #buy[data-hs2-city-art-preview] .hs2-product__info { flex: 0 0 360px; }
+}
+/* Catalog shortcuts must not submit bare variants before Teeinblue personalizes them. */
+product-card quick-add-component form,
+product-card quick-add-component button { display: none !important; }
+
+/* The shared native controller owns these machine-readable fields. */
+#buy[data-hs2-artwork-kind] [data-hs2-art-personality],
+#buy[data-hs2-artwork-kind] [data-hs2-handoff] { display:none!important; }
+
+/* ---- The photo step (28 Oct, Krish's Android phone). Start of the photo block. ----
+   hs2.js photoNote, openPhotoPicker, updateBlanketPurchaseStatus; snippets/hs-native-artwork.liquid.
+   .hs-photo-check   the fallback box, used only while Teeinblue has not drawn its photo field
+   .hs-photo-note    every photo outcome, under the journey card's photo button, in the choice card
+                     and right after Teeinblue's photo field ([data-hs2-photo-inline])
+   .hs-photo-choice  the photo the buyer gave Buddy, as one choice: use it, or a different photo
+   #buy.hs2-photo-choice .tee-field--photo  Teeinblue's empty uploader while that card shows. It is
+                     clip-hidden, never display:none: iOS ignores click() on a display:none file
+                     input, and "Use a different photo" opens the picker with click() in the same tap. */
+.hs-photo-check, .hs-photo-note { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; background: #FFFDF9; box-shadow: 0 0 0 1px #E2D4C8; }
+.hs-photo-check[hidden], .hs-photo-note[hidden], .hs-photo-note button[hidden] { display: none; }
+.hs-photo-check p, .hs-photo-note p { margin: 0; font-size: 15px; line-height: 1.45; color: #3E322D; text-wrap: pretty; }
+.hs-photo-check button, .hs-photo-note button { align-self: flex-start; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #121010; background: transparent; color: #121010; font: inherit; font-weight: 600; cursor: pointer; }
+.hs-photo-note { margin: 8px 0 12px; }
+.hs-journey .hs-photo-note { margin: 0; }
+.hs-photo-choice .hs-photo-note { margin: 0; padding: 0; box-shadow: none; background: none; }
+.hs-photo-choice { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 16px; padding: 12px 14px; border-radius: 16px; background: #FFFDF9; box-shadow: 0 0 0 1px #E2D4C8; }
+.hs-photo-choice[hidden] { display: none; }
+.hs-photo-choice__img { flex: none; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: #F3EEE8; }
+.hs-photo-choice__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.hs-photo-choice__ask { margin: 0; font-weight: 700; font-size: 16px; line-height: 1.3; color: #121010; text-wrap: balance; }
+.hs-photo-choice__hint { margin: -4px 0 0; font-size: 13.5px; line-height: 1.4; color: #5A4A44; text-wrap: pretty; }
+.hs-photo-choice__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hs-photo-choice__use, .hs-photo-choice__other { min-height: 48px; padding: 0 16px; border-radius: 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.hs-photo-choice__use { border: 0; background: #121010; color: #FBF6F1; }
+.hs-photo-choice__use:disabled { background: #CFC4BB; cursor: default; }
+.hs-photo-choice__other { border: 1.5px solid #121010; background: transparent; color: #121010; }
+.hs-photo-choice__use:focus-visible, .hs-photo-choice__other:focus-visible { outline: 3px solid #A8284E; outline-offset: 2px; }
+@media (max-width: 480px) { .hs-photo-choice__actions > button { flex: 1 1 100%; } }
+#buy.hs2-photo-choice .tee-field--photo { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
+/* ---- End of the photo block. ---- */
+
+/* The product page as the chat's last step (snippets/hs-journey, hs2.js journeyCard): Buddy's
+   bar, the card of what carries over with its Change links, and a direct visit's offer */
+.hs-journey { display: flex; flex-direction: column; gap: 12px; }
+.hs-journey__bar { display: flex; align-items: center; gap: 10px; }
+.hs-journey__buddy { width: 52px; flex: none; }
+.hs-journey__line { margin: 0; font-family: var(--serif, "HS Fraunces", Georgia, serif); font-weight: 650; font-size: 20px; line-height: 1.2; }
+.hs-journey__intro { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 18px; background: #FFFDF9; box-shadow: 0 0 0 1px #E2D4C8; }
+.hs-journey__intro[hidden], .hs-journey__card[hidden] { display: none; }
+.hs-journey__intro p { margin: 0; font-size: 16px; line-height: 1.45; }
+.hs-journey .hs-journey__go, .hs-journey .hs-journey__go:visited { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 14px; background: #121010; color: #FBF6F1; font-weight: 600; font-size: 17px; text-decoration: none; }
+.hs-journey__here { min-height: 44px; border: 0; background: none; color: #5A4A44; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hs-journey__card { display: flex; flex-direction: column; border-radius: 18px; background: #FFFDF9; box-shadow: 0 0 0 1px #E2D4C8; padding: 4px 16px; }
+.hs-journey__row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px dashed #E2D4C8; font-size: 15px; line-height: 1.4; }
+.hs-journey__row:first-child { border-top: 0; }
+.hs-journey__k { font-family: "HS Courier Prime", "Courier New", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8A4A2B; }
+.hs-journey__note { font-family: "HS Courier Prime", "Courier New", monospace; }
+.hs-journey__v em { font-family: "HS Fraunces", Georgia, serif; color: #8A4A2B; }
+.hs-journey__row a { font-size: 14px; color: #121010; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+.hs-journey__warn { margin: 0; padding: 0 0 10px; font-size: 13.5px; color: #5A4A44; }
+@media (max-width: 420px) { .hs-journey__row { grid-template-columns: minmax(0, 1fr) auto; } .hs-journey__k { grid-column: 1 / -1; } }
+.hs-journey button.hs-journey__photo { width: 100%; margin: 6px 0 12px; border: 0; font-family: inherit; cursor: pointer; }
+/* a direct visit on a phone: Buddy's offer and its button fit in the first screen */
+@media (max-width: 600px) {
+  .hs-journey { gap: 8px; }
+  .hs-journey__intro { gap: 8px; padding: 12px 14px; }
+  .hs-journey__intro p { font-size: 15px; line-height: 1.4; }
+  .hs-journey__line { font-size: 18px; }
+}
+
+/* one redo per gift, in the cart (hs2.js redoOffers) */
+.hs2-redo { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 14px; line-height: 1.4; }
+.hs2-redo a { color: #121010; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+.hs2-redo span, .hs2-redo p { margin: 0; color: #5A4A44; font-size: 13px; }
+.hs2-redo__remove { align-self: flex-start; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #121010; background: transparent; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Artist's touch, on a personalised cart line (hs2.js artistTouch) */
+.hs2-artist { margin-top: 8px; font-size: 14px; line-height: 1.4; }
+.hs2-artist > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; text-wrap: pretty; }
+.hs2-artist p { margin: 6px 0; color: #5A4A44; font-size: 13px; }
+.hs2-artist label { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; font-weight: 600; }
+.hs2-artist textarea, .hs2-artist select { font: inherit; padding: 8px 10px; border: 1.5px solid #E2D4C8; border-radius: 12px; background: #fff; }
+.hs2-artist__photo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.hs2-artist [data-hs2-artist-add] { min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: #121010; color: #FBF6F1; font: inherit; font-weight: 600; cursor: pointer; }
+.hs2-artist [data-hs2-artist-add]:disabled { background: #CFC4BB; }
+
+/* ======================================================== Heartside's cart (28 Oct)
+   cart-products.liquid and hs2.js, on the cart page and in the drawer.
+   1. Phone lines (A19): below 600px of cart, the design beside a wide text column (title, price,
+      options), the controls across the card, then the offers across the card. The drawer keeps
+      Helio's own drawer grid; the offers there take the text column and the price column.
+   2. An Artist's touch sits right under its gift, indented and smaller, showing the gift's design
+      with a brush (A9b).
+   3. An uploaded photo is a 48px picture and "View photo" (A9e).
+   4. Places kept from first paint, so nothing moves Check out when it arrives: the Artist's touch
+      offer (its slot) and the bundle line (the first line of each tax note).
+   5. Form controls that fit their column and never zoom on an iPhone (16px), selects with a drawn
+      arrow, and file pickers that name the photo (N1; the product page's toy and collar box too).
+   The element prefix (cart-items-component) puts these above the snippet's own stylesheet. */
+@container cart-items (max-width: 599px) {
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) {
+    grid-template-columns: clamp(4.5rem, 26cqi, 6.5rem) minmax(0, 1fr);
+    column-gap: 14px; /* the design never touches its title, whatever the theme's own gap */
+    grid-template-rows: repeat(4, min-content) 1fr;
+    grid-template-areas: 'media info' 'media price' 'media variants' 'media unit' 'media .' 'quantity quantity' 'error error' 'card card' 'redo redo' 'artist artist';
+  }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__details { display: contents; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__product-info { grid-area: info; min-width: 0; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__variants-wrapper { grid-area: variants; min-width: 0; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__variants-wrapper:empty { display: none; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__unit-price-wrapper { grid-area: unit; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__price { grid-area: price; min-width: 0; width: auto; text-align: start; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__quantity { grid-area: quantity; width: 100%; margin-block-start: 12px; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__quantity-controls { width: 100%; flex-wrap: wrap; row-gap: 4px; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__remove { margin-inline-start: auto; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__details > .hs2-redo { grid-area: redo; min-width: 0; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__details > :is(.hs2-artist-slot, .hs2-artist, .hs2-artist__orphan) { grid-area: artist; min-width: 0; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__details > .hs2-card-slot { grid-area: card; min-width: 0; }
+}
+/* wider carts (28 Oct, Recording 2: the offers wrapped in a narrow column of an 820px card, the rest of it
+   empty): the design, then one text column with the price at its right, the options, the controls, and
+   the offers across the text and price columns */
+@container cart-items (min-width: 600px) {
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) {
+    grid-template-columns: clamp(5rem, 15cqi, 7.5rem) minmax(0, 1fr) minmax(var(--cart-item-price-width, 6rem), auto);
+    column-gap: 20px;
+    grid-template-rows: repeat(8, min-content) 1fr;
+    grid-template-areas: 'media info price' 'media variants variants' 'media unit unit' 'media quantity quantity' 'media error error' 'media card card' 'media redo redo' 'media artist artist' 'media . .';
+  }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__details { display: contents; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__product-info { grid-area: info; min-width: 0; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__variants-wrapper { grid-area: variants; min-width: 0; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__variants-wrapper:empty { display: none; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__unit-price-wrapper { grid-area: unit; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__price { grid-area: price; min-height: 0; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__quantity { grid-area: quantity; margin-block-start: 12px; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__error { grid-area: error; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__details > .hs2-redo { grid-area: redo; min-width: 0; max-width: 40rem; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__details > :is(.hs2-artist-slot, .hs2-artist, .hs2-artist__orphan) { grid-area: artist; min-width: 0; max-width: 40rem; }
+  cart-items-component .cart-items__table-row:not(.cart-items__table-row--full-width-variants) .cart-items__details > .hs2-card-slot { grid-area: card; min-width: 0; max-width: 40rem; }
+}
+cart-items-component .cart-items__table-row--full-width-variants .cart-items__details > :is(.hs2-redo, .hs2-artist-slot, .hs2-artist, .hs2-artist__orphan) { grid-column: 2 / -1; min-width: 0; }
+
+/* 2. the Artist's touch line, under its gift */
+cart-items-component .cart-items tbody > .cart-items__table-row.hs2-addon-line {
+  margin-inline-start: clamp(16px, 7cqi, 48px); margin-block-start: -4px; padding: 12px;
+  background: #FBF6F1; border-radius: 18px; box-shadow: 0 0 0 1px #E2D4C8;
+}
+@container cart-items (min-width: 600px) {
+  cart-items-component .cart-items__table-row.hs2-addon-line:not(.cart-items__table-row--full-width-variants) { grid-template-columns: clamp(3rem, 8cqi, 4.5rem) minmax(0, 1fr) minmax(var(--cart-item-price-width, 6rem), auto); }
+}
+@container cart-items (max-width: 599px) {
+  cart-items-component .cart-items__table-row.hs2-addon-line:not(.cart-items__table-row--full-width-variants) { grid-template-columns: clamp(3rem, 15cqi, 4.5rem) minmax(0, 1fr); }
+}
+cart-items-component .cart-items__table-row.hs2-addon-line.cart-items__table-row--full-width-variants { grid-template-columns: clamp(2.5rem, 10cqi, 4rem) minmax(0, 1fr) auto; }
+cart-items-component .hs2-addon-line .cart-items__title { font-size: 15px; }
+.hs2-addon-for { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: #5A4A44; }
+.cart-items__media-container .hs2-cart-addon-badge { position: absolute; right: 4px; bottom: 4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #121010; color: #FBF6F1; box-shadow: 0 0 0 2px #FFFDF9; pointer-events: none; }
+
+/* 3. an uploaded photo */
+.cart-items__property a.hs2-cart-upload { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; vertical-align: middle; color: #121010; text-decoration: underline; text-underline-offset: 3px; }
+.hs2-cart-upload__img { flex: none; width: 48px; height: 48px; object-fit: cover; border-radius: 8px; background: #F3EEE8; }
+
+/* 4. kept places: the slot is the collapsed offer's height (its 8px margin and 44px summary) */
+.hs2-artist-slot { margin-top: 8px; min-height: 44px; }
+.hs2-artist-slot > .hs2-artist { margin-top: 0; }
+html:has([data-hs-bundle-live]) .cart-totals__tax-note:not([data-hs2-bundle-say=""]) { flex-wrap: wrap; }
+html:has([data-hs-bundle-live]) .cart-totals__tax-note:not([data-hs2-bundle-say=""])::before {
+  content: attr(data-hs2-bundle-say); display: block; flex: 0 0 100%; grid-column: 1 / -1; box-sizing: border-box; width: 100%;
+  min-height: 40px; margin: 0 0 8px; font: 600 14px/20px "HS DM Sans", "DM Sans", system-ui, sans-serif; color: #8A4A2B; text-align: start; text-wrap: balance;
+}
+
+/* 5. controls */
+.hs2-artist :is(select, textarea), .hs-extras :is(select, textarea, input[type="text"]) { box-sizing: border-box; max-width: 100%; min-width: 0; font-size: 16px; }
+.hs2-artist textarea { width: 100%; }
+:is(.hs2-artist, .hs-extras) :is(.hs2-artist__photo, .hs-extras__photo) select {
+  -webkit-appearance: none; appearance: none; min-height: 44px; padding: 8px 36px 8px 12px; border: 1.5px solid #E2D4C8; border-radius: 12px; color: #121010;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23121010' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px;
+}
+:is(.hs2-artist, .hs-extras) label.hs-file { display: inline-flex; flex-direction: row; gap: 0; margin: 0; font-size: 15px; color: #121010; }
+.hs-file { position: relative; display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; min-width: 0; min-height: 44px; padding: 0 14px; border: 1.5px dashed #B9ADA4; border-radius: 12px; background: #fff; color: #121010; font-size: 15px; font-weight: 600; cursor: pointer; overflow: hidden; }
+.hs-file input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+.hs-file__text { min-width: 0; overflow-wrap: anywhere; pointer-events: none; }
+.hs-file:focus-within { outline: 3px solid #A8284E; outline-offset: 2px; }
+.hs-file:hover { border-color: #121010; }
+
+/* "Example" on every product photo (the live "Your design" layer has none) */
+/* .hs2-product__main is already position: relative */
+.hs2-product__tag { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(18, 16, 16, .82); color: #fff; font: 700 11px/1.4 "HS DM Sans", "DM Sans", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+/* the same tag over the live preview while it shows Teeinblue's sample dog: a grid item on the stage,
+   above the preview, until the buyer's painting is in it (29 Oct) */
+.hs2-product__tag--preview { display: none; position: relative; top: auto; left: auto; z-index: 3; align-self: start; justify-self: start; margin: 10px; }
+.hs2-product__media[data-tib="on"][data-hs2-sample-dog]:not([data-show="photo"]) .hs2-product__tag--preview { display: block; }
+/* The painting, then the finished design with its review right under it (hs-native-artwork.liquid,
+   hs2.js artStage; Krish, 28 Oct: the wait "looks broken", the tickbox sat above the picture). */
+.hs-art { margin: 6px 0 18px; padding: 14px; border-radius: 24px; background: #FFFDF9; box-shadow: 0 16px 28px -18px rgba(30, 23, 20, 0.55), 0 0 0 1px #EFE6DD; }
+.hs-art[hidden], .hs-art [hidden] { display: none !important; }
+.hs-art__canvas { position: relative; aspect-ratio: var(--hs-art-ratio, 5 / 6); width: min(100%, calc(62vh * var(--hs-art-r, 0.8333))); margin: 0 auto; border-radius: 16px; overflow: hidden; background: #F3EEE8; isolation: isolate; }
+.hs-art__wash { position: absolute; inset: 0; }
+.hs-art__wash i { position: absolute; inset: -35%; border-radius: 50%; filter: blur(26px); opacity: 0.6; animation: hs-art-wash 9s ease-in-out infinite alternate; }
+.hs-art__wash i:nth-child(1) { background: radial-gradient(circle at 30% 30%, #F0C0C0, transparent 58%); }
+.hs-art__wash i:nth-child(2) { background: radial-gradient(circle at 70% 62%, #C9A048, transparent 52%); opacity: 0.45; animation-duration: 11s; animation-delay: -3s; }
+.hs-art__wash i:nth-child(3) { background: radial-gradient(circle at 42% 82%, #A8284E, transparent 46%); opacity: 0.28; animation-duration: 13s; animation-delay: -6s; }
+@keyframes hs-art-wash { from { transform: translate(-6%, -4%) rotate(0deg) scale(1); } to { transform: translate(6%, 5%) rotate(28deg) scale(1.12); } }
+.hs-art__photo { position: absolute; top: 14%; left: 14%; width: 72%; height: 72%; object-fit: cover; border-radius: 50%; mix-blend-mode: multiply; animation: hs-art-sketch 3.2s ease-in-out infinite alternate; }
+@keyframes hs-art-sketch { from { opacity: 0.3; filter: grayscale(1) contrast(1.35) blur(1.5px); } to { opacity: 0.62; filter: grayscale(0.5) contrast(1.1) blur(0); } }
+.hs-art__brush { position: absolute; left: 50%; top: 50%; margin: -28px 0 0 -28px; filter: drop-shadow(0 6px 8px rgba(30, 23, 20, 0.25)); animation: hs-art-brush 4.6s ease-in-out infinite; }
+@keyframes hs-art-brush { 0%, 100% { transform: translate(-70%, -40%) rotate(-12deg); } 25% { transform: translate(40%, -75%) rotate(8deg); } 50% { transform: translate(70%, 30%) rotate(-6deg); } 75% { transform: translate(-50%, 70%) rotate(10deg); } }
+.hs-art__result { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #F3EEE8; }
+.hs-art[data-state="done"] .hs-art__wash, .hs-art[data-state="done"] .hs-art__photo, .hs-art[data-state="done"] .hs-art__brush { display: none; }
+.hs-art.is-new .hs-art__result { animation: hs-art-reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes hs-art-reveal { from { clip-path: circle(0% at 50% 50%); transform: scale(1.04); } to { clip-path: circle(75% at 50% 50%); transform: scale(1); } }
+.hs-art__title { margin: 14px 0 2px; font-family: "HS Fraunces", Fraunces, Georgia, serif; font-size: 22px; line-height: 1.2; color: #121010; outline: none; }
+.hs-art__line { margin: 0 0 12px; min-height: 1.45em; font-size: 15px; line-height: 1.45; color: #3E322D; }
+.hs-art__bar { height: 6px; border-radius: 999px; background: #E2D4C8; overflow: hidden; }
+.hs-art__bar span { display: block; width: 38%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #A8284E, #C9A048); animation: hs-art-sweep 1.8s ease-in-out infinite; }
+@keyframes hs-art-sweep { from { transform: translateX(-100%); } to { transform: translateX(265%); } }
+.hs-art__elapsed { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: #3E322D; font-variant-numeric: tabular-nums; }
+.hs-art__note, .hs-art__redo { margin: 10px 0 0; font-size: 13.5px; line-height: 1.45; color: #5A4A44; }
+.hs-art__full { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: #121010; text-decoration: underline; text-underline-offset: 3px; }
+.hs-art__accept { position: relative; display: flex; gap: 12px; align-items: flex-start; margin: 6px 0 4px; padding: 14px 16px; border: 2px solid #121010; border-radius: 14px; background: #fff; font-size: 15px; line-height: 1.45; color: #3E322D; cursor: pointer; }
+.hs-art__accept strong { display: block; margin-bottom: 2px; font-size: 17px; color: #121010; }
+.hs-art__accept input { position: absolute; top: 14px; left: 16px; width: 28px; height: 28px; margin: 0; opacity: 0; cursor: pointer; }
+.hs-art__box { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid #121010; border-radius: 8px; background: #fff; transition: background 0.15s; }
+.hs-art__accept input:checked + .hs-art__box { background: #121010; }
+.hs-art__accept input:checked + .hs-art__box::after { content: ""; width: 7px; height: 13px; margin-top: -3px; border: solid #FBF6F1; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.hs-art__accept input:focus-visible + .hs-art__box { outline: 3px solid #A8284E; outline-offset: 2px; }
+.hs-art__accept:has(input:checked) { background: #F6EFE6; }
+.hs-art__accept.is-nudged { animation: hs-art-nudge 0.9s ease; }
+@keyframes hs-art-nudge { 0%, 100% { transform: none; box-shadow: none; } 20% { transform: translateX(-5px); box-shadow: 0 0 0 4px rgba(168, 40, 78, 0.35); } 40% { transform: translateX(5px); box-shadow: 0 0 0 4px rgba(168, 40, 78, 0.35); } 60% { transform: translateX(-2px); } }
+[data-hs2-artwork-status]:empty { display: none; }
+/* the journey card already says who it is from and to; the old answers card repeated it */
+.hs2-product__info:has(.hs-journey:not([hidden])) [data-hs2-answers] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hs-art__wash i, .hs-art__photo, .hs-art.is-new .hs-art__result, .hs-art__accept.is-nudged { animation: none; }
+  .hs-art__brush { display: none; }
+  .hs-art__photo { opacity: 0.5; filter: grayscale(1); }
+  .hs-art__bar span { animation: none; width: 100%; opacity: 0.55; }
+}
+/* Their toy or collar (hs-native-artwork.liquid, hs2.js bindExtras) */
+.hs-extras { margin: 4px 0 16px; padding: 14px 16px; border-radius: 16px; background: #FFFDF9; box-shadow: 0 0 0 1px #E2D4C8; }
+.hs-extras[hidden], .hs-extras [hidden] { display: none !important; }
+.hs-extras__title { margin: 0; font-weight: 700; font-size: 16px; color: #121010; }
+.hs-extras__hint { margin: 2px 0 10px; font-size: 13.5px; color: #5A4A44; }
+.hs-extras__fields { display: grid; gap: 10px; }
+@media (min-width: 560px) { .hs-extras__fields { grid-template-columns: 1fr 1fr; } }
+.hs-extras label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: #3E322D; }
+.hs-extras input[type="text"], .hs-extras textarea, .hs-extras select { min-height: 44px; padding: 8px 12px; border: 1.5px solid #E2D4C8; border-radius: 12px; background: #fff; font: inherit; font-size: 16px; font-weight: 400; color: #121010; }
+.hs-extras input[type="text"]:focus-visible, .hs-extras textarea:focus-visible, .hs-extras select:focus-visible { outline: 3px solid #A8284E; outline-offset: 1px; border-color: #121010; }
+/* what the chat already said, as one line with Change (hs2.js bindExtras) */
+.hs-extras__said { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0; font-size: 15px; line-height: 1.45; color: #3E322D; }
+.hs-extras__said strong { color: #121010; }
+.hs-extras__change, .hs-extras__remove { min-height: 44px; padding: 0 14px; border: 1.5px solid #121010; border-radius: 12px; background: transparent; color: #121010; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.hs-extras__ask + .hs-extras__artist, .hs-extras__said + .hs-extras__ask + .hs-extras__artist { margin-top: 14px; }
+.hs-extras__artist { margin-top: 12px; font-size: 14px; }
+/* the Artist's touch: a choice with its price and its 5 days, then "Added. Remove" */
+.hs-extras__add { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1.5px solid #121010; border-radius: 14px; background: #fff; color: #121010; font: inherit; font-size: 16px; font-weight: 600; text-align: start; cursor: pointer; }
+.hs-extras__add:hover, .hs-extras__change:hover, .hs-extras__remove:hover { background: #F6EFE6; }
+.hs-extras__artist p.hs-extras__sub { margin: 6px 0 0; text-wrap: pretty; }
+.hs-extras__artist p.hs-extras__added { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #121010; }
+.hs-extras__artist p { margin: 6px 0; font-size: 13.5px; line-height: 1.45; color: #5A4A44; text-wrap: pretty; }
+.hs-extras__artist label { margin: 8px 0; }
+.hs-extras__photo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.hs-extras__status:empty { display: none; }
+/* the printed Christmas card offer (hs-native-artwork.liquid, hs2.js bindCard) */
+.hs-card-offer { margin: 4px 0 16px; padding: 14px 16px; border-radius: 16px; background: #FFFDF9; box-shadow: 0 0 0 1px #E2D4C8; font-size: 14px; }
+.hs-card-offer[hidden], .hs-card-offer [hidden] { display: none !important; }
+.hs-card-offer p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: #5A4A44; text-wrap: pretty; }
+.hs-card-offer p.hs-card-offer__added { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #121010; }
+.hs-card-offer__status:empty { display: none; }
+.hs2-card-slot:empty { display: none; }
+/* the printed card offer in the cart, across the row under its gift (Krish, 2 Nov: its own class,
+   one line for the button, nothing cut off) */
+.hs2-cardoffer { margin-top: 12px; }
+.hs2-cardoffer button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px solid #121010; border-radius: 12px; background: #fff; color: #121010; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-align: start; white-space: nowrap; }
+.hs2-cardoffer button span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.hs2-cardoffer button b { font-weight: 600; color: #A8284E; }
+.hs2-cardoffer button svg { flex: none; color: #A8284E; }
+.hs2-cardoffer button:hover { background: #F6EFE6; }
+.hs2-cardoffer button:disabled { opacity: .6; cursor: progress; }
+.hs2-cardoffer p { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: #5A4A44; text-wrap: pretty; }
+.hs2-cardoffer p:empty { display: none; }
+/* the card's own picture in the cart: the painting in its gold-ruled mount, a 4 x 6 card */
+.hs2-cartcard { position: absolute; top: 7%; left: 50%; transform: translateX(-50%); display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 86%; min-height: 0; width: auto; aspect-ratio: 2 / 3; overflow: hidden; margin: 0; padding: 9% 9% 6%; border-radius: 4px; background: #FBF6F1; box-shadow: 0 0 0 1px #E8DCD3, 0 4px 10px rgba(30,23,20,.12); box-sizing: border-box; }
+.hs2-cartcard__mount { display: block; padding: 5%; background: #fff; box-shadow: 0 0 0 1px #B08A45; min-height: 0; overflow: hidden; }
+.hs2-cartcard__art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 22% 50%; }
+.hs2-cartcard__cap { margin-top: 6%; font: 600 clamp(7px, 1.6cqi, 9px)/1 "HS Courier Prime", "Courier New", monospace; letter-spacing: .12em; text-transform: uppercase; color: #B08A45; text-align: center; white-space: nowrap; }
+.cart-items__media-container:has(.hs2-cartcard) { position: relative; background: #F3EEE8; overflow: hidden; }
+/* every gift's picture opens larger (Krish, 2 Nov) */
+[data-hs2-zoom] { cursor: zoom-in; }
+.hs2-zoom { width: min(92vw, 560px); max-height: 90vh; padding: 0; border: 0; border-radius: 18px; background: #FBF6F1; box-shadow: 0 30px 80px rgba(18,16,16,.45); overflow: visible; }
+.hs2-zoom::backdrop { background: rgba(18,16,16,.6); }
+.hs2-zoom > img { display: block; width: 100%; height: auto; max-height: 86vh; object-fit: contain; border-radius: 18px; background: #F3EEE8; }
+.hs2-zoom__close { position: absolute; top: -14px; right: -10px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #121010; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+/* the real card (pages/card), front and inside, as Printful prints it (6 Nov) */
+.hs2-zoom__cardpage { display: block; width: 100%; height: min(82vh, 760px); border: 0; border-radius: 18px; background: #FBF6F1; }
+.hs2-zoom__card { padding: 8% 10%; }
+.hs2-zoom__card { display: block; }
+.hs2-zoom__card .hs2-cartcard__mount { aspect-ratio: 4 / 5; padding: 4%; }
+.hs2-zoom__card .hs2-cartcard__cap { display: block; margin-top: 18px; font: 600 13px/1 "HS Courier Prime", "Courier New", monospace; letter-spacing: .16em; text-transform: uppercase; color: #B08A45; text-align: center; }
+/* the cart reads in the font system (option A, 2 Nov): gift names in Fraunces, and no word left alone
+   on a line (Krish, 2 Nov: "Mug", "envelope" and "you choose" each took a line of their own) */
+cart-items-component .cart-items__title { font-family: "HS Fraunces", "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+cart-items-component :is(.cart-items__properties dd, .hs2-redo span, .hs2-redo p, .hs2-artist__orphan, .hs2-addon-for) { text-wrap: balance; }
+/* the gallery while Teeinblue paints: the same wash over the still-empty preview, and the dog's name */
+.hs2-product__stage.hs-painting::before { content: ""; grid-area: stage; z-index: 5; background: radial-gradient(circle at 30% 30%, rgba(240, 192, 192, 0.9), transparent 55%), radial-gradient(circle at 70% 65%, rgba(201, 160, 72, 0.55), transparent 50%), radial-gradient(circle at 40% 85%, rgba(168, 40, 78, 0.3), transparent 45%), #F3EEE8; background-size: 160% 160%; animation: hs-stage-wash 8s ease-in-out infinite alternate; }
+.hs2-product__stage.hs-painting::after { content: attr(data-hs-painting); grid-area: stage; z-index: 6; align-self: center; justify-self: center; padding: 12px 22px; border-radius: 999px; background: rgba(255, 253, 249, 0.92); box-shadow: 0 10px 24px -14px rgba(30, 23, 20, 0.6); font-family: "HS Fraunces", Fraunces, Georgia, serif; font-size: 20px; color: #121010; animation: hs-stage-breathe 2.6s ease-in-out infinite; }
+@keyframes hs-stage-wash { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+@keyframes hs-stage-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .hs2-product__stage.hs-painting::before, .hs2-product__stage.hs-painting::after { animation: none; } }
+/* a personalised design is one gift (cart-products.liquid) */
+.hs2-one-per { margin: 0; font-size: 13px; color: #5A4A44; white-space: nowrap; }
+/* its plus is served off (inert); Helio's selector can turn disabled back on, so it is dimmed here whatever its state */
+.cart-items__quantity-controls [name="plus"][data-hs2-one-per] { opacity: .4; cursor: default; }
+/* the gift page adds one of each design; Teeinblue's quantity box would only promise more (hs2.js withHsProps) */
+#buy[data-hs2-artwork-kind] .tee-form-actions .tee-quantity, #buy[data-hs2-blanket-purchase] .tee-form-actions .tee-quantity { display: none !important; }
+
+/* ========================================== Teeinblue's chrome on the gift pages (28 Oct, wp1b)
+   The native mug, portrait and blanket pages (#buy[data-hs2-artwork-kind], #buy[data-hs2-blanket-purchase])
+   are not the v3 gift view, so the polish above that is scoped to #buy[data-hs2-v3] never reached them.
+   Krish's stills S15 to S21 and the four order recordings: Teeinblue's fixed Personalize bar covered
+   the journey card and the review, its Preview and "PERSONALIZE" header doubled our own preview, and
+   its upload count and green "added to cart" line talked over ours. hs2.js tibChrome relabels the
+   words; these rules put the rest away. Kept separate from the photo block. */
+html:has(#buy[data-hs2-artwork-kind], #buy[data-hs2-blanket-purchase]) .tee-btn-wrapper--personalize { display: none !important; }
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) .tee-form-action:has(.tee-btn--preview),
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) .tee-btn--preview,
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) .tee-form-header,
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) [data-hs2-tib-hide],
+/* Teeinblue's agreement box, once hs2.js syncTibAgreement has recognised it: our one tick answers it */
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) .tee-checkbox-wrapper[data-hs2-tib-agreement] { display: none !important; }
+/* the crop dialog stays on the screen at phone width (its width and left are set inline in px) */
+.vm--container .vm--modal { left: 0 !important; right: 0 !important; margin-left: auto !important; margin-right: auto !important; max-width: calc(100vw - 16px) !important; box-sizing: border-box; }
+.vm--container .tee-dialog-image-cropper, .vm--container .tee-dialog-image-cropper :is(img, canvas) { max-width: 100% !important; height: auto; }
+/* Teeinblue's slider arrows sat on the mug's handle, halfway up: they keep their side and go to the
+   bottom corners, small and on cream. The arrows' own class names are not in our capture
+   (fixtures/teeinblue-classes.json), so they are found by place: a button directly in the stage or slider. */
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) .hs2-product__tib :is(.tee-gallery__stage, .tee-slider, .tee-slider__inner) > button {
+  top: auto !important; bottom: 10px !important; transform: none !important; width: 36px !important; height: 36px !important; min-height: 0 !important;
+  padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: rgba(255, 253, 249, 0.92) !important; color: #121010 !important;
+  box-shadow: 0 4px 10px -6px rgba(30, 23, 20, 0.6) !important; opacity: 1;
+}
+/* our thumbnail strip: one row that shares the width, scrolling only past six, so a sixth photo is
+   never alone on a second row (28 Oct, the mug page at 360 and 1280) */
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) .hs2-product__thumbs { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(48px, 76px); gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) .hs2-product__thumbs button { width: auto; height: auto; aspect-ratio: 1; }
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) .hs2-product__thumbs button[hidden] { display: none; }
+/* the bottom bar (gift list, redo) never covers the last of the page */
+html.hs2-has-next #buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+/* every word about an add, right under Teeinblue's Add to cart (hs2.js checkoutImageStatus) */
+.hs2-add-note { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: #121010; text-align: center; text-wrap: pretty; }
+.hs2-add-note[hidden] { display: none; }
+/* the portrait's signature, under its Dog's name field (hs2.js portraitSignLine) */
+.hs2-sign-line { margin: -10px 0 16px; font-size: 14px; line-height: 1.45; color: #5A4A44; }
+.hs2-sign-line [data-hs2-sign-hint] { display: block; color: #8A4A2B; }
+.hs2-sign-line [hidden] { display: none; }
+/* Buddy's line and the gift's title never leave one word on its own line ("Let's make Mochi's / mug.",
+   "Your Dog's / Portrait") */
+.hs-journey__line, .hs2-product__info h1, .hs-art__title { text-wrap: balance; }
+.hs-journey__intro p, .hs-journey__v { text-wrap: pretty; }
+/* a redo in the cart: which line is which (hs2.js redoOffers) */
+.hs2-redo .hs2-redo__tag { font-family: "HS Courier Prime", "Courier New", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8A4A2B; }
+
+/* Gift page, live audit (30 Oct): one sans family (Krish's ruling), fields at 16px so iOS never zooms
+   on tap, the countdown's line held from the first paint so nothing moves when it fills, and the
+   reassurance beside the price. */
+.hs2-product__info h1 { font-family: var(--sans); font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.03em; }
+.hs2-product__price { font-family: var(--sans); font-weight: 700; font-size: 28px; }
+.hs2-product__when { font-family: var(--sans); font-size: 14px; letter-spacing: 0; min-height: 1.5em; }
+.hs2-product__when:empty { visibility: hidden; }
+.hs2-product__promise { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 46ch; }
+.hs-journey__line { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.3; }
+.hs-art-choices label { font-size: 14px; }
+.hs-art-choices select, #buy .tee-form-wrapper input:not([type="radio"]):not([type="checkbox"]), #buy .tee-form-wrapper select, #buy .tee-form-wrapper textarea { font-size: 16px; }
+
+/* journey mode (hs-journey-choose.css has the rest): the store header steps aside before it can paint (5 Nov) */
+html.hs-jm-on .shopify-section-group-header-group, html.hs-jm-on .header-group, html.hs-jm-on .shopify-section-group-footer-group, html.hs-jm-on .footer-group { display: none !important; }
+html.hs-jm-on body { background: #FBF7F3; }

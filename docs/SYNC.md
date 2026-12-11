@@ -1,62 +1,36 @@
-# Repo and Drive: what lives where
+# Heartside repository and brand asset sync
 
-Last synced: **15 October 2026**, by a Cowork session (V3 only, at Krish's request). Before that: 13 October 2026 ("everything in sync").
+Updated 28 October 2026. This replaces the 15 October map, which pointed Canva at retired products and an older design-system export.
 
-## The rule
+## Current sources
 
-**This GitHub repo (`krishanraja/heartside`) is canonical** for every document, the theme code, the design source and every asset it holds. The Google Drive folder **Heartside** ([link](https://drive.google.com/drive/folders/1QInHx-RNx9fXYdc0KSvTYRcuGTZHxcVh)) mirrors the brand kit for people and for Canva. It also holds a few working files that only exist in Drive (listed below).
+- [`NOW.md`](../NOW.md) is the only current release-state, price-readback and next-action record. [`SCOPE.md`](SCOPE.md) holds approved scope; [`ECONOMICS.md`](ECONOMICS.md) holds the current economics procedure. Older project documentation is in [`history/`](history/README.md), and the independent review assignments are in [`review/`](review/).
+- Live Shopify product records establish current prices, variants, descriptions and availability; the repo records the dated readback in `NOW.md`.
+- The current storefront's brand tokens are in `shopify/assets/hs-brand.css` (`--hs-*`, from the 27 October brand book), loaded first on every page; the chat's own styles are in `shopify/assets/hs3.css`; font loading is in `shopify/snippets/hs2-head.liquid`.
+- The favicon is the pink watercolor heart with a white paw (`design/brand-v4/`, built by `tools/build_favicon.py`); `heartside-favicon-heart.png` is the file for Shopify Files. The brand-v3 Buddy head stays as history.
+- `design/checkout-tiles/` (28 October) holds the pictures Shopify shows for a gift's component line at checkout and for the Artist's touch add-on, with their exact alt text. They are uploaded to Shopify, not Drive or Canva, and only after the 28 October theme is live, since only that theme hides the gift tiles from the product pages (Part 2.5 of the [CoWork prompt](review/COWORK-LIVE-ACCEPTANCE.md)).
+- `design/CANVA-SOURCES.md` is the current written Canva brand-kit handoff, except for its icon files: it predates the brand-v4 favicon, and the `favicon.svg` it names exists only in the retired brand-v3 set. Until it is updated, take icon files from `design/brand-v4/`. The matching Drive file is `Heartside/01_Identity/CANVA-BRAND-KIT-GUIDE.md`.
+- [`docs/history/BRAND-SYSTEM-PRE-REVAMP.md`](history/BRAND-SYSTEM-PRE-REVAMP.md) preserves the old October brand system. It is not the current product or social brief.
 
-Why one canonical side: two editable copies drift, and a session that reads the stale one undoes Krish's decisions.
+## Drive brand-assets layout
 
-**When something changes:**
+Read from live Drive on 9 November 2026, after Krish flattened `00_Brand-Assets` that morning. Folders are found by ID; the growth engine's [`docs/DRIVE-MAP.md`](https://github.com/krishanraja/growth-heartside/blob/main/docs/DRIVE-MAP.md) is the authoritative map and says who may write each folder.
 
-1. Change it in the repo first.
-2. Copy it to the Drive location in the table.
-3. Drive can't overwrite a file in place through the API. Upload the new copy, then move the old one into `00_Brand-Assets/05_Historical-and-Source/Superseded-<date>/`. Never delete.
-4. Update the "Last synced" line here and in Drive `START-HERE.txt`.
+| Folder under `Heartside/` | ID | Current use |
+| --- | --- | --- |
+| `00_Brand-Assets` | `19LX5N9op38Ejx1yGPjqbXX7wU1CrwKIp` | `START-HERE.txt` and `Heartside-Brand-Book.pdf` |
+| `01_Identity` | `1aNXPwYwUS7WE0qJJCOVv2V51ztV3e86l` | Current Shopify logo, favicon formats, Fraunces / DM Sans / Courier Prime font files, and the Canva guide (`CANVA-BRAND-KIT-GUIDE.md`) |
+| `02_Imagery/Product-Examples` | `1ZMucIvPsyCcI6tJ8C0BEWWnKE_JBiPDz` | The approved product artwork: six example dogs on the mug, blanket and portrait. Read its `00-READ-ME.txt` first |
+| `02_Imagery/Photos` | `1Wwm8wo3M5XavxgNPMeLYyVCQG3YQi2Vd` | Stock dog photos, not product artwork |
+| `03a_Social-Production` | `1Z2FeYx2hoBX0z8vP5jTHaGV0kBbsI9Fg` | Social creatives being iterated (was `03_Social-and-Ads`). Nothing here is approved for posting |
+| `03b_Social-Schedule` | `1AHZLgwj1nHemNJeP56fQU6iTpgIEALzZ` | Locked posts and schedules that Codex posts from (was `05_Social-Library`) |
+| `04_Decks` | `1oqA94p1gx-Yxo8xO7WJ_8ZMz-Oi6Qu5P` | Editable deck starter |
+| `09_OLD - Historical-and-Source` | `1BJkmC3-Hk6WkSl0MeQjgoWRtEcAvpmiB` | Earlier identity, Biscuit avatar, Annual Review, ornament, source scenes, legacy fonts and previous documents. Reference only; do not import into the current Canva kit |
 
-A file that is changed only in Drive is not real yet. Bring it into the repo the same day.
+Until 9 November, `01_Identity` to `04_Decks` sat inside `00_Brand-Assets`, and the historical folder was `05_OLD - Historical-and-Source`. The product examples are examples, not a customer's accepted design or a testimonial (Krish, 2 Nov: they carry no "Example" badge in a post). The existing Canva Brand Kit named **Heartside** was found, but this sync only prepares Drive assets and guidance; it does not claim that Canva's kit or templates have been updated.
 
-## Mirrored: repo is the source, Drive is the copy
+## Update rule
 
-| Repo path | Drive location (under `Heartside/`) |
-|---|---|
-| `docs/V3-GIFTS-FROM-YOUR-DOG.md` | `V3-GIFTS-FROM-YOUR-DOG.md` |
-| `docs/POSITIONING.md` | `POSITIONING.md` |
-| `docs/SYNC.md` (this file) | `SYNC.md` |
-| `design/BRAND-SYSTEM.md` | `00_Brand-Assets/01_Identity/Brand-system.md` and `00_Brand-Assets/06_Claude-Design-System/Heartside-Brand-system.md` |
-| `design/CANVA-SOURCES.md` | `00_Brand-Assets/CANVA-SOURCES.md` |
-| `assets/heartside-logo.png`, `assets/favicon-512.png`, `assets/heartside-heart-watercolor.png` | `00_Brand-Assets/01_Identity/` |
-| `tools/fonts/*.ttf` and `OFL-*.txt` | `00_Brand-Assets/01_Identity/Fonts/` |
-| `assets/photos/*` | `00_Brand-Assets/02_Imagery/Photos/` |
-| `assets/v2/*.jpg` (Biscuit and the lifestyle library) | `00_Brand-Assets/02_Imagery/Product-scenes/` |
-| `assets/v2/scenes/*` | `00_Brand-Assets/02_Imagery/Product-scenes/scenes/` |
-| `assets/hero-dachshund.png` | `00_Brand-Assets/02_Imagery/hero-dachshund.png` |
-| `design/mockups/*` | `00_Brand-Assets/03_Social-and-Ads/Product-mockups/` |
-| `design/poster-template/*` | `00_Brand-Assets/03_Social-and-Ads/Poster-template/` |
-| `assets/social-share-1200x628.png` | `00_Brand-Assets/03_Social-and-Ads/social-share-1200x628.png` and `Annual-Review/heartside-annual-review-social-share-1200x628.png` |
-| `design/share-image/heartside-share-1200x630.jpg` (live share image, v2 of 6 Oct) | `00_Brand-Assets/03_Social-and-Ads/Annual-Review/heartside-share-1200x630.jpg` |
-| `assets/heartside-avatar-biscuit-1080.jpg`, `assets/heartside-fb-cover-1640x624.jpg` | `00_Brand-Assets/03_Social-and-Ads/Profiles/` |
-| `ornament/*.png` (front, back, masks, sample) | `00_Brand-Assets/03_Social-and-Ads/Ornament-artwork/` |
+Change repository-owned text in the repo and mirror the final version to Drive. For stored raw Drive files, the connected Drive `update_file` action can replace content in place while preserving the file ID. Verify the resulting bytes/text and parent folder after any update. For current catalog facts, read Shopify again rather than copying a dated price from Drive. Keep obsolete material under `09_OLD - Historical-and-Source`; do not rename it into the active sections.
 
-## Drive-only working files (not copied into the repo)
-
-These are binary working files, edited in PowerPoint, Canva or claude.ai rather than in code. The repo records where they are instead of holding copies.
-
-| Drive location | What it is | Canonical home |
-|---|---|---|
-| `00_Brand-Assets/03_Social-and-Ads/Ad-template-editable.pptx`, `Social-post-template-editable.pptx` | Editable PowerPoint starters | Drive |
-| `00_Brand-Assets/04_Decks/Deck-starter-editable.pptx` | Editable deck starter | Drive |
-| `00_Brand-Assets/02_Imagery/founder-heart-gesture-wide.png` | Founder image | Drive |
-| `00_Brand-Assets/03_Social-and-Ads/Annual-Review/heartside-share-1200x628.jpg` | Earlier share image variant | Drive (reference only; the live one is the repo's 1200x630) |
-| The claude.ai Design canvas "Heartside: gifts from your dog" | The approved v3 phone prototype | The claude.ai artifact https://claude.ai/artifact/68cvd4wN9xLGFzkFJSughX; its source is mirrored in the repo at `design/prototype-v3/` |
-| `00_Brand-Assets/06_Claude-Design-System/` (two zips, `MIGRATE.md`, `heartside.tokens.json`) | Export of the claude.ai Design System artifact (tokens, components, previews) | The claude.ai artifact https://claude.ai/artifact/WjHjEeVf8xJCBgYzYjNcBM. Its hero sample text still reads "Now it's in writing."; update it when the site hero changes |
-| Canva folder https://www.canva.com/folder/FAHXUgmLxDM | Logo exploration and the share-graphic draft | Canva (links in `design/CANVA-SOURCES.md`) |
-
-## Repo-only (not mirrored to Drive)
-
-The rest of `docs/` (HANDOFF, V2, BRIEF, browser prompts, archive), `shopify/` theme code, `tools/`, `content/` videos (style not yet approved), `design/*.dc.html` canvas source, redesign screenshots and `docs/evidence/`. Drive points here for these.
-
-## Not covered by either
-
-Live platform settings (Shopify, Teeinblue, Printful, Meta, TikTok) live in those platforms. `POSITIONING.md` section 5 records the social profile state as of 12 Oct, and `HANDOFF.md` section 3 records the store state.
+The older sync map, including previous folder names and mirroring instructions, remains in Git history for provenance.

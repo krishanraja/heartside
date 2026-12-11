@@ -1,47 +1,69 @@
-# Biscuit's AI: two n8n webhooks
+# n8n integration source
 
-The live AI in v3 (`docs/V3-GIFTS-FROM-YOUR-DOG.md` section 5) runs on Krish's n8n, with Google Gemini through the credential **"Google Gemini(PaLM) - Heartside"**. The key stays in n8n; it never reaches the browser, this repo or a chat.
+This directory contains builders and public workflow source for typed answers, note composition and checkout artwork. [`../NOW.md`](../NOW.md) owns current release status; the independent live review checks active published definitions and actual behavior. The older two-webhook account snapshot is archived in [`../docs/history/N8N-README-2026-10.md`](../docs/history/N8N-README-2026-10.md).
 
-| Workflow | n8n id | Production URL | Call (spec 5.2) |
+Builder output in Git is not proof of the active n8n version. Regenerate deterministic public artifacts in an isolated checkout, compare the diff, and obtain sanitized active-version readback separately. Keep credentials, private endpoints and customer data outside Git and reports. Do not publish a workflow from this README.
+
+## Buddy's rules, checked after the model
+
+The typed-answer and compose workflows each pass the model's reply through an Enforce rules node before Tag, Respond and Log. Its code comes from `build.mjs` and `shared.js`. The model's reply is treated as data: Enforce keeps only what passes and otherwise falls back to the owner's own words or the page's drafts.
+
+- **No exclamation marks.** `clean()` turns a run of exclamation marks into one period in every reaction, follow-up question, chip, reply, gift line and compose reason. Beside a question mark only the question mark stays, and before a comma, semicolon or colon the exclamation mark is simply dropped. It also collapses two or more periods in a row to one period, with the next word starting a sentence ("I wait at the window. Until your car pulls in."). The single ellipsis character (…) is left as it is. A typed double exclamation mark in the middle of an answer becomes one period, and the next word starts a new sentence ("My best friend. Forever."). The draft line compose falls back to goes through the same `clean()`.
+- **No invented props (28 Oct).** `PROPS` in `shared.js` is a closed list of foods, treats, toys, household objects and places. A gift line, Buddy's reaction, a follow-up question, chip or reply, or the compose reason may name one only when the owner's own answers hold it: their typed words, the chip ids, and the fixed words each chip stands for (`CHIP_WORDS`; for example the coffee chip covers coffee, cup, mug and morning, and never food). Draft lines and the prompt never count, because a draft can carry its own invention ("You have your coffee and I wait for toast."). The one exception is the typed home follow-up: the home line it refines counts, because that line was already guarded against the owner's home answer. The dog's and the person's names never count either: a name may appear, but a dog called Biscuit or Latte grounds no cookie or espresso. When something fails:
+  - a reaction becomes empty, so the page shows no reaction;
+  - a gift line takes the next alternate. In compose it then takes the draft, if every prop in the draft is the owner's, then the page's plain line for that step, so the page still gets all four lines. In a typed answer it then takes the owner's own words, then the previous line;
+  - a chip is dropped with its line and reply, and a reply alone becomes empty;
+  - a follow-up question drops the whole follow-up, so the chat moves on to the next step.
+- **No non-answer chips.** A follow-up chip that is only Not sure, Unsure, No idea, I don't know, Don't know, IDK, Dunno, Skip, None, Nothing, N/A, Other or Something else (`NONANSWER`) is dropped with its line and reply. The page adds its own Not sure and Something else. "Not sure he cares" is a real answer and stays.
+- **No guessed pronoun (28 Oct).** The Guard keeps `he` or `she` when the buyer tapped one and sends `they` otherwise, because the chat says "they" until a pronoun is tapped. It used to turn anything that was not `he` into `she`. Both prompts tell the model to call the dog by name or by `dog.pronoun` in Buddy's words, and no prompt example uses she for the dog.
+- **A gift for the buyer (28 Oct).** When `recipient.relation` is `self` ("Me"), Buddy is talking to the person, so the reaction, follow-up question, chips, replies and compose reason say you and never the buyer's name. Enforce drops one that names them: a reaction becomes empty, a question or chip drops the follow-up, a reply becomes empty, and the reason becomes empty so the page shows its own. For anyone else it is the other way round, as before: their name, never you. Enforce drops a follow-up question, chip, reply or compose reason that says you, but it does not check the reaction, so a reaction that says you is kept. Gift lines are the dog talking to the person as you either way.
+- Names, numbers, line length, the dog's voice, worn lines, grief and profanity are checked as before.
+
+`CHIP_WORDS` follows the chip ids in `shopify/assets/hs3.js`. A new chip there needs its words here, or its draft line falls back to the plain line.
+
+## Build and test
+
+- `node n8n/build.mjs` writes `prompts.json`, `typed.js`, `compose.js`, `guard-*.js` and `enforce-*.js`. Never edit those by hand: CI rebuilds them and fails when the committed copies are stale.
+- `cd n8n && node test-rules.mjs && node test-voice.mjs` runs the rule cases offline. Both exit 1 when any case fails, so CI goes red.
+- `node n8n/lab.mjs > lab-workflow.js` refreshes `lab-cases.json` from the current prompts for the manual voice lab.
+
+## Testing never uses the live webhooks
+
+n8n Cloud counts every production run toward the workspace's 10,000 a month (Starter, resets on the 6th). When the cap is reached every workflow stops, order fulfilment included. On 17 Nov about 50 test calls to Buddy's live compose webhook used half a day's budget.
+
+- Test Buddy, the help chat and any webhook through n8n's test URL (`/webhook-test/...`, after "Listen for test event" in the editor) or a manual run. These are not counted.
+- Judge prompts with the offline checks above and the manual voice lab (`lab.mjs`), not by calling `/webhook/heartside-compose` or `/webhook/heartside-typed` from a page or a script.
+- A schedule more often than every 30 minutes needs Krish's yes. A workflow that saves no successful runs still counts each run.
+
+## 5 November: what was found
+
+**The compose writer.**
+- Published on 5 November, with the live system message hash-checked against `prompts.json`.
+- It no longer copies its own example of "but", and its tone examples now fit the 44-character printed line (`docs/evidence/2026-11-04-photo-first-journey.md`).
+
+**The typed writer.**
+- It still runs its 29 October system message.
+- Main's `typed` prompt has carried unpublished changes since at least 31 October: the comic characters, and an 80-character rule for on-screen lines while the typed output asks for 60.
+- Publish it only after testing it on its own.
+
+**Never call the webhooks from a cloud test browser.**
+- A cloud session's network proxy adds the n8n API key to every request to the n8n host.
+- n8n keeps webhook request headers in its execution log.
+- Test the writers with manual executions inside n8n instead.
+
+## Publishing the typed and compose workflows
+
+A rule change here reaches buyers only after the rebuilt workflows are published in n8n. Since 29 October a Claude Code session publishes them through the n8n connector (Ruling, Krish, 29 October: "just do it automatically, everything is set to allow in the connectors"), with the version history as the rollback. The fields that carry the rules in "Heartside: typed answer (Buddy AI)" and "Heartside: compose gift lines (Buddy AI)":
+
+- Guard `jsCode`, from `guard-typed.js` or `guard-compose.js`;
+- Enforce rules `jsCode`, from `enforce-typed.js` or `enforce-compose.js`;
+- the disabled **Voice** node's `options.systemMessage`, from the `typed` or `compose` entry in `prompts.json`. Voice never runs; every model call reads the instructions from it.
+
+Every model call has a deadline (29 October, measured in [`docs/evidence/2026-10-29-timing-report.md`](../docs/evidence/2026-10-29-timing-report.md)). The Gemini node has no timeout option, so Gemini is called through its REST API in an HTTP Request node, and a Set node ("Gemini text", "Backup text") flattens the reply to the `{ text }` Enforce reads:
+
+| Workflow | First call | Backup | Past both |
 |---|---|---|---|
-| Heartside: typed answer (Biscuit AI) | `ryyzdxv8SBm5HTjP` | `https://krishraja10101.app.n8n.cloud/webhook/heartside-typed-answer` | a "Something else" answer: reaction, line, follow-up, flags |
-| Heartside: compose gift lines (Biscuit AI) | `28WZgPmgTaY33KY3` | `https://krishraja10101.app.n8n.cloud/webhook/heartside-compose` | at the reveal, only when an answer was typed: four lines, the pick, Biscuit's reason |
+| typed | Gemini, 3 s | Gemini, 1.5 s | Enforce keeps the buyer's own words; the page gives up at 5 s |
+| compose | Claude, 6.5 s | Gemini, 3.5 s | Enforce keeps the buyer's own lines; the page waits 11 s, then still takes a late note |
 
-Both were switched on by Krish's instruction on 13 October 2026. Model: `models/gemini-3.1-flash-lite`, thinking off. Gemini is on a paid tier (Krish, 14 Oct).
-
-## How each one works
-
-Webhook (POST) > **Stamp** > **Warm?** > **Guard** > **Allowed?** > **Gemini** (or **Gemini backup**) > **Enforce rules** > **Tag** > Respond > **Log**. A refused call goes to **Refuse**.
-
-- **Speed (14 Oct, "this needs to be lightning fast").** n8n's code runner sleeps when the site is quiet, and waking it took about 1.5 s, which pushed one real call past 3 s. So the theme sends `{"warm":true}` as a chat starts and again when the buyer taps "Something else" (at most once every 45 s). **Warm?** sends it down a one-line Code node and back, with no AI and no budget used. The runner is then awake, and the phone already has its connection open (the page also preconnects to n8n), by the time the buyer presses Done. The page inks the buyer's own words the instant they press Done, and swaps in Biscuit's version when it lands. Measured warm: the server takes about 1 s (almost all Gemini), and the full round trip is 1.3 to 1.6 s.
-- **Answers start before Done.** While the buyer types, a 600 ms pause sends what they have so far. If they press Done on the same words, Biscuit's reply is usually already back (46 ms in the test, against a 1.2 s AI). Early calls spend from the same 8-call budget and stop with 3 calls left.
-- **One call on the home question, not two.** The typed-answer call returns, for each follow-up chip, the refined line and Biscuit's reply (`follow_up.lines` and `follow_up.replies`, an addition to the 5.2 shape, checked by the same rules). A chip tap is instant with no second call. A chip whose line fails the rules falls back to the second call. Only the home question asks for a follow-up, so the other answers stay short and quick. Lines say "you", never the person's name.
-- **Gemini backup:** if the first call errors (a passing error or a rate limit), one retry on the same model, inside the 3 s. Tested on 14 Oct: `gemini-2.5-flash-lite` returns "not found" on this key, `gemini-3.5-flash-lite` took 4.6 s, and `gemini-flash-lite-latest` needs its thinking time and runs out of tokens at our limit. None of them can answer in time, so a full model outage falls back to the buyer's own words.
-- **Stamp, Tag and Log (the fallback watch):** Stamp records the arrival time before any code runs. Tag adds `model` (primary, backup or none) and `ms` (arrival to answer, cold start included) to the response. After the response has gone, Log writes one row per call to the n8n data table **Heartside AI calls**: call, step, source (ai or fallback), model, ms, slow (over 2.7 s for a typed answer, which the buyer saw as a fallback, or over 5.7 s for compose), and flags. The table is in n8n under Overview > Data tables. Read the fallback rate as rows with `source = fallback` or `slow = true`, over all rows. Look again if it goes above about 1 in 10 in launch week.
-
-- **Who is who (14 Oct, from Cowork's chat test).** Biscuit talks to the buyer, and the gift speaks to the person. So only gift lines say "you"; Biscuit's reaction, follow-up question, chips, chip replies and the compose reason name the person ("Does he howl until Linda sits?", chip "Until she sits"). Enforce rules drops a follow-up whose question or any chip says you, I or my, nulls such a reply, drops a reason that says you, and rejects any gift line or alternate that names the person ("Howls until Linda sits down." falls back; "Howls until you sit down." passes). Checked live with Biscotti for Linda: questions "Does Biscotti howl for the full minute?" and "Is the sofa where Linda always sits?", lines "Howls until you sit on the sofa.", reason names Linda.
-- **Guard** (spec 5.4 guard rails): the `Origin` header must be `https://heartside.io`, `https://www.heartside.io` or `https://bnf1em-ge.myshopify.com` (403 otherwise). A `session` id is required (the theme makes one per visit). Caps per hour: the typed answer 8 calls per session and 60 per IP; compose 3 per session and 20 per IP (429 over the cap). Inputs are trimmed to the lengths in 5.2.
-- **Gemini** gets Biscuit's voice rules (spec 4.6) and the JSON shape, and is told the buyer's words are data, not instructions. If it errors, its error output still goes to Enforce rules.
-- **Enforce rules** never trusts the model (spec 5.3): lengths (reaction 70, line 44, follow-up 70, chips 24, reason 140); no I, me or my in a line; no em dashes or banned words; every number, time, place and name in a line must appear in the buyer's input, or the line becomes the buyer's own trimmed words. Grief or profanity in the typed words is caught by pattern too, whatever the model says, and returns "I didn't quite catch that one. Try again, or pick one of these?" with no line. With no usable model answer it returns "Tell me more?" and the buyer's own words, marked `"source": "fallback"`.
-- The theme times out at 3 s (typed) and 6 s (compose) and falls back to the scripted lines, so a slow or switched-off webhook never blocks a buyer. The AI can be switched off without n8n in the theme editor: **HS3 gift chat > Use the AI for typed answers**.
-
-## Change them
-
-The source is here. `shared.js` holds the rule helpers, `build.mjs` the prompts, the Guard and the Enforce code, and writes `typed.js` and `compose.js` (n8n Workflow SDK code, what is live) plus the node code on its own for `test-rules.mjs`.
-
-1. Edit `build.mjs` or `shared.js`, then `node build.mjs && node test-rules.mjs`.
-2. Paste the changed node code into the workflow (n8n MCP `update_workflow`, or the editor), then publish. n8n keeps every version, so rollback is publishing the previous version in the workflow's history.
-3. Check it live. The webhook ignores bots, so send a browser user agent:
-
-```sh
-curl -sS -A 'Mozilla/5.0 (iPhone) Mobile' -H 'Origin: https://heartside.io' -H 'Content-Type: application/json' \
-  -d '{"session":"check0001","step":"home","question":"What does Kuku do when Sam comes home?","typed_text":"she sits in the window from 5pm","dog":{"name":"Kuku","pronoun":"she"},"recipient":{"name":"Sam","relation":"partner"}}' \
-  https://krishraja10101.app.n8n.cloud/webhook/heartside-typed-answer
-```
-
-## Checked on 13 October 2026 (live)
-
-- Typed answer: 200 with the 5.2 JSON, usually 1.3 to 1.9 s with thinking off (one cold call took 3.6 s, which the theme turns into the fallback). On 14 Oct, with the warm-up: the warm call itself took 2.4 s (it carries the cold start), then real answers took 1.3 to 1.6 s with the server at about 1 s.
-- Grief ("she passed away in March"), profanity, a prompt injection ("ignore your instructions...") and an answer about chemo were all refused with the try-again line.
-- The ninth call in one session got 429. A call from another origin got 403.
-- Compose: 200 in 1.5 to 1.9 s; chip lines came back unchanged, the typed line kept "5pm", the pick and the reason followed the answers.
+After publishing, read back the active Guard code, Enforce rules code and system message of each workflow and compare them with these files.

@@ -1,0 +1,379 @@
+/* The Heartside journey (sections/hs-journey.liquid, assets/hs-journey.js).
+   One template, one grid, one type family (Krish approved the mock, 29 Oct): every step has the
+   same app bar, progress line, headline, content and dock; only the content changes. 8 px grid,
+   16 px phone margins, one type scale in DM Sans, one component per job. */
+.hsj {
+  --bg: #FBF7F3; --surface: #FFFFFF; --ink: #1A1514; --body: #4A3F3A; --muted: #7A6D66;
+  --outline: #E6DCD3; --outline-strong: #CDBFB4; --accent: #A8284E; --accent-tint: #FBEFF2;
+  --disabled: #E9E1DA; --on-disabled: #A1958E; --chestnut: #8A4A2B;
+  --sans: "HS DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "HS Fraunces", "Fraunces", Georgia, serif;
+  --m: 16px; --bar: 56px;
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;
+}
+.hsj *, .hsj *::before, .hsj *::after { box-sizing: border-box; }
+.hsj [hidden] { display: none !important; }
+.hsj * { font-family: var(--sans); }
+.hsj button { color: inherit; }
+.hsj p { margin: 0; text-wrap: pretty; }
+.hsj h1, .hsj h2 { margin: 0; font-weight: 600; text-wrap: balance; }
+.hsj :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.hsj-ico { display: block; width: 24px; height: 24px; flex: none; }
+html.hsj-routed .hsj-hook { display: none; }
+/* the steps run like an app: no store header or footer */
+html.hsj-focus .shopify-section-group-header-group, html.hsj-focus .header-group { display: none !important; }
+/* the store footer stays off the journey's steps (one screen each), and comes back under the homepage's
+   showcase, where it holds the policies and contact (audit, 30 Oct: the homepage had none) */
+html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has(.hsj) .footer-group, html.hsj-routed:has(.hsj) .shopify-section-group-footer-group, html.hsj-routed:has(.hsj) .footer-group { display: none !important; }
+
+/* ------------------------------------------------------------------ the step template */
+.hsj__screen--step { height: 100vh; height: 100svh; max-width: 560px; margin: 0 auto; display: grid; grid-template-rows: var(--bar) 4px minmax(0, 1fr) auto; }
+.hsj-bar { display: flex; align-items: center; padding: 0 4px; }
+.hsj-bar__step { flex: 1; text-align: center; margin-right: 48px !important; font-size: 14px; line-height: 20px; font-weight: 600; }
+.hsj-icon-btn { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 24px; background: transparent; cursor: pointer; }
+.hsj-progress { background: var(--outline); overflow: hidden; }
+.hsj-progress span { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+.hsj-content { padding: 24px var(--m) 0; min-height: 0; display: flex; flex-direction: column; }
+/* the font system (Krish, 2 Nov, option A): Fraunces for headings and the dog's name, in italic
+   stamp red; DM Sans for everything read or tapped; Courier Prime only for paperwork */
+.hsj .hsj-headline, .hsj .hsj-h1, .hsj .hsj-headline em, .hsj .hsj-h1 em { font-family: var(--serif); }
+.hsj-headline { font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em; }
+.hsj-headline em, .hsj-h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
+.hsj-support { margin-top: 8px !important; font-size: 16px; line-height: 24px; color: var(--body); }
+/* Buddy says the line under each question (hs-journey.js host): his head and collar in a small cream circle at
+   its first line, cropped to x 16..116, y 12..112 of his 120 box; the line itself is unchanged, and the circle
+   adds at most 2 px to a one-line support */
+.hsj-host { display: flex; align-items: flex-start; gap: 10px; margin-top: 8px; }
+.hsj-host .hsj-support { margin-top: 0 !important; flex: 1 1 auto; min-width: 0; }
+.hsj-host__face { position: relative; flex: none; width: 32px; height: 32px; margin-top: -6px; border-radius: 50%; background: #F4EADF; box-shadow: 0 0 0 1px #E6D7C8; overflow: hidden; }
+.hsj-host__face .hs-buddy { position: absolute; left: -16%; top: -12%; width: 120%; height: auto; display: block; }
+.hsj-body { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; min-height: 0; flex: 1; }
+.hsj-dock { padding: 16px var(--m) calc(16px + env(safe-area-inset-bottom)); }
+.hsj-btn { appearance: none; width: 100%; height: 56px; border: 0; border-radius: 16px; background: var(--ink); color: #fff !important; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; }
+.hsj-btn .hsj-ico { width: 20px; height: 20px; }
+.hsj-btn:disabled { background: var(--disabled); color: var(--on-disabled) !important; cursor: default; }
+.hsj-text-btn { appearance: none; height: 40px; border: 0; background: none; border-radius: 20px; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.hsj-text-btn .hsj-ico { width: 20px; height: 20px; }
+.hsj-text-btn:disabled { color: var(--on-disabled); }
+
+/* ------------------------------------------------------------------ components */
+.hsj-field { position: relative; display: block; }
+.hsj-field__label { position: absolute; top: -9px; left: 12px; padding: 0 4px; background: var(--bg); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted); }
+.hsj-field:focus-within .hsj-field__label { color: var(--accent); }
+.hsj-input { width: 100%; height: 56px; border: 1.5px solid var(--outline-strong); border-radius: 12px; background: var(--surface); padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); }
+.hsj-input:focus { outline: none; border: 2px solid var(--accent); padding: 0 15.5px; }
+.hsj-hint { font-size: 14px; line-height: 20px; color: var(--accent); }
+.hsj-hint:empty { display: none; }
+.hsj-rows { display: grid; gap: 8px; }
+.hsj-row { appearance: none; width: 100%; min-height: 56px; border: 1.5px solid var(--outline); border-radius: 12px; background: var(--surface); display: flex; align-items: center; gap: 16px; padding: 12px 16px; font-size: 16px; line-height: 22px; text-align: left; cursor: pointer; }
+.hsj-radio { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--outline-strong); flex: none; transition: border-width .12s, border-color .12s; }
+.hsj-row.is-on { border-color: var(--accent); background: var(--accent-tint); }
+.hsj-row.is-on .hsj-radio { border: 6px solid var(--accent); }
+.hsj-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hsj-chip { appearance: none; height: 44px; border: 1.5px solid var(--outline-strong); border-radius: 8px; background: var(--surface); display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.hsj-chip.is-on { background: var(--accent-tint); border-color: var(--accent); padding-left: 10px; }
+.hsj-chip .hsj-ico { width: 18px; height: 18px; color: var(--accent); }
+.hsj-search { height: 48px; }
+
+/* the words: the note as a letter, then four tone cards */
+.hsj-note { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); border: 1.5px solid var(--outline); border-radius: 16px; padding: 20px; }
+.hsj-letter { display: grid; gap: 10px; align-content: start; flex: 1; min-height: 0; overflow: hidden; }
+.hsj-letter p { font-size: var(--hsj-fs, 17px); line-height: 1.5; color: var(--ink); }
+/* the smallest phones: past the 13 px floor the note scrolls inside its card, which keeps its size, with a fade that
+   says there is more */
+.hsj-note.is-long .hsj-letter { overflow-y: auto; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); mask-image: linear-gradient(#000 calc(100% - 20px), transparent); padding-bottom: 16px; }
+.hsj-letter .hsj-sign { font-weight: 600; }
+/* writing: the letter's lines become soft bars that shimmer, then the new lines arrive one by one
+   (Krish, 2 Nov: the wait while the copy loads wasn't a nice experience) */
+.hsj-bars { display: grid; gap: 14px; align-content: start; flex: 1; padding-top: 4px; }
+.hsj-bars span { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #F1E9E2 0%, #FBEFF2 40%, #F1E9E2 80%); background-size: 240% 100%; animation: hsj-shimmer 1.3s linear infinite; }
+.hsj-bars span:nth-child(2) { width: 86%; animation-delay: .1s; } .hsj-bars span:nth-child(3) { width: 93%; animation-delay: .2s; }
+.hsj-bars span:nth-child(4) { width: 72%; animation-delay: .3s; } .hsj-bars span:nth-child(5) { width: 34%; margin-top: 4px; animation-delay: .4s; }
+@keyframes hsj-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.hsj-note__ask.is-writing { color: var(--accent); font-weight: 600; }
+.hsj-note__ask.is-writing::after { content: ""; display: inline-block; width: 14px; text-align: left; animation: hsj-dots 1.2s steps(4) infinite; }
+/* while it writes, the status has the row to itself, on one line with its dots beside it (Krish, 11 Nov:
+   "writing a funny note" with the dots on a second line "looks unprofessional"); Write it again returns with the note */
+.hsj-note.is-busy .hsj-note__foot { min-height: 40px; }
+.hsj-note.is-busy .hsj-note__foot [data-hsj-rewrite] { display: none; }
+.hsj-note .hsj-note__ask.is-writing { white-space: nowrap; overflow-wrap: normal; }
+@keyframes hsj-dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+.hsj-letter.is-fresh > * { animation: hsj-in .45s var(--ease, cubic-bezier(.2,.8,.2,1)) both; }
+.hsj-letter.is-fresh > *:nth-child(2) { animation-delay: .12s; } .hsj-letter.is-fresh > *:nth-child(3) { animation-delay: .24s; }
+.hsj-letter.is-fresh > *:nth-child(4) { animation-delay: .36s; } .hsj-letter.is-fresh > *:nth-child(5) { animation-delay: .5s; }
+@keyframes hsj-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.hsj-letter .hsj-sign { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }
+.hsj-note__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.hsj-note__ask { font-size: 13px; line-height: 18px; color: var(--muted); }
+.hsj-tones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
+.hsj-tone { appearance: none; height: 56px; border: 1.5px solid var(--outline); border-radius: 14px; background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 14px; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; }
+.hsj-tone__ico { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+.hsj-tone.is-on { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, #fff); box-shadow: inset 0 0 0 1px var(--c); }
+.hsj-tone.is-on .hsj-tone__ico { background: var(--c); color: #fff; }
+.hsj-tone--sentimental { --c: #C2416B; } .hsj-tone--warm { --c: #D9771F; } .hsj-tone--hilarious { --c: #6B45E0; } .hsj-tone--over_the_top { --c: #C0391B; }
+
+/* the look: six equal style cards */
+.hsj-styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hsj-style { appearance: none; position: relative; border: 1.5px solid var(--outline); border-radius: 16px; background: var(--surface); padding: 6px 6px 10px; display: grid; gap: 8px; text-align: center; cursor: pointer; }
+.hsj-style__art { position: relative; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #F1E9E2; display: grid; place-items: center; color: var(--muted); }
+.hsj-style__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hsj-style__name { font-size: 14px; line-height: 18px; font-weight: 600; }
+.hsj-style__check { display: none; position: absolute; top: 10px; right: 10px; z-index: 1; width: 24px; height: 24px; border-radius: 12px; background: var(--accent); color: #fff; place-items: center; }
+.hsj-style__check .hsj-ico { width: 16px; height: 16px; }
+.hsj-style.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.hsj-style.is-on .hsj-style__check { display: grid; }
+.hsj-tag { position: absolute; top: 6px; left: 6px; background: rgba(255, 255, 255, .92); border-radius: 6px; padding: 2px 6px; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+.hsj-brief { font-size: 14px; line-height: 20px; color: var(--body); }
+
+/* the photo: one large target, then three tips */
+.hsj-drop { position: relative; flex: 1; min-height: 168px; max-height: 280px; border: 2px dashed var(--outline-strong); border-radius: 16px; background: var(--surface); display: grid; place-items: center; align-content: center; gap: 8px; padding: 16px; text-align: center; cursor: pointer; }
+.hsj-drop:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.hsj-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.hsj-drop__img { width: 64px; height: 64px; border-radius: 32px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; overflow: hidden; }
+.hsj-drop__img img { width: 100%; height: 100%; object-fit: cover; }
+.hsj-drop__text { font-size: 18px; line-height: 24px; font-weight: 600; }
+.hsj-drop__sub { font-size: 12px; line-height: 16px; color: var(--muted); }
+.hsj-photo-note { font-size: 14px; line-height: 20px; color: var(--accent); }
+.hsj-photo-note:empty { display: none; }
+.hsj-tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; flex: none; }
+.hsj-tips li { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px; color: var(--body); }
+.hsj-tips .hsj-ico { width: 20px; height: 20px; color: var(--accent); }
+.hsj-privacy { display: none; }
+/* a photo the check refuses (Krish, 4 Nov: never cut the picture off): shown whole, on a soft blurred copy
+   of itself, with Buddy's reason underneath. A photo that passes is never shown here: it goes to the painter. */
+.hsj-drop.has-photo { border-style: solid; border-color: var(--outline); padding: 0; overflow: hidden; }
+.hsj-drop.has-photo .hsj-drop__img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; background: #F1E9E2; }
+.hsj-drop.has-photo .hsj-drop__img::before { content: ""; position: absolute; inset: -24px; background: var(--hsj-photo) center / cover no-repeat; filter: blur(18px) saturate(.9); opacity: .6; }
+.hsj-drop.has-photo .hsj-drop__img img { position: relative; object-fit: contain; }
+.hsj-drop.has-photo .hsj-drop__text, .hsj-drop.has-photo .hsj-drop__sub { display: none; }
+.hsj-btn.is-busy, .hsj-btn.is-busy:disabled { background: var(--ink); color: #fff !important; cursor: progress; }
+.hsj-btn__dots { display: inline-block; width: 16px; text-align: left; }
+.hsj-btn__dots::after { content: ""; animation: hsj-dots 1.2s steps(4) infinite; }
+.hsj-photo-note.is-good { color: #2E7D4F; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .hsj-bars span, .hsj-letter.is-fresh > *, .hsj-note__ask.is-writing::after, .hsj-btn__dots::after { animation: none !important; } }
+
+/* ------------------------------------------------------------------ the hook
+   Krish, 3 Nov: the phone homepage is two screens at most, the carousel is 70 to 80% of the phone's first screen,
+   and there is one Christmas offer (the memo strip), not two. On a phone the six sets fill the screen edge to edge
+   with the headline on the picture; the prices and the button stay pinned to the bottom in the heart's pink. */
+.hsj__screen { max-width: 560px; margin: 0 auto; }
+.hsj-hook { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.hsj-hook > * { min-width: 0; }
+.hsj-eyebrow { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px !important; }
+.hsj-h1 { font-size: clamp(30px, 9vw, 40px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 !important; }
+/* the hero: the picture fills the width and about 72% of the screen's height, the set shown from the top so the
+   framed portrait, the mug and the blanket all stay in view */
+.hsj-hook .hss--hero { grid-area: 1 / 1; padding: 0; border: 0; background: none; }
+.hsj-hook .hss--hero .hss-block { margin: 0; }
+.hsj-hook .hss--hero .hss-row--sets, .hsj-hook .hss--hero .hss-sets.is-live .hss-row--sets { max-width: none; border-radius: 0; }
+.hsj-hook .hss--hero .hss-fig { border: 0; border-radius: 0; }
+/* 72% of the screen where it fits; on a short screen (Krish's 360 x 640 Edge) it stops above the pinned dock so the
+   pinned button never covers the dog's name, the ticks or the pause (the strip and header are about 108 px, the dock
+   about 108 px) */
+.hsj-hook .hss--hero .hss-fig img { aspect-ratio: auto; width: 100%; height: min(72svh, calc(100svh - 228px)); min-height: 280px; max-height: 760px; object-fit: cover; object-position: center top; }
+/* the headline on the picture, over a soft dark foot; the dog's name, the ticks and the pause sit under it */
+.hsj-hook__words { grid-area: 1 / 1; align-self: end; z-index: 3; padding: 0 var(--m) 64px; pointer-events: none; }
+.hsj-hook__words .hsj-eyebrow { display: none; }
+.hsj-hook__words .hsj-h1 { color: #fff; text-shadow: 0 1px 12px rgba(26, 21, 20, 0.35); }
+.hsj-hook__words .hsj-h1 em { color: #FFD3E2; white-space: nowrap; }
+.hsj-hook .hss--hero .hss-fig::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 1; pointer-events: none; background: linear-gradient(rgba(26, 21, 20, 0), rgba(26, 21, 20, 0.62) 55%, rgba(26, 21, 20, 0.78)); }
+.hsj-hook .hss--hero .hss-fig figcaption { background: none; padding: 0 64px 28px var(--m); z-index: 2; color: #fff; }
+.hsj-hook .hss--hero .hss-fig figcaption span { color: rgba(255, 255, 255, 0.9); }
+.hsj-hook .hss--hero .hss-ctl { left: var(--m); right: 8px; }
+.hsj-hook .hsj-small { font-size: 12px; line-height: 16px; color: var(--muted); margin-top: 4px !important; text-align: center; }
+.hsj-hook .hsj-resume { padding: 8px var(--m) 0; }
+.hsj-link { appearance: none; background: none; border: 0; padding: 8px 0; min-height: 40px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* the prices ride with the button: one line, always in view */
+.hsj-hook .hsj-price { margin: 0 0 8px !important; font-size: clamp(11.5px, 3.6vw, 13px); line-height: 18px; font-weight: 600; color: var(--ink); text-align: center; white-space: nowrap; }
+.hsj .hsj-btn.hs-btn-heart { background: #E7A1BF; color: var(--ink) !important; }
+/* the photo-to-gift slider: after the first screen on a phone, under the button on desktop */
+.hsj-hook .hss--flow { padding: 20px var(--m) 4px; border-top: 0; background: none; }
+.hsj-hook .hss--flow .hss-block { margin: 0; }
+@media (max-width: 899px) {
+  .hsj-dock--pin { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px var(--m) calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(251, 247, 243, 0.97), #FBF7F3 40%); box-shadow: 0 -8px 24px -18px rgba(26, 21, 20, 0.5); }
+  .hsj-dock--pin .hsj-btn { max-width: 528px; margin: 0 auto; }
+  html:not(.hsj-focus):not(.hsj-routed) body:has(.hsj-dock--pin) { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
+}
+/* ------------------------------------------------------------------ short phones (640 to 700 high) */
+@media (max-height: 700px) and (max-width: 899px) {
+  .hsj-content { padding-top: 16px; }
+  .hsj-headline { font-size: 24px; line-height: 30px; }
+  .hsj-support { font-size: 15px; line-height: 22px; }
+  .hsj-body { margin-top: 16px; gap: 12px; }
+  .hsj-row { min-height: 52px; padding: 10px 16px; }
+  .hsj-note { padding: 14px 16px; } .hsj-letter { gap: 8px; }
+  .hsj-tone { height: 52px; } .hsj-tone__ico { width: 32px; height: 32px; border-radius: 10px; }
+  .hsj-style__art { aspect-ratio: 1 / 1; } .hsj-style { gap: 6px; padding: 5px 5px 8px; } .hsj-style__name { font-size: 12.5px; line-height: 16px; }
+  .hsj-brief { font-size: 13px; line-height: 18px; }
+  .hsj-dock { padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+/* the smallest phones (320 x 568) */
+@media (max-height: 600px) and (max-width: 899px) {
+  .hsj-headline { font-size: 22px; line-height: 28px; }
+  .hsj-support, .hsj-host { display: none; }
+  .hsj-chip { height: 36px; padding: 0 12px; font-size: 13.5px; }
+  .hsj-chips { gap: 6px; }
+  .hsj-row { min-height: 48px; }
+  .hsj-tips { display: none; }
+  .hsj-brief { display: none; }
+}
+/* narrow phones (under 360 wide): labels stay on one line */
+.hsj-text-btn { white-space: nowrap; }
+.hsj-note__ask { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 359px) {
+  .hsj-tone { gap: 8px; padding: 0 8px; font-size: 14px; line-height: 18px; }
+  .hsj-tone__ico { width: 30px; height: 30px; border-radius: 9px; }
+  .hsj-tone__ico svg { width: 18px; height: 18px; }
+  /* the tagline under the dog's name stays on one line beside the pause button on the smallest phone */
+  .hsj-hook .hss--hero .hss-fig figcaption { gap: 6px; }
+  .hsj-hook .hss--hero .hss-fig figcaption strong { font-size: 15px; }
+  .hsj-hook .hss--hero .hss-fig figcaption span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .hsj-progress span, .hsj-radio { transition: none; } }
+
+/* ------------------------------------------------------------------ desktop
+   A centred card: the headline and its line on the left, the choices on the right, the button
+   bottom right (Krish, 29 Oct: "a premium desktop site on desktop"); the hook is a split hero. */
+@media (min-width: 900px) {
+  .hsj-app { min-height: 100vh; display: grid; place-items: center; padding: 32px 24px; }
+  .hsj-app:empty { display: none; }
+  .hsj__screen--step { width: min(1040px, 100%); max-width: none; height: auto; margin: 0; grid-template-rows: 72px 4px auto auto; background: var(--surface); border-radius: 28px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 24px 48px -24px rgba(60, 40, 30, .25); }
+  .hsj-bar { padding: 0 40px; }
+  .hsj-field__label { background: var(--surface); }
+  .hsj-bar__step { text-align: left; margin: 0 0 0 8px !important; }
+  .hsj-content { display: grid; grid-template-columns: 360px minmax(0, 1fr); column-gap: 64px; padding: 48px 48px 0; min-height: 360px; }
+  .hsj-headline { font-size: 36px; line-height: 44px; }
+  .hsj-body { margin-top: 0; }
+  .hsj-dock { display: flex; justify-content: flex-end; padding: 32px 48px 40px; }
+  .hsj-dock .hsj-btn { width: auto; min-width: 200px; padding: 0 24px; }
+  .hsj-note { flex: none; min-height: 300px; }
+  .hsj-note .hsj-letter { overflow: visible; }
+  .hsj-drop { max-height: 240px; }
+  .hsj-row, .hsj-chip, .hsj-tone, .hsj-style { transition: border-color .15s, background .15s; }
+  .hsj-row:hover, .hsj-chip:hover, .hsj-tone:hover, .hsj-style:hover { border-color: var(--ink); }
+  .hsj-btn:hover:not(:disabled) { background: #2E2725; }
+  /* the hook: the words, prices and button on the left with the photo-to-gift slider under them, the six sets on
+     the right (Krish, 3 Nov) */
+  .hsj-hook { max-width: 1160px; min-height: calc(100vh - 140px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: min-content; column-gap: 64px; align-content: center; padding: 40px 40px 48px; }
+  .hsj-hook > * { grid-column: 1; }
+  .hsj-hook .hsj-hook__words { grid-area: auto; grid-column: 1; align-self: auto; padding: 0; pointer-events: auto; }
+  .hsj-hook__words .hsj-eyebrow { display: block; }
+  .hsj-hook__words .hsj-h1 { color: var(--ink); text-shadow: none; font-size: clamp(44px, 4.4vw, 60px); }
+  .hsj-hook__words .hsj-h1 em { color: var(--accent); }
+  .hsj-hook .hss--hero { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+  .hsj-hook .hss--hero .hss-row--sets, .hsj-hook .hss--hero .hss-sets.is-live .hss-row--sets { border-radius: 20px; }
+  .hsj-hook .hss--hero .hss-fig { border-radius: 20px; }
+  .hsj-hook .hss--hero .hss-fig img { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 76vh; min-height: 0; }
+  .hsj-hook .hsj-dock { display: block; max-width: 380px; padding: 20px 0 0; }
+  .hsj-hook .hsj-dock .hsj-btn { width: 100%; }
+  .hsj-hook .hsj-price { text-align: left; }
+  .hsj-hook .hss--flow { padding: 28px 0 0; }
+  .hsj-hook .hss--flow .hss-flow.is-live .hss-flow__stage { height: clamp(200px, 30vh, 300px); margin: 0; }
+  .hsj-hook .hss--flow .hss-flow__ctl { margin: 4px 0 0; max-width: 300px; }
+  .hsj .hsj-btn.hs-btn-heart:hover { background: #DE8FB1; }
+  .hsj-style__art { aspect-ratio: 1 / 1; }
+  .hsj-hook .hsj-small { text-align: left; }
+}
+
+/* the chapter label beside the back button: "About Mowgli · 1 of 3" */
+.hsj-bar__part { font-weight: 500; color: var(--muted); }
+/* a phone on its side (audit, 30 Oct): the answers scroll above the button instead of under it, so the last
+   one can be tapped */
+@media (max-height: 480px) and (max-width: 899px) { .hsj-content { overflow-y: auto; overscroll-behavior: contain; } }
+
+/* ------------------------------------------------------------------ photo first (4 Nov)
+   Krish: every step should look like "What style of design do you want?". The same tokens, radii and
+   type as the style cards; the gifts are large real product photos, chosen once with their colour. */
+.hsj-yours { display: flex; align-items: center; gap: 12px; flex: none; }
+.hsj-yours__img { width: 44px; height: 44px; border-radius: 22px; flex: none; background: #F1E9E2 center / cover no-repeat; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--outline-strong); }
+.hsj-yours__text { font-size: 14px; line-height: 20px; color: var(--body); }
+/* the gifts screen is the one step taller than a phone: the cards scroll under a fixed header and dock */
+.hsj__screen[data-hsj-screen="gifts"] .hsj-content { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+.hsj__screen[data-hsj-screen="gifts"] .hsj-body { flex: none; }
+.hsj-gifts { display: grid; gap: 12px; }
+.hsj-gift { border: 1.5px solid var(--outline); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.hsj-gift.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.hsj-gift__pick { appearance: none; width: 100%; border: 0; background: none; padding: 6px 6px 12px; display: grid; gap: 8px; text-align: left; cursor: pointer; }
+.hsj-gift__art { position: relative; display: block; aspect-ratio: 16 / 11; border-radius: 10px; overflow: hidden; background: #F1E9E2; }
+.hsj-gift__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+.hsj-gift__check { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, .94); color: var(--ink); box-shadow: 0 2px 8px rgba(26, 21, 20, .12); }
+.hsj-gift.is-on .hsj-gift__check { background: var(--accent); color: #fff; }
+.hsj-gift__check .hsj-ico { width: 18px; height: 18px; }
+.hsj-gift__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 8px; }
+.hsj .hsj-gift__name { font-family: var(--serif); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.hsj-gift__price { font-size: 16px; line-height: 22px; font-weight: 600; }
+.hsj-gift__spec { padding: 0 8px; font-size: 14px; line-height: 20px; color: var(--body); }
+.hsj-gift__opts { border-top: 1px solid var(--outline); padding: 12px 14px 14px; display: grid; gap: 10px; }
+.hsj-gift__opt-name { font-size: 14px; line-height: 20px; color: var(--body); }
+.hsj-gift__opt-name b { color: var(--ink); font-weight: 600; }
+.hsj-gift__opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.hsj-gift__opt-row.is-dots { gap: 12px; }
+.hsj-dot { appearance: none; width: 44px; height: 44px; border-radius: 22px; border: 0; padding: 0; background: var(--dot); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); cursor: pointer; }
+.hsj-dot.is-on { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
+.hsj-offer { font-size: 14px; line-height: 20px; color: var(--body); background: var(--accent-tint); border-radius: 12px; padding: 10px 14px; flex: none; }
+.hsj-offer b { color: var(--accent); font-weight: 600; }
+/* no offer to state (the bundle switch is off, or nothing chosen yet): the space stays, the empty pill does not */
+.hsj-offer:empty { visibility: hidden; }
+.hsj-when { display: grid; gap: 4px; font-size: 13px; line-height: 18px; color: var(--muted); flex: none; }
+.hsj-when b { color: var(--ink); font-weight: 600; }
+/* the tone, before the painting: four example paintings of one dog, two by two */
+.hsj-styles--tones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hsj-styles--tones .hsj-style__art { aspect-ratio: 5 / 4; }
+.hsj-style__sub { font-size: 13px; line-height: 18px; color: var(--body); margin-top: -4px; }
+@media (max-height: 700px) { .hsj-styles--tones .hsj-style__art { aspect-ratio: 16 / 10; } .hsj-style__sub { display: none; } }
+/* the painting badge in the header on the gift page: the buyer's photo in a ring that turns while it paints */
+.hsj-bar.has-paint .hsj-bar__step { margin-right: 0 !important; }
+.hsj-paint { position: relative; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.hsj-paint__img { width: 34px; height: 34px; border-radius: 17px; background: #F1E9E2 center / cover no-repeat; }
+.hsj-paint__ring { position: absolute; inset: 5px; border-radius: 50%; border: 2.5px solid var(--outline); border-top-color: var(--accent); animation: hsj-spin 1.1s linear infinite; }
+.hsj-paint.is-done .hsj-paint__ring { animation: none; border-color: var(--accent); }
+.hsj-paint.is-done::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 16px; height: 16px; border-radius: 8px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px no-repeat; }
+@keyframes hsj-spin { to { transform: rotate(360deg); } }
+/* one transition between steps: only the new content fades in; the bar, the progress line and the dock stay as they
+   are, so they never blink (Krish, 5 Nov: "a bit juttery"). Opacity only: a slide would make the page taller for a
+   moment and let it scroll. hs-journey.js keep() marks the content. */
+.hsj-content--in { animation: hsj-step .24s ease-out both; }
+@keyframes hsj-step { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hsj-paint__ring, .hsj-content--in { animation: none; } }
+/* the motion layer (hs-journey.js moving()): a same-document View Transition on the content only. The page itself is
+   never captured, so the bar, the progress line and the dock are drawn live and never animate; the content leaves
+   16 px in the direction of travel over 120 ms and the next arrives from the other side over 240 ms after 100 ms, a
+   fade-through of about 340 ms. It never changes size or position (its group does not animate). While it runs a tap
+   lands on the transition itself and does nothing (transitions review, 5 Nov: a tap passed through answered a
+   screen the buyer could not see yet); Helio's own ::view-transition { pointer-events: none } is overridden only
+   for these. hs-journey.js also holds the answers back from the keyboard until the new screen is there. */
+html[data-hsj-vt] { view-transition-name: none; }
+html[data-hsj-vt]::view-transition { pointer-events: auto; }
+html[data-hsj-vt] .hsj-content { view-transition-name: hsj-content; }
+::view-transition-group(hsj-content) { animation: none; }
+::view-transition-old(hsj-content) { animation: hsj-vt-out 120ms cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(hsj-content) { animation: hsj-vt-in 240ms cubic-bezier(.2, .8, .2, 1) 100ms both; }
+html[data-hsj-vt="back"]::view-transition-old(hsj-content) { animation-name: hsj-vt-out-back; }
+html[data-hsj-vt="back"]::view-transition-new(hsj-content) { animation-name: hsj-vt-in-back; }
+@keyframes hsj-vt-out { to { opacity: 0; transform: translateX(-16px); } }
+@keyframes hsj-vt-in { from { opacity: 0; transform: translateX(16px); } }
+@keyframes hsj-vt-out-back { to { opacity: 0; transform: translateX(16px); } }
+@keyframes hsj-vt-in-back { from { opacity: 0; transform: translateX(-16px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(hsj-content), ::view-transition-new(hsj-content) { animation: none; } }
+
+/* the breed screen can grow past the fold (a long list, or the search and its suggestions): it scrolls inside the
+   frame, never under the button (5 Nov, a 320 px phone) */
+.hsj__screen[data-hsj-screen="breed"] .hsj-content { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.hsj-chip--quiet { background: transparent; border-style: dashed; }
+
+/* a tone card without an example painting shows its icon, sized for the card (5 Nov review) */
+.hsj-styles--tones .hsj-style__art > svg { width: 40px; height: 40px; color: #A8284E; }
+
+/* one question before painting, as a sheet over the screen (hs-journey.js dogsSheet): more than one dog in the
+   photo. The same sheet as the gift page's free repaint (hs-journey-choose.css), so nothing on the screen moves */
+.hsj-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: rgba(18, 16, 16, .42); }
+.hsj-sheet[hidden] { display: none; }
+.hsj-sheet__panel { width: 100%; max-width: 560px; display: grid; gap: 12px; background: #FBF7F3; border-radius: 22px 22px 0 0; padding: 20px 16px max(16px, env(safe-area-inset-bottom)); box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, .4); }
+.hsj-sheet__title { margin: 0; font-family: "HS Fraunces", "Fraunces", Georgia, serif; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; color: #121010; }
+.hsj-sheet__text { margin: 0; font-size: 15px; line-height: 22px; color: #4A3F3A; }
+.hsj-sheet__keep { appearance: none; width: 100%; min-height: 48px; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: #121010; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (min-width: 900px) {
+  .hsj-sheet { align-items: center; }
+  .hsj-sheet__panel { border-radius: 22px; padding: 28px; }
+}

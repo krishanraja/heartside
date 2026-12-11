@@ -1,0 +1,56 @@
+/* The painting wait (hs-wait.js; Krish, 4 Nov: "beautiful beautiful visuals", a fun fact; 6 Nov: Buddy keeps the
+   buyer company there, "in a classy way"). Brand colours from hs-brand.css: berry #A8284E, gold #C9A048, ink #121010, paper #FFFDF9. */
+.hs-art.has-wait .hs-art__photo { display: none; }
+.hs-art.has-wait .hs-art__wash i { opacity: .35; }
+.hs-wait__stage { position: absolute; inset: 0; z-index: 1; }
+.hs-wait__paint { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hs-wait__paint mask path { transition: stroke-dashoffset .5s linear; }
+.hs-art.has-wait .hs-art__brush { z-index: 3; transition: transform .5s linear; }
+
+/* the talk: Buddy (tap for his next line) and a speech bubble; every third beat, his true note on the breed */
+.hs-wait__talk { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; margin: 10px 0 14px; }
+.hs-wait__me { position: relative; appearance: none; box-sizing: border-box; flex: none; width: 52px; height: 52px; min-width: 0; min-height: 0; max-height: 52px; aspect-ratio: 1; padding: 0; border: 2px solid #FFFDF9; border-radius: 50%; background: #F4EADF; box-shadow: 0 0 0 1px #E6D7C8; overflow: hidden; cursor: pointer; color: #A8284E; display: grid; place-items: center; }
+/* Buddy's head and collar fill the circle (snippets/hs-buddy.liquid, cropped to x 16..116, y 12..112 of his 120
+   box); his ear sways slowly while the painting comes in, and flicks when he is tapped */
+.hs-wait__me .hs-buddy { position: absolute; left: -16%; top: -12%; width: 120%; height: auto; display: block; overflow: visible; }
+.hs-wait__me .hs-buddy__ear { transform-origin: 44px 34px; animation: hs-wait-ear 4.8s ease-in-out infinite; }
+.hs-wait__me.is-tapped .hs-buddy__ear { animation: hs-wait-flick .5s ease-out 1; }
+@keyframes hs-wait-ear { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+@keyframes hs-wait-flick { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-14deg); } }
+.hs-wait__me:focus-visible { outline: 3px solid #121010; outline-offset: 3px; }
+.hs-wait__bubble, .hs-wait__fact { position: relative; min-height: 76px; padding: 10px 14px 12px; border-radius: 4px 18px 18px 18px; background: #fff; box-shadow: 0 0 0 1px #EFE6DD, 0 10px 20px -16px rgba(30, 23, 20, .6); }
+/* the bubble and Buddy's note share one cell and one fixed height (hs-wait.js measures the tallest line it
+   could ever hold and sets --hs-wait-h), so nothing below them moves while words type or the speaker changes */
+.hs-wait__bubble, .hs-wait__fact { grid-column: 2; grid-row: 1; box-sizing: border-box; height: var(--hs-wait-h, auto); overflow: hidden; }
+/* the measuring copy sits in the bubble's own grid cell, so it is exactly the bubble's width */
+.hs-wait__probe { position: absolute; top: 0; left: 0; right: 0; grid-column: 2; grid-row: 1; height: auto !important; min-height: 0 !important; visibility: hidden; pointer-events: none; }
+.hs-wait__rest { visibility: hidden; }
+.hs-wait__fact { background: #FBF3E3; box-shadow: 0 0 0 1px #EBD9B0; border-radius: 18px; }
+.hs-wait__talk.is-fact .hs-wait__me { box-shadow: 0 0 0 1px #E0C88E; }
+.hs-wait__who { margin: 0 0 2px; font: 600 12px/16px "HS DM Sans", "DM Sans", system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #A8284E; }
+.hs-wait__fact .hs-wait__who { color: #8A6A1F; }
+.hs-wait__say, .hs-wait__fact-text { margin: 0; font-size: 16px; line-height: 1.45; color: #121010; }
+.hs-wait__fact-text { font-family: "HS Fraunces", Fraunces, Georgia, serif; font-size: 16.5px; }
+.hs-wait__say.is-in, .hs-wait__fact-text.is-in { animation: hs-wait-in .4s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hs-wait-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* the bar eases towards the end and fills when the painting lands (hs-wait.js sets the width) */
+.hs-art.has-wait .hs-art__bar span { width: 4%; animation: none; transform: none; transition: width .6s ease-out; }
+/* the studio's first frame, drawn where it starts (hs-wait.js still()) */
+.hs-art.is-still .hs-art__bar span, .hs-art.is-still .hs-wait__paint mask path, .hs-art.is-still .hs-art__brush { transition: none !important; }
+.hs-art.has-wait .hs-art__line { font-size: 14px; color: #5A4A44; margin-bottom: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-wait__me .hs-buddy__ear, .hs-wait__say.is-in, .hs-wait__fact-text.is-in { animation: none; }
+  .hs-wait__paint mask path, .hs-art.has-wait .hs-art__brush, .hs-art.has-wait .hs-art__bar span { transition: none; }
+}
+
+/* in journey mode the card sits in the journey's frame, which sizes the canvas (hs-journey-choose.css) */
+@media (max-height: 700px) {
+  .hs-jm__paint .hs-art.has-wait .hs-art__note { display: none; }
+  .hs-wait__talk { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+  .hs-wait__me { width: 44px; height: 44px; max-height: 44px; }
+  .hs-wait__bubble, .hs-wait__fact { min-height: 0; padding: 8px 12px 10px; }
+  .hs-wait__say, .hs-wait__fact-text { font-size: 15px; }
+}
+

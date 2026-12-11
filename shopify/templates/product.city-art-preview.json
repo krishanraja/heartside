@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "moved": {
+      "type": "hs-moved",
+      "settings": {}
+    }
+  },
+  "order": [
+    "moved"
+  ]
+}

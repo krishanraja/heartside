@@ -8,14 +8,22 @@
 # 5 October and chose to deploy to it directly from then on; the box keeps every
 # live push deliberate. Publishing is Krish's step, in Shopify admin.
 #
-# Before pushing it saves the theme's templates and section groups as a run
-# artifact ("theme-backup-..."), because pushing templates/*.json replaces any
-# theme-editor changes to them. Tick "header_memo_bar" to put the HS memo bar at
+# Before pushing it reads the store's product addresses (tools/preview/handle-check.mjs,
+# no browser): a broken one stops the run before anything is written, because a push
+# would carry index.json product settings that point at the clean handles. After the
+# push it reads the store back the same way, with the pushed theme's home page, product
+# pages and phone menu. It saves the theme's templates and section groups as a run artifact
+# ("theme-backup-run-..."), because pushing templates/*.json replaces any
+# theme-editor changes to them.
+#
+# This repository is public, so the logs, summary and artifact names carry no theme
+# id and no preview address: the target is named by its role and theme name only. Tick "header_memo_bar" to put the HS memo bar at
 # the top of the header and retire the v1 offer bar (.github/scripts/header-memo.mjs).
 # Tick "footer_company_note" to put the company note last in the footer group
-# (.github/scripts/footer-note.mjs).
+# (.github/scripts/footer-note.mjs). Tick "footer_remove_signup" to switch off Helio's email
+# signup ("Keep an eye on us") in the footer (.github/scripts/footer-signup.mjs).
 #
-# One-time setup (see docs/COWORK-PROMPT.md):
+# One-time setup:
 #   Repository secret SHOPIFY_CLI_THEME_TOKEN = a password from Shopify's free
 #   Theme Access app. Never commit it or paste it anywhere else.
 
@@ -38,11 +46,58 @@ on:
         required: false
         default: false
         type: boolean
+      bundle_offer:
+        description: "Memo bar: show the bundle saving (only once the Shopify discount exists). keep leaves it as it is."
+        required: false
+        default: "keep"
+        type: choice
+        options: ["keep", "on", "off"]
+      artist_touch_product:
+        description: "Memo bar: the Artist's touch add-on product handle, or none to clear it. Leave empty to keep it."
+        required: false
+        default: ""
+        type: string
+      christmas_deadline:
+        description: "Memo bar: last order date for Christmas as YYYY-MM-DD, or none to clear it. Leave empty to keep it."
+        required: false
+        default: ""
+        type: string
+      help_chat:
+        description: "Memo bar: the help chat in the corner. on writes the HS_HELP_CHAT_URL secret into the memo bar, off clears it. keep leaves it as it is."
+        required: false
+        default: "keep"
+        type: choice
+        options: ["keep", "on", "off"]
       footer_company_note:
         description: "Also put the company note (Mindmaker LLC, Mindmaker Ltd) at the bottom of the footer"
         required: false
         default: false
         type: boolean
+      footer_remove_signup:
+        description: "Also switch off the footer's email signup (\"Keep an eye on us\")"
+        required: false
+        default: false
+        type: boolean
+      footer_heartside:
+        description: "Also put the HS footer in place of Helio's footer and the company note (switched off, not deleted)"
+        required: false
+        default: false
+        type: boolean
+      head_heartside:
+        description: "Also put Heartside's head lines (favicons, touch icon, manifest, page colour) into the layout, switching Helio's icon, empty colour and bare Organization off (not deleted)"
+        required: false
+        default: false
+        type: boolean
+      favicon:
+        description: "Also set the theme's favicon to this file in Shopify Files (e.g. heartside-favicon.png). Leave empty to keep it."
+        required: false
+        default: ""
+        type: string
+      logo:
+        description: "Also set the header logo (top left) to this file in Shopify Files (e.g. heartside-icon-dachshund.png). Leave empty to keep it."
+        required: false
+        default: ""
+        type: string
       pull_only:
         description: "Only save the theme's current templates, section groups and settings as an artifact. Pushes nothing."
         required: false
@@ -74,9 +129,16 @@ jobs:
       SHOPIFY_FLAG_STORE: bnf1em-ge.myshopify.com
       SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
       SHOPIFY_CLI_NO_ANALYTICS: "1"
-      THEME_ID: ${{ inputs.theme_id }}
       THEME_NAME: ${{ inputs.theme_name }}
     steps:
+      # GitHub prints a job's env before the first step runs, so the theme id is read from the
+      # event and masked here, then exported, instead of sitting in the job's env (29 Oct: it showed
+      # once, unmasked, in the env dump of the first step)
+      - name: Keep the theme id out of the log
+        run: |
+          id=$(jq -r '.inputs.theme_id // ""' "$GITHUB_EVENT_PATH")
+          if [ -n "$id" ]; then echo "::add-mask::$id"; fi
+          echo "THEME_ID=$id" >> "$GITHUB_ENV"
       - name: Check inputs
         run: |
           if [ -z "$SHOPIFY_CLI_THEME_TOKEN" ]; then
@@ -87,6 +149,10 @@ jobs:
             echo "::error::theme_id must be digits only, for example 141234567890."
             exit 1
           fi
+          # the theme id and the store's address never reach this public log, not even inside the
+          # Shopify CLI's own output (its push report prints a preview address)
+          echo "::add-mask::$THEME_ID"
+          echo "::add-mask::$SHOPIFY_FLAG_STORE"
 
       - uses: actions/checkout@v4
         with:
@@ -104,32 +170,51 @@ jobs:
           shopify theme list --json > themes.json
           role=$(node -e 'const t=require("./themes.json").find(x=>String(x.id)===process.env.THEME_ID); console.log(t ? t.role : "missing")')
           name=$(node -e 'const t=require("./themes.json").find(x=>String(x.id)===process.env.THEME_ID); console.log(t ? t.name : "")')
-          echo "Target theme: $THEME_ID \"$name\" (role: $role)"
+          echo "Target theme: \"$name\" (role: $role)"
           if [ "$role" = "missing" ]; then
-            echo "::error::No theme with ID $THEME_ID in the store. Check the ID in the Customize URL."
+            echo "::error::No theme with that ID in the store. Check the ID in the Customize URL."
             exit 1
           fi
           if [ "$role" = "live" ] || [ "$role" = "main" ]; then
             if [ "${{ inputs.allow_live_theme }}" != "true" ]; then
-              echo "::error::Theme $THEME_ID is the LIVE theme. Tick allow_live_theme to push to it on purpose, or push to an unpublished copy."
+              echo "::error::The target is the LIVE theme. Tick allow_live_theme to push to it on purpose, or push to an unpublished copy."
               exit 1
             fi
-            echo "::warning::Theme $THEME_ID is the LIVE theme, and allow_live_theme is ticked. Shoppers see this push as soon as it lands."
+            echo "::warning::The target is the LIVE theme, and allow_live_theme is ticked. Shoppers see this push as soon as it lands."
           fi
           if [ "$name" != "$THEME_NAME" ]; then
-            echo "::error::Theme $THEME_ID is named \"$name\", not \"$THEME_NAME\". Nothing was pushed."
+            echo "::error::The target theme is named \"$name\", not \"$THEME_NAME\". Nothing was pushed."
+            exit 1
+          fi
+
+      # The product addresses, read from the public store without a browser. Exit 1 (a renamed
+      # handle, a 404, a lost template, the chat or phone menu pointing at nothing) stops here,
+      # before the backup and the push. Exit 2 (Cloudflare or the network kept it from reading
+      # the store) only warns. Pictures (the blank base, the Artist's touch stand-in) warn too:
+      # they are product media in Shopify admin, which this push cannot change.
+      - name: Check the product addresses before pushing
+        if: ${{ !inputs.pull_only }}
+        run: |
+          set +e
+          node tools/preview/handle-check.mjs --warn-media
+          code=$?
+          set -e
+          if [ "$code" = "2" ]; then
+            echo "::warning::The store could not be read from here (a Cloudflare challenge or a network error), so the product addresses were not checked. The push goes ahead; read the store back with the gates afterwards."
+          elif [ "$code" != "0" ]; then
+            echo "::error::A product address is broken (see above). Nothing was pushed."
             exit 1
           fi
 
       - name: Back up the theme's templates and section groups
         run: |
           mkdir -p backup
-          shopify theme pull --theme "$THEME_ID" --path backup --only "templates/*.json" --only "sections/*.json" --only "sections/hs2-*.liquid" --only "config/settings_data.json"
+          shopify theme pull --theme "$THEME_ID" --path backup --only "templates/*.json" --only "sections/*.json" --only "sections/hs2-*.liquid" --only "config/settings_data.json" --only "layout/theme.liquid" --only "sections/header.liquid" --only "snippets/meta-tags.liquid"
           node .github/scripts/editor-edits.mjs backup
 
       - uses: actions/upload-artifact@v4
         with:
-          name: theme-backup-${{ inputs.theme_id }}-run-${{ github.run_number }}
+          name: theme-backup-run-${{ github.run_number }}
           path: backup
           retention-days: 30
 
@@ -142,14 +227,39 @@ jobs:
           fi
 
       - name: Put the memo bar at the top of the header
-        if: ${{ inputs.header_memo_bar && !inputs.pull_only }}
+        if: ${{ (inputs.header_memo_bar || inputs.bundle_offer == 'on' || inputs.bundle_offer == 'off' || inputs.artist_touch_product != '' || inputs.christmas_deadline != '' || inputs.help_chat == 'on' || inputs.help_chat == 'off') && !inputs.pull_only }}
+        # the switches reach the script through the environment and are checked before use; the help
+        # chat's address is a secret (masked), read by the script from HS_HELP_URL, never an argument
+        env:
+          BUNDLE: ${{ inputs.bundle_offer }}
+          ARTIST: ${{ inputs.artist_touch_product }}
+          DEADLINE: ${{ inputs.christmas_deadline }}
+          HELP: ${{ inputs.help_chat }}
+          HS_HELP_URL: ${{ secrets.HS_HELP_CHAT_URL }}
         run: |
           if [ ! -f backup/sections/header-group.json ]; then
             echo "::error::The theme has no sections/header-group.json, so the header was left alone."
             exit 1
           fi
+          if [ -n "$ARTIST" ] && ! [[ "$ARTIST" =~ ^(none|[a-z0-9][a-z0-9-]{0,99})$ ]]; then
+            echo "::error::artist_touch_product must be a product handle (lowercase letters, digits, hyphens) or none."
+            exit 1
+          fi
+          args=()
+          if [ "$BUNDLE" = "on" ] || [ "$BUNDLE" = "off" ]; then args+=(--bundle "$BUNDLE"); fi
+          if [ -n "$ARTIST" ]; then args+=(--artist "$ARTIST"); fi
+          if [ -n "$DEADLINE" ] && ! [[ "$DEADLINE" =~ ^(none|[0-9]{4}-[0-9]{2}-[0-9]{2})$ ]]; then
+            echo "::error::christmas_deadline must be YYYY-MM-DD or none."
+            exit 1
+          fi
+          if [ -n "$DEADLINE" ]; then args+=(--deadline "$DEADLINE"); fi
+          if [ "$HELP" = "on" ] && [ -z "$HS_HELP_URL" ]; then
+            echo "::error::help_chat on needs the repository secret HS_HELP_CHAT_URL (the n8n workflow's production webhook)."
+            exit 1
+          fi
+          if [ "$HELP" = "on" ] || [ "$HELP" = "off" ]; then args+=(--help "$HELP"); fi
           cp backup/sections/header-group.json shopify/sections/header-group.json
-          node .github/scripts/header-memo.mjs shopify/sections/header-group.json
+          node .github/scripts/header-memo.mjs shopify/sections/header-group.json "${args[@]}"
 
       - name: Put the company note at the bottom of the footer
         if: ${{ inputs.footer_company_note && !inputs.pull_only }}
@@ -161,6 +271,83 @@ jobs:
           cp backup/sections/footer-group.json shopify/sections/footer-group.json
           node .github/scripts/footer-note.mjs shopify/sections/footer-group.json
 
+      - name: Switch off the footer's email signup
+        if: ${{ inputs.footer_remove_signup && !inputs.pull_only }}
+        run: |
+          if [ ! -f backup/sections/footer-group.json ]; then
+            echo "::error::The theme has no sections/footer-group.json, so the footer was left alone."
+            exit 1
+          fi
+          # build on the company-note step's copy when both are ticked
+          [ -f shopify/sections/footer-group.json ] || cp backup/sections/footer-group.json shopify/sections/footer-group.json
+          node .github/scripts/footer-signup.mjs shopify/sections/footer-group.json
+
+      - name: Put the HS footer in place of Helio's
+        if: ${{ inputs.footer_heartside && !inputs.pull_only }}
+        run: |
+          if [ ! -f backup/sections/footer-group.json ]; then
+            echo "::error::The theme has no sections/footer-group.json, so the footer was left alone."
+            exit 1
+          fi
+          # build on the other footer steps' copy when they are ticked too
+          [ -f shopify/sections/footer-group.json ] || cp backup/sections/footer-group.json shopify/sections/footer-group.json
+          node .github/scripts/footer-heartside.mjs shopify/sections/footer-group.json
+
+      - name: Put Heartside's head lines into the layout
+        if: ${{ inputs.head_heartside && !inputs.pull_only }}
+        run: |
+          if [ ! -f backup/layout/theme.liquid ]; then
+            echo "::error::The theme has no layout/theme.liquid, so the head was left alone."
+            exit 1
+          fi
+          mkdir -p shopify/layout
+          cp backup/layout/theme.liquid shopify/layout/theme.liquid
+          # Helio's header writes a bare Organization and meta-tags an empty theme colour; switch those off
+          # too when the theme has them (3 Nov: two Organizations in the structured data)
+          extra=""
+          for f in sections/header.liquid snippets/meta-tags.liquid; do
+            if [ -f "backup/$f" ]; then cp "backup/$f" "shopify/$f"; extra="$extra shopify/$f"; fi
+          done
+          node .github/scripts/head-heartside.mjs shopify/layout/theme.liquid $extra
+
+      - name: Set the favicon
+        if: ${{ inputs.favicon != '' && !inputs.pull_only }}
+        # the file name reaches the shell through the environment, never through the script
+        # text, and must look like a plain file name before anything reads it
+        env:
+          FAVICON: ${{ inputs.favicon }}
+        run: |
+          if ! [[ "$FAVICON" =~ ^[A-Za-z0-9_.-]+\.(png|jpg|jpeg|gif|webp|svg)$ ]]; then
+            echo "::error::favicon must be a plain file name from Shopify Files, for example heartside-favicon.png."
+            exit 1
+          fi
+          if [ ! -f backup/config/settings_data.json ]; then
+            echo "::error::The backup has no config/settings_data.json, so the favicon was left alone."
+            exit 1
+          fi
+          mkdir -p shopify/config
+          cp backup/config/settings_data.json shopify/config/settings_data.json
+          node .github/scripts/set-favicon.mjs shopify/config/settings_data.json "$FAVICON"
+
+      - name: Set the header logo
+        if: ${{ inputs.logo != '' && !inputs.pull_only }}
+        # as the favicon: the name comes through the environment and must be a plain file name
+        env:
+          LOGO: ${{ inputs.logo }}
+        run: |
+          if ! [[ "$LOGO" =~ ^[A-Za-z0-9_.-]+\.(png|jpg|jpeg|gif|webp|svg)$ ]]; then
+            echo "::error::logo must be a plain file name from Shopify Files, for example heartside-icon-dachshund.png."
+            exit 1
+          fi
+          if [ ! -f backup/config/settings_data.json ]; then
+            echo "::error::The backup has no config/settings_data.json, so the logo was left alone."
+            exit 1
+          fi
+          mkdir -p shopify/config
+          # the favicon step may have written the settings already; build on its copy
+          [ -f shopify/config/settings_data.json ] || cp backup/config/settings_data.json shopify/config/settings_data.json
+          node .github/scripts/set-favicon.mjs shopify/config/settings_data.json "$LOGO" logo
+
       - name: Push Heartside files into the copy
         if: ${{ !inputs.pull_only }}
         run: |
@@ -169,10 +356,27 @@ jobs:
           # allow_live_theme is ticked (the "Refuse the live theme" step has already checked)
           live=""
           if [ "${{ inputs.allow_live_theme }}" = "true" ]; then live="--allow-live"; fi
-          shopify theme push --theme "$THEME_ID" --path shopify --nodelete $live --ignore "preview/*" --ignore "pixels/*" --ignore "README.md" 2>&1 | tee push.log
+          shopify theme push --theme "$THEME_ID" --path shopify --nodelete $live --ignore "preview/*" --ignore "pixels/*" --ignore "apps/*" --ignore "notifications/*" --ignore "README.md" 2>&1 | tee push.log
           # The CLI exits 0 even when Shopify rejects files, so read its report
           if grep -q -e "pushed with errors" -e "─ error" push.log; then
             echo "::error::Shopify rejected one or more files (see the error boxes above). The theme is partly updated."
+            exit 1
+          fi
+
+      # The same check after the push, with the pushed theme's own home page and phone menu,
+      # read through Shopify's theme preview; the id never reaches the log
+      - name: Read the store back
+        if: ${{ success() && !inputs.pull_only }}
+        run: |
+          sleep 10
+          set +e
+          node tools/preview/handle-check.mjs --theme "$THEME_ID" --warn-media
+          code=$?
+          set -e
+          if [ "$code" = "2" ]; then
+            echo "::warning::The store could not be read back from here (a Cloudflare challenge or a network error). Run preview-acceptance.mjs, live-gate.mjs and handle-check.mjs from a session."
+          elif [ "$code" != "0" ]; then
+            echo "::error::After the push, a product address, the chat's gift list or the phone menu is broken (see above)."
             exit 1
           fi
 
@@ -180,9 +384,8 @@ jobs:
         if: success()
         run: |
           {
-            if [ "${{ inputs.pull_only }}" = "true" ]; then echo "### Saved theme $THEME_ID (nothing pushed)"; else echo "### Pushed to theme $THEME_ID"; fi
+            if [ "${{ inputs.pull_only }}" = "true" ]; then echo "### Saved the theme \"$THEME_NAME\" (nothing pushed)"; else echo "### Pushed to the theme \"$THEME_NAME\""; fi
             echo ""
-            echo "Open Shopify admin > Online Store > Themes > the copy > Customize to finish setup."
+            echo "Open the copy from Shopify admin > Themes to preview it, or Customize it to finish setup."
             echo "The theme's templates and section groups from before this push are saved under Artifacts."
-            echo "Preview: https://bnf1em-ge.myshopify.com/?preview_theme_id=$THEME_ID"
           } >> "$GITHUB_STEP_SUMMARY"
