@@ -6,4 +6,6 @@ Rendering condition: CairoSVG and rsvg-convert were unavailable; installing Cair
 
 Next: Krish selects A, B or C from sheet.png; replacing the production avatar belongs to the subsequent card.
 
-North Star check (2026-11-10): holds. This delivers a reassuring help-chat face for review; no deployment or sales improvement was measured. NOW.md's recorded U5 state is unchanged. This note stays inside the card's write allowlist rather than changing NOW.md or now-notes.
+North Star check (2026-12-11): holds. This delivers a reassuring help-chat face for review; no deployment or sales improvement was measured. NOW.md's recorded U5 state is unchanged. This note stays inside the card's write allowlist rather than changing NOW.md or now-notes.
+
+Reverified (2026-12-11): regenerated sheet.png using the Pillow fallback and reran the exact card acceptance command successfully. Reviewed the sheet at 44, 96 and 256 px on both backgrounds; all three faces and headset booms are visible. CairoSVG, rsvg-convert and the system Rsvg namespace are unavailable in this environment. The existing SVGs and script were retained. No sales readback or deployment was performed.
