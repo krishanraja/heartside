@@ -9,6 +9,7 @@ import argparse
 import math
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -19,6 +20,27 @@ INK = '#121010'
 STAMP = '#A8284E'
 ASSETS = ROOT / 'shopify/assets'
 SIZES = ((1200, 630), (1200, 1200))
+
+
+def source_art():
+    """Use the approved input, including an untracked copy in the main worktree.
+
+    Asset binaries may be present only in the main checkout. Resolve that
+    checkout through Git rather than hardcoding a machine-specific path. Never
+    substitute a different picture or copy an input into this card's outputs.
+    """
+    relative = Path('shopify/assets/hs-ex-set-golden.webp')
+    local = ROOT / relative
+    if local.is_file():
+        return local
+    result = subprocess.run(
+        ['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+        cwd=ROOT, capture_output=True, text=True, check=True)
+    shared = Path(result.stdout.strip()).parent / relative
+    if not shared.is_file():
+        raise FileNotFoundError(f'Approved input missing: {local} (also checked {shared})')
+    print(f'Using approved source from main worktree: {shared}')
+    return shared
 
 
 class Fonts:
@@ -87,9 +109,9 @@ def line(image, fonts, text, xy, family, size, color, weight=400,
     return size
 
 
-def picture(image, box, radius):
+def picture(image, box, radius, art):
     x, y, w, h = box
-    with Image.open(ASSETS / 'hs-ex-set-golden.webp') as source:
+    with Image.open(art) as source:
         crop = ImageOps.fit(source.convert('RGB'), (w, h),
                             method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
     mask = Image.new('L', (w, h), 255 if not radius else 0)
@@ -125,10 +147,10 @@ def footer(image, fonts, y, available):
     line(image, fonts, 'Free US shipping', (x, y), 'sans', size, '#8A4A2B', available=available - (x - 64))
 
 
-def render(size, fonts):
+def render(size, fonts, art):
     image = Image.new('RGB', size, CREAM)
     square = size[1] == 1200
-    picture(image, (0, 0, 1200, 700) if square else (640, 40, 520, 550), 0 if square else 24)
+    picture(image, (0, 0, 1200, 700) if square else (640, 40, 520, 550), 0 if square else 24, art)
     tag(image, fonts, 12 if square else 652, 12 if square else 52)
     with Image.open(ROOT / 'design/brand-v4/icon-1024.png') as heart:
         heart = heart.convert('RGBA').resize((56, 56), Image.Resampling.LANCZOS)
@@ -173,11 +195,12 @@ def main():
     if args.check is not None:
         return check(args.check)
     args.out.mkdir(parents=True, exist_ok=True)
+    art = source_art()
     with tempfile.TemporaryDirectory(prefix='heartside-share-fonts-') as temporary:
         fonts = Fonts(temporary)
         for size in SIZES:
             path = args.out / f'share-{size[0]}x{size[1]}.jpg'
-            render(size, fonts).save(path, 'JPEG', quality=86, optimize=True)
+            render(size, fonts, art).save(path, 'JPEG', quality=86, optimize=True)
             print(f'Wrote {path} ({path.stat().st_size} bytes)')
     return check(args.out)
 
