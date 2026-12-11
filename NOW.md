@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-10
+as_of: 2026-12-11
 head: ee834f1
 lifecycle: live
 production_url: https://heartside.io
@@ -35,7 +35,7 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-10)
+## Where it is right now (as of 2026-12-11)
 
 The three current core products are active in Shopify: illustrated mug ($45), unframed/framed portrait ($59/$119) and word-free sherpa blanket ($129). The reviewed theme was published on 27 October, the storefront password is off, and uncookied readback returned HTTP 200 on the homepage and all three product pages with all ten variants at the expected prices. That is route and configuration acceptance, not a fresh interactive checkout. A fee-free compatibility order for one $129 blanket reached Teeinblue and produced an inspectable 15,900 x 18,900 print file; fulfilment stays on manual review. It is not a physical sample, and physical quality and real paid fulfilment are future evidence, not launch claims. Krish will place the real sample blanket order himself.
 
@@ -60,10 +60,6 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 - 2026-11-16 the growth engine found cold social visitors convert at zero on the homepage, and nine named quotes on it with no permission on record.
 - 2026-11-16 Krish approved the biggest tap cut proposed for cold social traffic: "Whatever you recommend for the best quality."
 - 2026-11-15 The order workflows run on slower timers to stay inside n8n's monthly execution cap (Krish, 15 Nov).
-- 2026-11-10 Krish replaced the wordmark and the watercolor heart with the dachshund icon on 10 Nov.
-- 2026-11-10 Krish asked to be discoverable in every way by search and AI; the store had six answers and product titles without search terms.
-- 2026-11-10 Krish's Facebook ad still showed the October card (the retired worded print, ornaments and pillows); the new set shows the current gifts and the note.
-- 2026-11-10 the reviewer photos Krish added in the theme editor are kept in the repo, so a theme push can no longer wipe them.
 
 ## What is next and what is waiting on Krish
 

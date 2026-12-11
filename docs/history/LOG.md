@@ -4,6 +4,14 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-11
+
+- stamped at `ee834f1`: no product commits since 2026-12-01; NOW.md re-dated. The North Star check line (2026-11-17, holds) is carried forward unchanged, since only a session that re-read the North Star can re-date it; the audit warning stays open.
+- rolled from NOW.md: 2026-11-10 Krish replaced the wordmark and the watercolor heart with the dachshund icon on 10 Nov.
+- rolled from NOW.md: 2026-11-10 Krish asked to be discoverable in every way by search and AI; the store had six answers and product titles without search terms.
+- rolled from NOW.md: 2026-11-10 Krish's Facebook ad still showed the October card (the retired worded print, ornaments and pillows); the new set shows the current gifts and the note.
+- rolled from NOW.md: 2026-11-10 the reviewer photos Krish added in the theme editor are kept in the repo, so a theme push can no longer wipe them.
+
 ## 2026-12-09
 
 - stamped at `ee834f1`: no product commits since 2026-12-01; NOW.md re-dated. The North Star check line (2026-11-17, holds) is left as written, since only a session that re-read the North Star can re-date it.
