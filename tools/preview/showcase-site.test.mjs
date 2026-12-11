@@ -24,7 +24,7 @@ test('every picture records the approved file it came from', () => {
   }
 });
 
-test('the showcase shows each picture with its manifest alt and size, labeled Example', () => {
+test('the showcase shows each picture with its manifest alt and size, with no Example badge', () => {
   // 3 Nov: the six sets are the first screen's hero, in the journey section; the rest stay in the showcase
   const tags = [...(showcase + journey).matchAll(/render 'hs-showcase-fig', id: '([a-z-]+)', w: (\d+), h: (\d+), alt: '([^']*)'/g)];
   assert.ok(tags.length >= 21, 'every picture is placed');
@@ -35,7 +35,8 @@ test('the showcase shows each picture with its manifest alt and size, labeled Ex
     assert.ok(alt.startsWith('Example') || alt.startsWith('Reference photo'), id + ' alt says what it is');
   }
   const fig = read('shopify/snippets/hs-showcase-fig.liquid');
-  assert.match(fig, /<span class="hss-tag">Example<\/span>/);
+  // Krish, 2 Nov: "We never need EXAMPLE badges anywhere"; the alt text says what each picture is
+  assert.doesNotMatch(fig, /hss-tag|>\s*Example\s*</);
 });
 
 test('the six journey style cards and the first-screen picture use the approved set', () => {
@@ -52,9 +53,10 @@ test('the pug gallery is gone from the theme', () => {
   }
 });
 
-test('the homepage places the showcase after the journey and the steps hide it', () => {
+test('the homepage places the showcase after the journey, then the reviews (10 Nov), and the steps hide them', () => {
   const index = JSON.parse(read('shopify/templates/index.json'));
-  assert.deepEqual(index.order, ['gift', 'showcase']);
+  assert.deepEqual(index.order, ['gift', 'showcase', 'reviews']);
+  assert.match(read('shopify/assets/hs-reviews.css'), /html\.hsj-routed \.hsr[^{]*\{ display: none; \}/);
   assert.equal(index.sections.showcase.type, 'hs-showcase');
   assert.match(read('shopify/assets/hs-showcase.css'), /html\.hsj-routed \.hss[^{]*\{ display: none; \}/);
 });

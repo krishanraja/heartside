@@ -79,6 +79,7 @@
     '</button>' +
     '<section class="hs-help__panel" id="hs-help-panel" role="dialog" aria-modal="false" aria-labelledby="hs-help-title" hidden>' +
       '<header class="hs-help__head">' +
+        '<span class="hs-help__grab" aria-hidden="true"></span>' +
         '<span class="hs-help__face hs-help__face--head" aria-hidden="true">' + face + '<span class="hs-help__dot"></span></span>' +
         '<div class="hs-help__titles"><h2 class="hs-help__title" id="hs-help-title">Heartside Help</h2>' +
         '<p class="hs-help__sub">Instant answers from our help assistant. Real people are one tap away.</p></div>' +
@@ -112,6 +113,18 @@
   var input = compose.querySelector('textarea');
   var errEl = handoff.querySelector('.hs-help__error');
   var busy = false;
+  // phones and tablets: focusing a field opens the keyboard over the chat, so nothing is focused by itself
+  // there; the buyer taps the field when they want to type (Krish, 10 Nov)
+  var touchy = !!(window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches);
+  var titleEl = panel.querySelector('.hs-help__title'); titleEl.setAttribute('tabindex', '-1');
+  function focusSoon(el) {
+    setTimeout(function () {
+      // never pull the cursor out of a field the buyer has already tapped into
+      var a = document.activeElement;
+      if (a && panel.contains(a) && /INPUT|TEXTAREA/.test(a.tagName)) return;
+      (touchy ? titleEl : el).focus({ preventScroll: true });
+    }, 30);
+  }
 
   var GREETING = "Hi there, welcome to Heartside. I'm the help assistant, and I'm happy to help with anything: your photo, the gifts, delivery or an order.\n\nTap a question below or type your own. And if you'd rather talk to a real person, that's one tap away.";
 
@@ -127,6 +140,7 @@
     st.msgs.forEach(function (m) { log.appendChild(bubble(m)); });
     drawChips();
     handoff.hidden = !st.form || !!st.sent;
+    panel.classList.toggle('has-form', !!st.form && !st.sent);
     compose.hidden = !!st.form && !st.sent;
     scroll();
   }
@@ -158,10 +172,40 @@
     panel.hidden = !open;
     root.classList.toggle('is-open', open);
     launch.setAttribute('aria-expanded', String(open));
-    if (open) { drawAll(); setTimeout(function () { (st.form && !st.sent ? handoff.querySelector('input') : input).focus({ preventScroll: true }); }, 30); }
+    if (open) { drawAll(); focusSoon(st.form && !st.sent ? handoff.querySelector('input') : input); fit(); }
     else launch.focus({ preventScroll: true });
   }
   launch.addEventListener('click', function () { setOpen(!st.open); });
+
+  // phones: drag the sheet down by its header to close it; a short drag springs back
+  var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  (function () {
+    var head = panel.querySelector('.hs-help__head'), y0 = 0, t0 = 0, dy = 0, dragging = false;
+    function phone() { return window.innerWidth < 600; }
+    head.addEventListener('pointerdown', function (e) {
+      if (!phone() || e.button > 0 || e.target.closest('button')) return;
+      dragging = true; y0 = e.clientY; t0 = Date.now(); dy = 0;
+      panel.classList.add('is-dragging');
+      try { head.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      dy = Math.max(0, e.clientY - y0);
+      panel.style.transform = 'translateY(' + dy + 'px)';
+    });
+    function end() {
+      if (!dragging) return;
+      dragging = false; panel.classList.remove('is-dragging');
+      var fast = dy > 40 && dy / Math.max(1, Date.now() - t0) > 0.5;
+      if (dy > 110 || fast) {
+        panel.style.transform = 'translateY(100%)';
+        setTimeout(function () { panel.style.transform = ''; setOpen(false); }, reduceMotion ? 0 : 180);
+      } else panel.style.transform = '';
+    }
+    head.addEventListener('pointerup', end);
+    head.addEventListener('pointercancel', end);
+    head.addEventListener('lostpointercapture', end);
+  })();
   root.querySelector('.hs-help__close').addEventListener('click', function () { setOpen(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) setOpen(false); });
 
@@ -170,25 +214,31 @@
     if (st.sent) { add('assistant', 'The team already has this chat and will email you at ' + st.sent + ' within 6 hours. Anything you add here, they will see too if you send it again.'); return; }
     if (lead) add('assistant', lead);
     st.form = true; st.offered = true; save(); drawAll();
-    setTimeout(function () { handoff.querySelector('input').focus({ preventScroll: true }); }, 30);
+    focusSoon(handoff.querySelector('input'));
+    if (touchy) requestAnimationFrame(function () { handoff.scrollIntoView({ block: 'end' }); });
   }
   handoff.querySelector('[data-hs-help-cancel]').addEventListener('click', function () {
-    st.form = false; save(); drawAll(); input.focus({ preventScroll: true });
+    st.form = false; save(); drawAll(); focusSoon(input);
   });
   handoff.addEventListener('submit', function (e) {
     e.preventDefault();
     var email = handoff.email.value.trim(), name = handoff.name.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { errEl.textContent = 'That email does not look right. Could you check it?'; errEl.hidden = false; handoff.email.focus(); return; }
     errEl.hidden = true;
-    var btn = handoff.querySelector('.hs-help__primary'); btn.disabled = true; btn.textContent = 'Sending';
+    var btn = handoff.querySelector('.hs-help__primary'); btn.disabled = true; btn.classList.add('is-sending'); btn.classList.remove('is-retry'); btn.innerHTML = '<span class="hs-help__spin" aria-hidden="true"></span>Sending';
     post({ action: 'handoff', email: email, name: name, messages: st.msgs, page: location.pathname }).then(function (r) {
       if (!r || !r.ok) throw new Error('not sent');
+      btn.classList.remove('is-sending'); btn.classList.add('is-sent'); btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sent';
+      return new Promise(function (ok) { setTimeout(ok, reduceMotion ? 0 : 650); }).then(function () {
       st.sent = email; st.form = false; save();
       add('assistant', 'Thank you' + (name ? ', ' + name.split(' ')[0] : '') + '. You are all set. Someone from the Heartside team has this chat and will email you at ' + email + ' within the next 6 hours. You are in good hands.');
       drawAll();
+      btn.classList.remove('is-sent'); btn.disabled = false; btn.textContent = 'Send to the team';
+      });
     }).catch(function () {
-      errEl.textContent = 'That did not send. Please try once more, or email krish@heartside.io.'; errEl.hidden = false;
-    }).then(function () { btn.disabled = false; btn.textContent = 'Send to the team'; });
+      errEl.textContent = "That didn't go through, sorry. Tap Try again, or email krish@heartside.io."; errEl.hidden = false;
+      btn.classList.remove('is-sending'); btn.classList.add('is-retry'); btn.disabled = false; btn.textContent = 'Try again';
+    });
   });
 
   // ---- asking
@@ -261,6 +311,29 @@
   window.addEventListener('scroll', soon, { passive: true });
   if ('MutationObserver' in window) new MutationObserver(soon).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   lift();
+
+  // phones: when the keyboard opens, the sheet shrinks to the space above it, the header gets compact,
+  // and while the email form is up the chat log steps aside, so the field being typed in is always in view
+  var baseH = 0;
+  window.addEventListener('orientationchange', function () { baseH = 0; });
+  function fit() {
+    var vv = window.visualViewport;
+    if (!vv || window.innerWidth >= 600 || panel.hidden) { panel.style.top = panel.style.height = ''; root.classList.remove('is-kb'); return; }
+    // some phone browsers shrink the layout viewport along with the visual one when the keyboard opens, so
+    // compare against the tallest height seen (the closed-keyboard height), not the current innerHeight
+    var a0 = document.activeElement, typing_ = !!(a0 && panel.contains(a0) && /INPUT|TEXTAREA/.test(a0.tagName));
+    var cur = Math.max(window.innerHeight, vv.height);
+    if (!typing_ || cur > baseH) baseH = cur;
+    var kb = vv.height < baseH * 0.8 || (typing_ && vv.height < baseH - 150);
+    root.classList.toggle('is-kb', kb);
+    if (kb) { panel.style.top = Math.round(vv.offsetTop) + 'px'; panel.style.height = Math.round(vv.height) + 'px'; }
+    else { panel.style.top = panel.style.height = ''; }
+    var a = document.activeElement;
+    if (kb && a && panel.contains(a) && /INPUT|TEXTAREA/.test(a.tagName)) requestAnimationFrame(function () { a.scrollIntoView({ block: 'nearest' }); });
+    if (kb) scroll();
+  }
+  if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
+  panel.addEventListener('focusin', function () { setTimeout(fit, 250); });
 
   // test hook
   window.__hsHelp = { ask: ask, open: function () { setOpen(true); }, state: function () { return st; }, answers: A, lift: lift };

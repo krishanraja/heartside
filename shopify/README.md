@@ -13,7 +13,37 @@ Before a theme change, inspect the current source and guarded workflow, identify
 - `tools/preview/preview-acceptance.mjs` checks the real store, live or an unpublished theme (`--theme`), the way a buyer meets it, without calling the paid AI or writing to a cart. Run it after every theme push; `live-gate.mjs` adds the layout checks.
 - The chat offers one Christmas reminder by email on the choose screen (Shopify's customer form, tags `newsletter` and `buddy-reminder`). Someone must send that reminder before the delivery cut-off.
 
+## 16 November: the social landing, attribution, no badges, reviews held (needs Krish's yes)
+
+Record: `docs/evidence/2026-11-16-social-landing.md`. Nothing here is live until the branch is merged and the guarded push runs.
+
+- **Social landing** (`sections/hs-social.liquid`, `templates/product.social.json`): any gift's page with `?view=social`, so no page is created in Shopify. `?hook=` picks the headline from the section's hook blocks (`love`, `roast`, `file`, `christmas`; the first is the default). The real product photo, title and prices come from Shopify. The button opens the journey at the photo with the gift ticked (`/?gift=<gift>&step=photo`). Tests: `tools/preview/social-landing.browser.test.mjs`; `render.mjs` writes `product-<gift>-social.html`.
+- **Attribution** (`assets/hs-attribution.js`, loaded by the landing, the homepage and every gift page): a visit with `utm_*` writes them, the landing page with its hook, and the day to the cart's attributes once per campaign per tab, which Shopify copies to the order. `hs-journey.js` `giftURL()` now carries the `utm_*` onto the gift pages (a live walk on 16 Nov found them dropped there). Nothing else in the theme writes cart attributes.
+- **No Example badges** (Krish, 2 Nov: "We never need EXAMPLE badges anywhere"): the overlay is gone from the showcase, the journey's style and gift cards, the cart drawer, the product gallery and its live preview, the Answers card and the rollback chat. Alt text still says "Example:", and the blanket's "Example placement only" sentence stays. The badge CSS is left in place, unused.
+- **What people say** is switched off (`"disabled": true` on `reviews` in `templates/index.json`) and its four quotes are out of `/llms.txt`, until each person's permission is on record. The blocks keep every word.
+
+## 10 November: search and AI answers (SEO and GEO)
+
+- **Structured data** (`snippets/hs-schema.liquid`):
+  - every Offer carries free US shipping, with its 2 to 5 handling days and 3 to 7 transit days;
+  - the Organization carries a contact point and the topics it knows;
+  - the homepage graph adds an FAQPage drawn from the live policies;
+  - the Answers library (`sections/hs-answers-index.liquid`) lists every article as a CollectionPage. Tests: `tools/preview/core-schema.test.mjs`.
+- **`/llms.txt`** (`templates/llms.txt.liquid`) adds the savings, the card, the Christmas date, the styles and tones, every Answers article, four quotes from "What people say", and the help chat.
+- **Set in Shopify, not in this repo** (Admin API, 10 Nov):
+  - SEO titles and descriptions on the four products, the All gifts collection (with a description), the Answers blog and the contact page;
+  - `seo.hidden` on the empty frontpage collection and on `/pages/card`;
+  - 13 new Answers articles (source: `content/answers/2026-11-10-answers.py`), each with its own search description;
+  - the December 4 date in the Christmas gift article.
+
 ## 10 November: the help chat in the corner
+
+- **What people say** (`sections/hs-reviews.liquid`, `assets/hs-reviews.css`, `hs-reviews.js`) sits under the showcase on the homepage.
+  - It holds nine quotes in the people's own words (blocks in `templates/index.json`). A block's photo is optional: add it in the theme editor, only with the person's permission; without one, the card shows their initials.
+  - It moves one card every 6 s and loops. It stays still on hover, focus, touch, a hidden tab and the Pause button, and never moves under reduced motion. Swipe and the arrows always work.
+  - `copy-lint.mjs` skips a quote's headline and words, since they are the customer's words, not ours.
+  - Tests: `tools/preview/reviews.browser.test.mjs`.
+- **The help chat's phone sheet** closes with a drag down from its header. Its handoff button shows Sending, then Sent, and Try again if the send fails. Both ideas were borrowed from 21st.dev components and written in plain JS, with no React.
 
 - **Help chat** (`snippets/hs-help.liquid`, `assets/hs-help.js`, `hs-help.css`, `hs-help-agent.svg`; `n8n/HELP-CHAT.md`). The memo strip renders it on every page except the printable card.
   - It shows only while the memo strip's **Help chat address** setting holds the n8n webhook. The guarded push writes that address from the `HS_HELP_CHAT_URL` secret (`help_chat: on`), and `off` clears it.
@@ -68,6 +98,7 @@ Krish's 4 November purchase found three paintings, a second colour choice and th
   - In journey mode (`?journey=1`) the page steps aside for one frame. An inline check sets `hs-jm-on` while the page parses, so the product page never paints under it.
   - The photo goes to Teeinblue by itself, once (hs2.js `journeyAutoSend`).
   - The studio shows from the first paint of the page: the easel (`data-hs-jm-easel`) carries the buyer's own photo until hs2.js shows its painting card in the same place. It ends about 6 s after the tap (at least 2.5 s after the script runs), then the questions run in the same frame while it paints. Later gifts ask nothing. On desktop the questions use the studio's own 1040 px card.
+  - The painting shows the moment it is ready (Ruling, Krish, 2026-11-16: show the painting as soon as it is ready; the note's questions come after the reveal). Back by the end of the studio, the studio goes straight to the reveal. Back while the buyer answers, it shows at the next question's boundary (`hs-journey.js` `advance()` asks `HSJourney.hold()`), never in the middle of a question, so a half-typed name stays. The reveal then says "Next: the note in the box": the questions still open follow it, and the tick and Add to cart wait until they are answered, because the note's four lines (`_hs_lines`), the names and the answers (`_hs_answers`, `_hs_ship_to`) go on the order with the gift. The painting shown is remembered per gift and journey (`hs-jm-seen:<handle>:<journey time>`), so it interrupts once; a repaint is a new painting. Back from the reveal returns to the question just answered, and Back from the first question after it returns to the painting. The progress line stands where the next open question does, so it never runs backwards.
   - The reveal shows Teeinblue's own mockups ("On the gift") and the whole print, uncropped. The last gift's reveal says the Christmas date from the memo strip's `data-deadline`, only until that day ends.
   - A gift already added from this journey says so on Back (`hs-jm-added:<handle>:<journey time>`), and never paints again.
   - One tick and one add. Teeinblue's framing box is saved, never shown.
@@ -96,7 +127,7 @@ Krish's 4 November purchase found three paintings, a second colour choice and th
 
 - **First screen** (`sections/hs-journey.liquid`). It holds the Christmas offer card, the six-sets reel as the hero, one price line, and the button pinned to the bottom on phones. The offer card shows hs2.js's countdown and "Free US shipping", plus the bundle saving, but only while the memo strip's `bundle_offer_live` is on. The reel is the one `hs-showcase.js` already ran; it now runs every `[data-hss]` block on the page. The button is `.hs-btn-heart` (`hs-brand.css`): the logo heart pink `--hs-heart` with an ink label, pulsing, and still under reduced motion. The old example, intro, time, trust and legal settings stay in the schema, marked retired, so a saved theme still loads.
 - **Below it** (`sections/hs-showcase.liquid`). The slider and the strip each have a heading only. Strip cards are one height, the credit is one line that opens to the full credit, and the footer is compact on phones.
-- **Head** (`snippets/hs-head.liquid`). It holds every favicon size (byte copies of `design/brand-v4/`), the touch icon, `assets/hs-manifest.json` and the page colour. Tick `head_heartside` on the guarded push: `.github/scripts/head-heartside.mjs` renders the snippet in the layout and switches Helio's single icon and empty colour off; `--restore` undoes it. `/favicon.ico` needs a Shopify URL redirect to `favicon.ico` in Files.
+- **Head** (`snippets/hs-head.liquid`). It holds every favicon size (byte copies of `design/brand-v5/`, the dachshund with the heart letter, since 10 Nov 2026), the touch icon, `assets/hs-manifest.json` and the page colour. Tick `head_heartside` on the guarded push: `.github/scripts/head-heartside.mjs` renders the snippet in the layout and switches Helio's single icon and empty colour off; `--restore` undoes it. `/favicon.ico` needs a Shopify URL redirect to `favicon.ico` in Files. **Header logo:** the top-left icon is the theme's `logo` setting, `heartside-icon-dachshund.png` in Shopify Files (the same tile at 1024 px). Set it with the push's `logo` input (`.github/scripts/set-favicon.mjs ... logo`, which also sets the heights to 44 and 36 px); `hs-brand.css` rounds its corners.
 - **Checks.** `tools/preview/homepage-phone.browser.test.mjs` covers four phone sizes. `live-gate.mjs` now also reads the home page head (`--head off` skips it).
 
 ## 30 October: the breed examples

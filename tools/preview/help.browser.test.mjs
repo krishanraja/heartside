@@ -84,8 +84,9 @@ test('a typed question goes to the workflow with the chat and comes back with ch
 test('asking for a person shows the email form; sending it promises a reply within 6 hours', async () => {
   const { ctx, p, calls } = await open({ width: 390, height: 844 }, '', b => b.action === 'handoff' ? { ok: true } : {});
   await p.click('.hs-help__launch');
+  await p.waitForSelector('#hs-help-input');
   await p.fill('#hs-help-input', 'Can I talk to someone about my order?');
-  await p.keyboard.press('Enter');
+  await p.click('.hs-help__send');
   await p.waitForSelector('.hs-help__handoff:not([hidden])');
   assert.equal(calls.length, 0, 'no AI call for a plain request for a person');
   await p.click('.hs-help__primary');
@@ -147,5 +148,84 @@ test('the chat stays with the buyer from page to page in one visit', async () =>
   await p.reload();
   await p.waitForSelector('.hs-help__panel:not([hidden])');
   assert.match(await p.textContent('.hs-help__log'), /Illustrated mug, \$45/);
+  await ctx.close();
+});
+
+test('on a phone, dragging the sheet down by its header closes it; a short drag springs back', async () => {
+  const { ctx, p } = await open({ width: 390, height: 844 });
+  await p.click('.hs-help__launch');
+  // a finger on the header, as a phone sends it: down, a few moves, up
+  const drag = (dy) => p.evaluate(async (dy) => {
+    const head = document.querySelector('.hs-help__head'), r = head.getBoundingClientRect();
+    const x = r.left + 60, y = r.top + 30, o = { bubbles: true, pointerId: 7, pointerType: 'touch', isPrimary: true, button: 0, clientX: x };
+    head.dispatchEvent(new PointerEvent('pointerdown', Object.assign({}, o, { clientY: y })));
+    for (let i = 1; i <= 4; i++) { await new Promise(res => setTimeout(res, 60)); head.dispatchEvent(new PointerEvent('pointermove', Object.assign({}, o, { clientY: y + dy * i / 4 }))); }
+    head.dispatchEvent(new PointerEvent('pointerup', Object.assign({}, o, { clientY: y + dy })));
+  }, dy);
+  await drag(40);
+  await p.waitForTimeout(300);
+  assert.equal(await p.locator('.hs-help__panel').isVisible(), true, 'a short drag keeps it open');
+  await drag(220);
+  await p.waitForSelector('.hs-help__panel', { state: 'hidden' });
+  assert.equal(await p.getAttribute('.hs-help__launch', 'aria-expanded'), 'false');
+  await ctx.close();
+});
+
+test('a handoff that fails says so and offers Try again; the retry sends', async () => {
+  let n = 0;
+  const { ctx, p, calls } = await open({ width: 1280, height: 800 }, '', b => b.action === 'handoff' ? (++n === 1 ? { status: 502, ok: false } : { ok: true }) : {});
+  await p.click('.hs-help__launch');
+  await p.click('.hs-help__chip[data-k="person"]');
+  await p.fill('.hs-help__handoff input[name=email]', 'pat@example.com');
+  await p.click('.hs-help__primary');
+  await p.waitForSelector('.hs-help__primary.is-retry');
+  assert.equal((await p.textContent('.hs-help__primary')).trim(), 'Try again');
+  assert.match(await p.textContent('.hs-help__error'), /didn't go through/);
+  await p.click('.hs-help__primary');
+  await p.waitForSelector('.hs-help__msg--buddy:has-text("within the next 6 hours")');
+  assert.equal(calls.filter(c => c.action === 'handoff').length, 2);
+  await ctx.close();
+});
+
+test('on a phone, opening the chat and asking for a person never opens the keyboard by itself', async () => {
+  const { ctx, p } = await open({ width: 390, height: 844 });
+  await p.click('.hs-help__launch');
+  await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(() => /INPUT|TEXTAREA/.test(document.activeElement.tagName)), false, 'no field focused on open');
+  await p.click('.hs-help__chip[data-k="person"]');
+  await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(() => /INPUT|TEXTAREA/.test(document.activeElement.tagName)), false, 'no field focused for the email form');
+  await ctx.close();
+});
+
+test('on a phone with the keyboard up, the sheet fits above it and the email field stays in view', async () => {
+  const { ctx, p } = await open({ width: 390, height: 844 });
+  await p.click('.hs-help__launch');
+  await p.click('.hs-help__chip[data-k="person"]');
+  // the keyboard takes the bottom 420 px, as on Krish's Android phone
+  await p.evaluate(() => {
+    Object.defineProperty(window.visualViewport, 'height', { configurable: true, get: () => 424 });
+    Object.defineProperty(window.visualViewport, 'offsetTop', { configurable: true, get: () => 0 });
+    document.querySelector('.hs-help__handoff input[name=email]').focus();
+    window.visualViewport.dispatchEvent(new Event('resize'));
+  });
+  await p.waitForTimeout(400);
+  const panel = await p.locator('.hs-help__panel').boundingBox();
+  assert.ok(panel.y >= 0 && panel.y + panel.height <= 424.5, `the sheet fits above the keyboard: ${JSON.stringify(panel)}`);
+  for (const sel of ['.hs-help__handoff input[name=email]', '.hs-help__handoff input[name=name]', '.hs-help__primary']) {
+    const b = await p.locator(sel).boundingBox();
+    assert.ok(b && b.y >= panel.y && b.y + b.height <= 424.5, `${sel} is in view above the keyboard: ${JSON.stringify(b)}`);
+  }
+  assert.equal(await p.locator('.hs-help__log').isVisible(), false, 'the chat log steps aside while typing the email');
+  if (SHOTS) await shot(p, 'phone-keyboard-form');
+  await ctx.close();
+});
+
+test('typing straight away on a phone keeps the cursor in the box', async () => {
+  const { ctx, p } = await open({ width: 390, height: 844 });
+  await p.click('.hs-help__launch');
+  await p.focus('#hs-help-input');
+  await p.waitForTimeout(120);
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'hs-help-input');
   await ctx.close();
 });
