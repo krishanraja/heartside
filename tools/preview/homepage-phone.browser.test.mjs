@@ -32,10 +32,14 @@ before(async () => {
 });
 after(async () => { await browser.close(); server.close(); });
 
+// The fixtures carry this season's dates (the 2026-12-10 order deadline, the card offer to 2026-12-04, the
+// December 4 shipping line), so the browser clock is pinned before them; the tests failed from 4 December on.
+const FROZEN = new Date('2026-11-26T15:00:00Z');
 // live settles the memo strip the way the store has it: the last order date set and the bundle switch on
 async function open({width, height, motion = 'no-preference', live = true}) {
   const ctx = await browser.newContext({viewport: {width, height}, hasTouch: true, isMobile: true, reducedMotion: motion});
   const page = await ctx.newPage();
+  await page.clock.setFixedTime(FROZEN);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   if (live) {

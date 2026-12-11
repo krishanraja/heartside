@@ -76,8 +76,12 @@ async function cartPage(minified, items = lines()) {
 let browser;
 before(async () => { browser = await chromium.launch(); });
 after(async () => { await browser?.close(); });
+// The fixtures carry this season's dates (the 2026-12-10 order deadline, the card offer to 2026-12-04, the
+// December 4 shipping line), so the browser clock is pinned before them; the tests failed from 4 December on.
+const FROZEN = new Date('2026-11-26T15:00:00Z');
 async function open({html, cart = cartJs(lines())}, viewport, path = '/cart') {
   const tab = await browser.newPage({viewport}), offsite = [], errors = [];
+  await tab.clock.setFixedTime(FROZEN);
   tab.on('pageerror', e => errors.push(String(e)));
   await tab.route('**/*', route => {
     const url = new URL(route.request().url());
