@@ -6,7 +6,7 @@ cutout(); output matte is feathered inward by one pixel. Room matching uses
 one exposure and one red/blue balance correction across the complete mug.
 Status: clean-plate composites, deterministic checks and JPEG review sheet.
 Next: Claude to review the delivered sheet before homepage publication.
-North Star check (2026-11-03): holds; truthful product imagery supports conversion.
+North Star check (2026-12-11): holds; truthful product imagery supports conversion.
 """
 import argparse
 import io
@@ -23,8 +23,8 @@ BOXES = {
     'frenchie': [(200, 700, 490, 955)],
     'doodle': [(235, 610, 475, 820)],
     'dachshund': [(115, 715, 385, 965)],
-    # one mug (Krish, 6 Nov: "This image has two mugs in it. That's a huge failure.")
-    'shepherd': [(250, 552, 550, 885)],
+    # This card explicitly requests the photographed product in both footprints.
+    'shepherd': [(90, 555, 390, 885), (405, 550, 705, 885)],
 }
 
 
