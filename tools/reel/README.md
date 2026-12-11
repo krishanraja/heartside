@@ -29,3 +29,11 @@ Status: Built locally. All three card acceptance commands passed. ffmpeg was on 
 Next: Claude reviews the silent proof and adds licensed music outside the repository.
 
 North Star check (2026-11-01): holds. The production path is demonstrated; sales impact is unmeasured. This record stays here because the card permits writes only under `tools/reel/` and `.gitignore`.
+
+## Verification rerun, 2026-12-11
+
+Status: Existing implementation retained; all three card acceptance commands passed again. A fresh default MP4 was rendered with ffmpeg on PATH. ffprobe counted 360 decoded frames and confirmed one H.264 video stream, 1080×1920, yuv420p, 30/1 fps, 12.000000 seconds, and no audio. With ffmpeg discovery disabled, the Pillow fallback also produced eight valid RGB previews. The eight-frame contact sheet was inspected; the product-photo backgrounds show a faint band against the card's specified cream canvas. No product pixels were recolored to hide it.
+
+Next: Claude independently reviews the silent proof before adding licensed audio outside the repository.
+
+North Star check (2026-12-11): holds. The production path was reverified; sales impact remains unmeasured. This closeout is recorded within the card's allowed paths instead of `now-notes/`. Generated folders: `tools/reel/out/`, with `frames/` and `fallback/`; no external folder report was sent.
