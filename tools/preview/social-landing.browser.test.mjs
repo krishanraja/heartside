@@ -15,6 +15,10 @@ import {chromium} from 'playwright';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(here, 'out'), shots = path.join(out, 'social-landing');
 fs.mkdirSync(shots, {recursive: true});
+// The social section's christmas_until default, and whether the rendered page (today's date) still shows the line.
+const CHRISTMAS_UNTIL = /"id": "christmas_until"[^}]*"default": "(\d{4}-\d{2}-\d{2})"/.exec(fs.readFileSync(path.join(here, '../../shopify/sections/hs-social.liquid'), 'utf8'))[1];
+const today = new Date(), iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const SHOW_CHRISTMAS = iso(today) <= CHRISTMAS_UNTIL;
 const PAGES = {mug: 'product-mug-social.html', print: 'product-portrait-social.html', blanket: 'product-blanket-social.html'};
 const HANDLE = {mug: 'your-dogs-illustrated-mug', print: 'your-dogs-portrait', blanket: 'your-dogs-personality-blanket'};
 
@@ -79,7 +83,10 @@ for (const gift of ['mug', 'print', 'blanket']) test(`${gift}: the hook, the rea
     assert.doesNotMatch(v.text, /\bExample\b|★|review(s|ed)? by|\d+ (happy )?customers|rating/i);
     assert.doesNotMatch(v.text, /!|—|your dog has notes/i);
     assert.match(v.text, /Free US shipping/);
-    assert.match(v.text, /Order by December 4 for Christmas delivery to a US address\./);
+    // the Christmas date shows through the section's christmas_until and is gone after it (the page renders it
+    // with today's date, so the test follows the same rule rather than a date that passes)
+    if (SHOW_CHRISTMAS) assert.match(v.text, /Order by December 4 for Christmas delivery to a US address\./);
+    else assert.doesNotMatch(v.text, /for Christmas delivery/, 'the Christmas date is gone after christmas_until');
     // the button is pinned at the bottom of the first screen
     const box = await page.locator('[data-hsl-go]').boundingBox();
     assert.ok(box && box.y + box.height <= 667 + 0.5 && box.y + box.height >= 667 - 48, 'the button sits at the bottom of the screen');
