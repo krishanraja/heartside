@@ -1,0 +1,41 @@
+{%- comment -%}
+  Markdown from an answer's own HTML (templates/article.md.liquid), mechanically: headings become
+  ## and ###, list items "- ", bold "**", quotes "> ", every other tag is stripped. It adds no
+  words and drops none of the text, so the Markdown copy says what the page says, in the same
+  order (Ruling, Krish, 2026-12-15; the no-cloaking rule: nothing is shown only to bots).
+  Checked by tools/preview/answers-md.test.mjs against the rendered page.
+  Usage: render 'hs-md', html: article.content
+{%- endcomment -%}
+{%- capture nl %}
+{% endcapture -%}
+{%- liquid
+  assign two = nl | append: nl
+  assign h2 = two | append: '## '
+  assign h3 = two | append: '### '
+  assign li = nl | append: '- '
+  assign quote = two | append: '> '
+  assign md = html | replace: '<h2>', h2 | replace: '</h2>', two | replace: '<h3>', h3 | replace: '</h3>', two | replace: '</p>', two | replace: '<li>', li | replace: '</li>', nl | replace: '</ul>', two | replace: '</ol>', two | replace: '<br>', nl | replace: '<br/>', nl | replace: '<br />', nl | replace: '<blockquote>', quote | replace: '</blockquote>', two | replace: '<strong>', '**' | replace: '</strong>', '**' | strip_html
+  assign md = md | replace: '&nbsp;', ' ' | replace: '&#39;', "'" | replace: '&rsquo;', '’' | replace: '&lsquo;', '‘' | replace: '&ldquo;', '“' | replace: '&rdquo;', '”' | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&'
+  assign lines = md | split: nl
+  assign was_item = false
+  assign started = false
+  for line in lines
+    assign t = line | strip
+    if t == blank
+      continue
+    endif
+    assign lead = t | slice: 0, 2
+    if lead == '- ' and was_item
+      echo nl
+    elsif started
+      echo two
+    endif
+    echo t
+    assign started = true
+    if lead == '- '
+      assign was_item = true
+    else
+      assign was_item = false
+    endif
+  endfor
+-%}

@@ -27,3 +27,10 @@
 <link rel="manifest" href="{{ 'hs-manifest.json' | asset_url }}">
 <meta name="theme-color" content="#fbf6f1">
 <meta name="apple-mobile-web-app-title" content="Heartside">
+{%- comment -%}
+  An answer's Markdown copy (Ruling, Krish, 2026-12-15): templates/article.md.liquid at ?view=md, the same words
+  as the page. Answers only, so every other page's head is unchanged.
+{%- endcomment -%}
+{%- if template.name == 'article' and template.suffix == 'answers' and article.url != blank %}
+<link rel="alternate" type="text/markdown" href="{{ shop.url }}{{ article.url }}?view=md">
+{%- endif %}

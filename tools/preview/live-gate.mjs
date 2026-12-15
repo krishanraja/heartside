@@ -33,6 +33,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch, EDGE, CHALLENGE } from './browser.mjs';
 import { CORE, landed, markerSelector } from './catalog.mjs';
+import { pastDates } from './stale-dates.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, 'out', 'gate');
@@ -417,6 +418,11 @@ if (pages.includes('home') && arg('head', 'on') !== 'off') {
       }
       if (/\]\([^)]*\):\s*\./.test(llms.body)) fails.push('/llms.txt has an empty price (": .")');
       for (const [re, what] of LLMS_RETIRED) if (re.test(llms.body)) fails.push(`/llms.txt still says ${what}`);
+      // a date that has passed is a stale offer or order-by line (15 Dec 2026: the December 3 card and the December 4
+      // order date); dated lines in llms.txt.liquid expire themselves against 'now'
+      for (const d of pastDates(llms.body)) fails.push(`/llms.txt names a date that has passed: ${d}`);
+      // every answer is listed beside its Markdown copy (templates/article.md.liquid)
+      for (const [, h] of llms.body.matchAll(/\/blogs\/answers\/([a-z0-9-]+)\)/g)) if (!llms.body.includes(`/blogs/answers/${h}?view=md`)) fails.push(`/llms.txt lists the answer ${h} without its ?view=md copy`);
     }
   }
   if (fails.length) { failed++; console.log('FAIL head (/)'); fails.forEach((f) => console.log('   - ' + f)); }
