@@ -13,6 +13,13 @@ Before a theme change, inspect the current source and guarded workflow, identify
 - `tools/preview/preview-acceptance.mjs` checks the real store, live or an unpublished theme (`--theme`), the way a buyer meets it, without calling the paid AI or writing to a cart. Run it after every theme push; `live-gate.mjs` adds the layout checks.
 - The chat offers one Christmas reminder by email on the choose screen (Shopify's customer form, tags `newsletter` and `buddy-reminder`). Someone must send that reminder before the delivery cut-off.
 
+## 15 December: Markdown copies of the answers, and no stale dates in /llms.txt
+
+Ruling (Krish, 2026-12-15): Markdown copies and llms.txt carrying the same words as the live page. Nothing here is live until the guarded push runs.
+
+- **Markdown copy of each answer** (`templates/article.md.liquid`, `snippets/hs-md.liquid`): `<answer>?view=md` prints the answer's title as `#`, its short answer, its body and its date line, converted mechanically from the page's own HTML, so it says what the page says in the same order. Shopify serves it from the article itself, so no page is created. `snippets/hs-head.liquid` links it from each answer's head as `rel="alternate" type="text/markdown"`; `/llms.txt` lists it beside each answer. Shopify cannot set its content type or a `Link` header, and runs no crawler hook. Test: `tools/preview/answers-md.test.mjs` (every word of the copy is on the rendered page, in order; same title, short answer and headings); `render.mjs` writes `answers-<handle>.md`.
+- **`/llms.txt` dates** (`templates/llms.txt.liquid`): the December 3 card offer and the December 4 order-by lines are gone, the delivery times stay, and the Christmas line expires itself after Christmas Day against `'now'`. `tools/preview/stale-dates.mjs` finds dates that have passed; `tools/preview/llms-txt.test.mjs` fails on one in the rendered file or a dated line outside a `now` check, and `live-gate.mjs` fails on one in the live `/llms.txt` and on an answer listed without its `?view=md` copy.
+
 ## 16 November: the social landing, attribution, no badges, reviews held (needs Krish's yes)
 
 Record: `docs/evidence/2026-11-16-social-landing.md`. Nothing here is live until the branch is merged and the guarded push runs.

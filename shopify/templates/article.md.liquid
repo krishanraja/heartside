@@ -1,0 +1,18 @@
+{%- layout none -%}
+{%- comment -%}
+  The Markdown copy of an answer: <article url>?view=md (Ruling, Krish, 2026-12-15). The same words
+  the answer page shows, in the same order (sections/hs-answer.liquid): the question as the title,
+  the short answer, the body, and the date line. Nothing here is written for bots; hs-md only
+  turns the page's own HTML into Markdown. snippets/hs-head.liquid links it from the answer page
+  as rel="alternate" type="text/markdown", and /llms.txt lists it beside the page.
+  tools/preview/answers-md.test.mjs checks the words against the rendered page.
+{%- endcomment -%}
+# {{ article.title | strip_html | strip }}
+{%- if article.excerpt != blank %}
+
+{% render 'hs-md', html: article.excerpt %}
+{%- endif %}
+
+{% render 'hs-md', html: article.content %}
+
+Updated {{ article.updated_at | date: '%B %-d, %Y' }} by Heartside

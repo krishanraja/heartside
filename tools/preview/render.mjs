@@ -23,7 +23,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..', '..');
 const theme = path.join(repo, 'shopify');
 const fixtures = path.join(here, 'fixtures');
-const out = path.join(here, 'out');
+// HS_PREVIEW_OUT: another folder, for a test that must not race the others over out/ (answers-md.test.mjs)
+const out = process.env.HS_PREVIEW_OUT || path.join(here, 'out');
 const HELIO_FOOTER = process.argv.includes('--helio-footer');
 fs.mkdirSync(path.join(out, 'assets', 'mock'), { recursive: true });
 
@@ -541,6 +542,15 @@ if (exists('article.answers.json') && exists('blog.answers.json')) {
   const actx = { all_products: byHandle, blog };
   written.push(await page('answers.html', 'blog.answers.json', { ...actx, template: { name: 'blog', suffix: 'answers' } }));
   for (const a of articles) written.push(await page(`answers-${a.handle}.html`, 'article.answers.json', { ...actx, article: a, template: { name: 'article', suffix: 'answers' } }));
+  // each answer's Markdown copy, <article url>?view=md (templates/article.md.liquid, 15 Dec); answers-md.test.mjs
+  // checks its words against the page above
+  if (fs.existsSync(path.join(theme, 'templates', 'article.md.liquid'))) {
+    const md = fs.readFileSync(path.join(theme, 'templates', 'article.md.liquid'), 'utf8');
+    for (const a of articles) {
+      fs.writeFileSync(path.join(out, `answers-${a.handle}.md`), await engine.parseAndRender(md, { shop, routes, ...actx, article: a, template: { name: 'article', suffix: 'md' } }));
+      written.push(`answers-${a.handle}.md`);
+    }
+  }
 }
 
 for (const f of fs.readdirSync(path.join(theme, 'assets'))) fs.copyFileSync(path.join(theme, 'assets', f), path.join(out, 'assets', f));
