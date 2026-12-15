@@ -47,6 +47,7 @@ The three current core products are active in Shopify: illustrated mug ($45), un
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- on branch claude/gallant-heisenberg-dki52y (source only, not live until the guarded theme push): /llms.txt no longer names the December 3 card offer or the December 4 order date, its Christmas line expires itself after Christmas Day, and each answer has a Markdown copy at ?view=md with the page's own words, linked from its head and listed in /llms.txt. (2026-12-15)
 - As of 2026-12-10 the 6 Dec n8n reset has passed and no run count since 18 Nov is recorded, so whether the 10,000 monthly cap held is unverified. Since 18 Nov the order workflows run every 6 h (send, note) and daily (card, mark fulfilled), and two more Mindmake agents are paused. n8n/README.md says Buddy and every webhook are tested through n8n's test URL, a manual run or the offline checks, never the live webhooks, because each live call spends the cap. (2026-12-10)
 - merged to main in pull request #153 on 2026-11-16; no push to the live theme is recorded as of 2026-12-01: a social landing at any gift's page with ?view=social and ?hook=, cart attributes that carry utm_* to the order, the Example badges removed sitewide, and "What people say" switched off pending verified permission (docs/evidence/2026-11-16-social-landing.md). (2026-11-16)
 - merged to main in pull request #153 on 2026-11-16; no push to the live theme is recorded as of 2026-12-01: the first gift's page shows the painting the moment it is ready, at the next question's boundary, and the note's questions follow it; the tick and Add to cart wait for them (Ruling, Krish, 2026-11-16). Landing to painting is 7 taps when the painting is back by the end of the studio, 7 plus the answers given when it lands mid-questions, and 15 as before when it lands after the note (docs/evidence/2026-11-16-social-landing.md, section 4). (2026-11-16)
@@ -54,6 +55,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What changed recently
 
+- 2026-12-15 2026-12-15 /llms.txt, which AI assistants quote, still offered a passed card offer and order date (Ruling, Krish, 2026-12-15).
 - 2026-12-11 five offline browser tests had failed on every pull request from 4 December, so nothing could merge itself: the storefront was right, the tests pinned dates that had passed (the 2026-12-10 order deadline, the card offer ending 2026-12-04, the Christmas line). The browser clock is now pinned at 2026-11-26 in two files and the social landing test follows the section's cutoff (#179). Test-only; no storefront change.
 - 2026-12-11 the fleet's weekly branch sweep was added, copied unchanged from ai-harness because the canon says every repository carries it (#178).
 - 2026-11-24 the help chat's reply was hidden behind the phone keyboard (#160, fixed in #164), and the mobile sticky bar covered the footer text on the shop home page (#163, fixed in #165). Both came from issues and were fixed by internal-auditor's fix queue in `shopify/assets/hs-help.js` and `hs-journey.css`; neither is recorded as pushed to the live theme.
@@ -65,7 +67,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-10): read the n8n run count from the 6 Dec reset to see whether the cap held; if not, Krish decides on pausing more or upgrading.
+- Next (2026-12-15): Krish runs the guarded theme push (shopify-theme-push.yml) after this merges, which also ships the other merged but unpushed work.
 - **Waiting on Krish:**
   - **CoWork run:** his yes is given up front (Ruling, Krish, 28 October: "Remove all the approvals. Just have this co-work prompt punch through everything."). He is still needed for his own phones in Part 2.3 and order 5, and for the screen recording. The painting cap stays at 14 (about $1.80).
   - **Still open:**
@@ -82,7 +84,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
     - Ruling (Krish, 2026-11-05): he runs Facebook ads, so the blanket keeps its studio photo as its variant picture, and checkout's nested line keeps showing that example blanket. The dog-free tile CoWork attached that day was taken off the same day: the variant picture is the studio photo again and the tile is no longer on the product (it stays in Shopify Files). The mug and the portrait show an example dog there too, for the same reason;
     - the taste and trust calls in section 7 of the record, and whether to spend paints proving a mug brief that puts the dog's face on the front.
 - **Open finding:** three never-publish items have been in public repository files since early October. The Shopify store handle is in two workflow files, the n8n builder and the workflows and guards it generates, the order QC script with its test and setup guide in `tools/qc/`, archived prompts, handoffs and store notes in `docs/archive/` and `docs/history/`, and dated evidence prompts and a report in `docs/evidence/`. Teeinblue campaign ids are in `design/teeinblue/mug-v3/README.md` and dated evidence reports. The n8n instance address and the two chat webhook addresses are the setting defaults in `shopify/sections/hs3-chat.liquid`, and are also in one dated evidence record and three history files; the chat calls those webhooks from the buyer's browser, so any visitor can see them. None is a credential. Moving the handle to a repository variable, a private n8n origin list and placeholders in the order QC files, taking the webhook defaults out of the section in favor of the theme setting, and removing the handle, the ids and the addresses from the documents, is proposed as a separate task.
-- North Star check (2026-11-17): holds.
+- North Star check (2026-12-15): holds.
 
 ## Read next
 
