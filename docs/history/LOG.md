@@ -4,6 +4,11 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-16
+
+- reconciled at `fc1a9ee`: head and as_of re-stamped after the Markdown copies of the answers and the /llms.txt date fix (#183). The #183 bullet now says it merged, and the two pull request #153 bullets say no theme push is recorded as of 2026-12-16. The North Star check line (2026-12-15) is carried forward unchanged.
+- rolled from NOW.md: 2026-11-15 The order workflows run on slower timers to stay inside n8n's monthly execution cap (Krish, 15 Nov).
+
 ## 2026-12-11
 
 - stamped at `ee834f1`: no product commits since 2026-12-01; NOW.md re-dated. The North Star check line (2026-11-17, holds) is carried forward unchanged, since only a session that re-read the North Star can re-date it; the audit warning stays open.
