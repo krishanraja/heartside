@@ -4,6 +4,12 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-17
+
+- stamped at `fc1a9ee`: no product commits since the last reconcile; as_of re-dated. The North Star check line (2026-12-15) is carried forward unchanged.
+- rolled from NOW.md: 2026-11-16 the growth engine found cold social visitors convert at zero on the homepage, and nine named quotes on it with no permission on record.
+- rolled from NOW.md: 2026-11-16 Krish approved the biggest tap cut proposed for cold social traffic: "Whatever you recommend for the best quality."
+
 ## 2026-12-16
 
 - reconciled at `fc1a9ee`: head and as_of re-stamped after the Markdown copies of the answers and the /llms.txt date fix (#183). The #183 bullet now says it merged, and the two pull request #153 bullets say no theme push is recorded as of 2026-12-16. The North Star check line (2026-12-15) is carried forward unchanged.
