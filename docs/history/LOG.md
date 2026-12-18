@@ -4,6 +4,11 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-18
+
+- stamped at `fc1a9ee`: no product commits since; as_of re-dated. The North Star check line (2026-12-15) is carried forward unchanged.
+- rolled from NOW.md: 2026-11-17 Testing Buddy against the live webhook is ruled out; it spends the monthly execution cap (Krish, 17 Nov).
+
 ## 2026-12-17
 
 - stamped at `fc1a9ee`: no product commits since the last reconcile; as_of re-dated. The North Star check line (2026-12-15) is carried forward unchanged.
