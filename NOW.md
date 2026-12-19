@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-18
+as_of: 2026-12-19
 head: fc1a9ee
 lifecycle: live
 production_url: https://heartside.io
@@ -35,7 +35,7 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-18)
+## Where it is right now (as of 2026-12-19)
 
 The three current core products are active in Shopify: illustrated mug ($45), unframed/framed portrait ($59/$119) and word-free sherpa blanket ($129). The reviewed theme was published on 27 October, the storefront password is off, and uncookied readback returned HTTP 200 on the homepage and all three product pages with all ten variants at the expected prices. That is route and configuration acceptance, not a fresh interactive checkout. A fee-free compatibility order for one $129 blanket reached Teeinblue and produced an inspectable 15,900 x 18,900 print file; fulfilment stays on manual review. It is not a physical sample, and physical quality and real paid fulfilment are future evidence, not launch claims. Krish will place the real sample blanket order himself.
 
@@ -47,6 +47,7 @@ The three current core products are active in Shopify: illustrated mug ($45), un
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- The live store has been behind the Shopify /password page since 16 Dec 2026. The storefront guard was all clear at 06:36 UTC (run 49736379763), and from 18:00 UTC (run 49866178851) every run has reported 13 of 13 checks broken: '/' and every product page answer 302 to /password, and the .js endpoints answer 401. An anonymous read of the homepage on 19 Dec still answered 302 to /password. No repository commit explains it. The logs cannot tell a password switched on in Online Store > Preferences from a paused or unpaid Shopify plan, which also sends every page to /password. Trailing sales were already $0 on 1 Dec, two weeks before the wall, so the wall did not cause the $0. It does stop the number moving now. NOW.md still says the password is off. The guard's notice was buried under 14 identical comments on issue #83 (key 665587e19f09), because the runner's gh refuses `--comments` with `--json` and the step read that error as "not posted yet". Branch claude/false-green-sweep fixes that read in storefront-guard and real-buyer. Issue #139's weekly repeats had a second cause: real-buyer's findings key included each buyer's paintings, seconds and page-error counts, so the key changed every week (five comments, five different keys). The branch now keys on buyer and failure only. Replaying the logged runs, 11-16, 11-23, 11-30 and 12-14 share one key and 12-07 differs (p03's last error was 'No empty section markup found' that week). #139 will get one more comment under the new key, then only when the failures change. Real-buyer also gains a step that fails the run when the script exits with anything but 0 or 1, or when no buyer printed a result. Real-buyer has failed the same 4 of 6 buyers since 16 Nov (p03 and p06 mostly 'Failed to fetch'; p08 and p10 harness timeouts), with the runs green, and the cause is not yet diagnosed. The North Star number cannot move while the storefront is behind its password page. (2026-12-19)
 - merged to main in pull request #183 on 2026-12-15 (source only, not live until the guarded theme push): /llms.txt no longer names the December 3 card offer or the December 4 order date, its Christmas line expires itself after Christmas Day, and each answer has a Markdown copy at ?view=md with the page's own words, linked from its head and listed in /llms.txt. (2026-12-15)
 - As of 2026-12-10 the 6 Dec n8n reset has passed and no run count since 18 Nov is recorded, so whether the 10,000 monthly cap held is unverified. Since 18 Nov the order workflows run every 6 h (send, note) and daily (card, mark fulfilled), and two more Mindmake agents are paused. n8n/README.md says Buddy and every webhook are tested through n8n's test URL, a manual run or the offline checks, never the live webhooks, because each live call spends the cap. (2026-12-10)
 - merged to main in pull request #153 on 2026-11-16; no push to the live theme is recorded in this repository as of 2026-12-16: a social landing at any gift's page with ?view=social and ?hook=, cart attributes that carry utm_* to the order, the Example badges removed sitewide, and "What people say" switched off pending verified permission (docs/evidence/2026-11-16-social-landing.md). (2026-11-16)
@@ -55,6 +56,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What changed recently
 
+- 2026-12-19 Nothing in the store. Two workflow files changed (storefront-guard.yml, real-buyer.yml).
 - 2026-12-15 /llms.txt, which AI assistants quote, still offered a passed card offer and order date (Ruling, Krish, 2026-12-15).
 - 2026-12-11 five offline browser tests had failed on every pull request from 4 December, so nothing could merge itself: the storefront was right, the tests pinned dates that had passed (the 2026-12-10 order deadline, the card offer ending 2026-12-04, the Christmas line). The browser clock is now pinned at 2026-11-26 in two files and the social landing test follows the section's cutoff (#179). Test-only; no storefront change.
 - 2026-12-11 the fleet's weekly branch sweep was added, copied unchanged from ai-harness because the canon says every repository carries it (#178).
@@ -63,7 +65,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-15): Krish runs the guarded theme push (shopify-theme-push.yml) now that #183 has merged, which also ships the other merged but unpushed work.
+- Next (2026-12-19): Filed in Krish's actions ledger on 2026-12-19 (register_krish_action, Heartside storefront locked six days before Christmas): Krish opens Shopify admin and finds out why the storefront is behind /password: either Online Store > Preferences has password protection on, or the plan is paused or unpaid. He clears it or confirms it is meant to stay on. It is done when the next storefront guard run's summary says 'Storefront guard: all clear'. The guard is scheduled hourly but has run only every 6 to 12 hours.
 - **Waiting on Krish:**
   - **CoWork run:** his yes is given up front (Ruling, Krish, 28 October: "Remove all the approvals. Just have this co-work prompt punch through everything."). He is still needed for his own phones in Part 2.3 and order 5, and for the screen recording. The painting cap stays at 14 (about $1.80).
   - **Still open:**
@@ -80,7 +82,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
     - Ruling (Krish, 2026-11-05): he runs Facebook ads, so the blanket keeps its studio photo as its variant picture, and checkout's nested line keeps showing that example blanket. The dog-free tile CoWork attached that day was taken off the same day: the variant picture is the studio photo again and the tile is no longer on the product (it stays in Shopify Files). The mug and the portrait show an example dog there too, for the same reason;
     - the taste and trust calls in section 7 of the record, and whether to spend paints proving a mug brief that puts the dog's face on the front.
 - **Open finding:** three never-publish items have been in public repository files since early October. The Shopify store handle is in two workflow files, the n8n builder and the workflows and guards it generates, the order QC script with its test and setup guide in `tools/qc/`, archived prompts, handoffs and store notes in `docs/archive/` and `docs/history/`, and dated evidence prompts and a report in `docs/evidence/`. Teeinblue campaign ids are in `design/teeinblue/mug-v3/README.md` and dated evidence reports. The n8n instance address and the two chat webhook addresses are the setting defaults in `shopify/sections/hs3-chat.liquid`, and are also in one dated evidence record and three history files; the chat calls those webhooks from the buyer's browser, so any visitor can see them. None is a credential. Moving the handle to a repository variable, a private n8n origin list and placeholders in the order QC files, taking the webhook defaults out of the section in favor of the theme setting, and removing the handle, the ids and the addresses from the documents, is proposed as a separate task.
-- North Star check (2026-12-15): holds.
+- North Star check (2026-12-19): holds.
 
 ## Read next
 
