@@ -4,6 +4,11 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-19
+
+- reconciled at `75b71cb`: NOW.md line 50 cut to meet the audit (1948 to under 1500 characters). Head and as_of re-stamped; the North Star check line (2026-12-19) is carried forward unchanged.
+- rolled from NOW.md: detail of the 16 Dec password wall bullet. Guard run 49866178851 was the first all-broken run; the guard's issue #83 comments repeated under key 665587e19f09 because the runner's gh refuses `--comments` with `--json` and the step read that error as not posted yet; #139's real-buyer key included paintings, seconds and page-error counts, so it changed every week; keyed on buyer and failure, the logged runs of 11-16, 11-23, 11-30 and 12-14 share one key and 12-07 differs (p03's last error was 'No empty section markup found'); #139 gets one more comment under the new key. Real-buyer failures: p03 and p06 mostly 'Failed to fetch', p08 and p10 harness timeouts. Fixed in #184.
+
 ## 2026-12-18
 
 - stamped at `fc1a9ee`: no product commits since; as_of re-dated. The North Star check line (2026-12-15) is carried forward unchanged.
