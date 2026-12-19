@@ -84,7 +84,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           grep '^FAIL' buyers.txt | sort > findings.txt
-          key=$(sha256sum findings.txt | cut -c1-12)
+          # Key on buyer and failure only: the paintings, seconds and page-error counts change every week,
+          # so a key that includes them never matches and the same failures were posted again every Monday.
+          key=$(sed -E 's/; [0-9]+ paintings, [0-9.]+ s(, [0-9]+ page errors)?//' findings.txt | sha256sum | cut -c1-12)
           {
             echo "This week's real buyers, through Teeinblue's real painter on the live store, found $(wc -l < findings.txt) problem(s):"
             echo ""
