@@ -100,11 +100,33 @@ jobs:
           } > body.md
           gh label create real-buyer --repo "$REPO" --color B60205 --description "The weekly real buyers found a problem" 2>/dev/null || true
           open=$(gh issue list --repo "$REPO" --label real-buyer --state open --limit 1 --json number --jq '.[0].number // empty')
+          # Read the thread before the if, so a failed read fails this step instead of posting the
+          # same findings again. gh refuses --comments with --json; --json comments already has them.
+          thread=""
+          if [ -n "$open" ]; then
+            thread=$(gh issue view "$open" --repo "$REPO" --json body,comments --jq '[.body] + [.comments[].body] | join("\n")')
+          fi
           if [ -z "$open" ]; then
             gh issue create --repo "$REPO" --label real-buyer --assignee krishanraja \
               --title "Real buyer: a buyer did not reach checkout" --body-file body.md
-          elif gh issue view "$open" --repo "$REPO" --comments --json body,comments --jq '[.body] + [.comments[].body] | join("\n")' | grep -q "Findings key: $key"; then
+          elif printf '%s\n' "$thread" | grep -q "Findings key: $key"; then
             echo "Issue #$open already carries these findings; nothing new to say."
           else
             gh issue comment "$open" --repo "$REPO" --body-file body.md
+          fi
+
+      # A crash (any exit but 0 or 1) or a run that reached no buyer at all used to leave the run
+      # green with no issue. Fail it so the harness gets fixed.
+      - name: Fail the run when the buyers did not run
+        if: always() && steps.run.outcome != 'skipped'
+        env:
+          CODE: ${{ steps.run.outputs.code }}
+        run: |
+          if [ "$CODE" != "0" ] && [ "$CODE" != "1" ]; then
+            echo "::error::real-buyer-run.cjs did not finish (exit '${CODE:-none}'); see the log above."
+            exit 1
+          fi
+          if ! grep -qE '^(ok  |FAIL) real buyer ' buyers.txt; then
+            echo "::error::No buyer reported a result, so nothing was checked."
+            exit 1
           fi
