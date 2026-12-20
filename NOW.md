@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/heartside
-product: Heartside (heartside.io)
-as_of: 2026-12-19
+as_of: 2026-12-20
+head: 168abe7
 head: 75b71cb
 lifecycle: live
 production_url: https://heartside.io
@@ -35,7 +35,7 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-19)
+## Where it is right now (as of 2026-12-20)
 
 The three current core products are active in Shopify: illustrated mug ($45), unframed/framed portrait ($59/$119) and word-free sherpa blanket ($129). The reviewed theme was published on 27 October, the storefront password is off, and uncookied readback returned HTTP 200 on the homepage and all three product pages with all ten variants at the expected prices. That is route and configuration acceptance, not a fresh interactive checkout. A fee-free compatibility order for one $129 blanket reached Teeinblue and produced an inspectable 15,900 x 18,900 print file; fulfilment stays on manual review. It is not a physical sample, and physical quality and real paid fulfilment are future evidence, not launch claims. Krish will place the real sample blanket order himself.
 
@@ -56,6 +56,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What changed recently
 
+- 2026-12-20 Nothing in the store. The repository-administration publisher refreshed the closeout hook and the context workflow (#185); no documentation consequence.
 - 2026-12-19 Nothing in the store. Two workflow files changed (storefront-guard.yml, real-buyer.yml).
 - 2026-12-15 /llms.txt, which AI assistants quote, still offered a passed card offer and order date (Ruling, Krish, 2026-12-15).
 - 2026-12-11 five offline browser tests had failed on every pull request from 4 December, so nothing could merge itself: the storefront was right, the tests pinned dates that had passed (the 2026-12-10 order deadline, the card offer ending 2026-12-04, the Christmas line). The browser clock is now pinned at 2026-11-26 in two files and the social landing test follows the section's cutoff (#179). Test-only; no storefront change.
