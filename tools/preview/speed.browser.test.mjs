@@ -54,6 +54,8 @@ let pixelMs = 0;
 let server, base, browser;
 before(async () => {
   server = http.createServer((req, res) => {
+    // Seed IndexedDB on a real same-origin document. An empty 404 can navigate to a browser error page.
+    if (req.url === '/robots.txt') { res.writeHead(200, {'Content-Type': 'text/plain'}); return res.end('User-agent: *\nDisallow: /'); }
     const u = new URL(req.url, 'http://x');
     if (u.pathname === '/cart.js') { res.writeHead(200, {'Content-Type': 'application/json'}); return res.end('{"items":[]}'); }
     if (u.pathname === '/__photo.jpg') { res.writeHead(200, {'Content-Type': 'image/jpeg'}); return res.end(fs.readFileSync(path.join(here, '../../assets/photos/pug-autumn-leaves.jpg'))); }

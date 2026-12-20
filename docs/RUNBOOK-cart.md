@@ -64,3 +64,11 @@ Krish, 6 November: "How do we make this pipeline completely antifragile so that 
   - A buyer who does not reach checkout opens one issue labelled real-buyer. The screenshots are a run artifact.
   - To run one buyer by hand: `node tools/preview/real-buyer.cjs p04-bob`.
 - **The cart path** (`tools/preview/cart-path-check.mjs`, in the same hourly guard since 6 Nov): asks the checkout-picture service about a made-up design and the `HS_CANARY_DESIGN_ID` design. A failure opens or updates the same one issue.
+
+## Read access before checking inventory
+
+If the home page redirects to `/password` and product JSON returns 401, check the intended store lock and plan status in Shopify. Leave handles, campaigns and inventory alone until an anonymous read works. Re-run the storefront guard. Its cart test reports incomplete coverage (exit 2) if the finished-design fixture is missing or unreadable. A definite failure still wins (exit 1). Only both successful lookups give exit 0. This is a proxy check, not proof of payment or fulfilment.
+
+## Compare entry copy offline
+
+From the repository root, render with `node tools/preview/render.mjs` and run `node --test tools/preview/entry-comparison.browser.test.mjs` after installing the preview dependencies and Chromium. The test writes phone and desktop screenshots under `tools/preview/out/entry-comparison/`. It changes copy on intercepted local responses only. Control asks buyers to design a gift. Photo names the first action. Preview leads with seeing the artwork before purchase. Keep the current theme until public access, payments and analytics have been checked. For a separately authorised experiment, compare completed previews per eligible visit and check orders and net sales alongside it. Keyboard activation and local event capture do not predict conversion.

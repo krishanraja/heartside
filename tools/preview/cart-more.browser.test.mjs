@@ -94,6 +94,8 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const PAGE_FOR = {'your-dogs-illustrated-mug': 'product-mug-native.html', 'your-dogs-portrait': 'product-portrait-native.html', 'your-dogs-personality-blanket': 'product-blanket-native.html'};
 before(async () => {
   server = http.createServer((req, res) => {
+    // Seed IndexedDB on a real same-origin document. An empty 404 can navigate to a browser error page.
+    if (req.url === '/robots.txt') { res.writeHead(200, {'Content-Type': 'text/plain'}); return res.end('User-agent: *\nDisallow: /'); }
     const u = new URL(req.url, 'http://x');
     if (req.method !== 'GET') { posts.push(req.method + ' ' + u.pathname); res.writeHead(200, {'Content-Type': 'application/json'}); return res.end('{}'); }
     if (u.pathname === '/cart') { res.writeHead(200, {'Content-Type': 'text/html', 'Cache-Control': 'no-store'}); return res.end(page.html); }
@@ -141,7 +143,7 @@ async function open(items, {size = {width: 390, height: 844}, journey = true, ph
     sessionStorage.setItem('hs-journey', JSON.stringify({dog: 'Mowgli', breed: 'Border Collie', pro: 'he', rel: 'named', person: 'Sam', home: 'door', spot: 'couch', together: 'walk', meaning: 'best', tone: 'warm', noteDone: true, gifts: Object.fromEntries(queue.map(g => [g, {on: true, variant: null}]))}));
   }, [T0, journey, photo, age, queue, variants, URLS, GIFTS, memory]);
   if (photo && journey) {
-    await tab.goto(base + '/robots.txt').catch(() => {});
+    await tab.goto(base + '/robots.txt');
     await tab.evaluate(t => fetch('/__photo.jpg').then(r => r.blob()).then(b => new Promise((resolve, reject) => {
       const f = new File([b], 'dog.jpg', {type: 'image/jpeg'}); const o = indexedDB.open('hs2', 1);
       o.onupgradeneeded = () => o.result.createObjectStore('files');

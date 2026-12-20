@@ -4,7 +4,7 @@
 // add depends on, and never paints, uploads, adds to a cart or creates a picture:
 //   1. a made-up design: the service must answer 202 "pending, preview not ready" (Teeinblue has no copy of it),
 //      which proves the proxy, the signature, the rate gate, the store token, the lookup and the Teeinblue check;
-//   2. a design it already finished (HS_CANARY_DESIGN_ID, a GitHub secret; skipped without it): it must answer 200
+//   2. a design it already finished (HS_CANARY_DESIGN_ID, a GitHub secret; inconclusive without it): it must answer 200
 //      "ready" with a picture on Shopify's CDN, which proves the readback.
 // Shopify's app proxy turns every 5xx from the service into its own 500 page, so a 500 means the service failed.
 // docs/RUNBOOK-cart.md says what each failure means and where to look.
@@ -28,10 +28,14 @@ async function get(url, init) {
   try {
     const r = await fetch(url, {...init, signal: ctrl.signal, headers: {'User-Agent': 'heartside-storefront-guard', ...(init && init.headers)}});
     const text = await r.text();
-    return {status: r.status, text, cf: r.headers.get('cf-mitigated') || ''};
+    return {status: r.status, text, password: new URL(r.url).pathname === '/password', cf: r.headers.get('cf-mitigated') || ''};
+  } catch (error) {
+    // No response is evidence of neither an outage nor a working cart.
+    if (error.name !== 'AbortError' && error.name !== 'TypeError') throw error;
+    return {status: 0, text: '', cf: ''};
   } finally { clearTimeout(t); }
 }
-const blocked = r => /challenge/i.test(r.cf) || r.status === 429 || /<title>[^<]*(?:just a moment|verify you are human|attention required)/i.test(r.text);
+const blocked = r => r.status === 0 || /challenge/i.test(r.cf) || r.status === 429 || /<title>[^<]*(?:just a moment|verify you are human|attention required)/i.test(r.text);
 const json = t => { try { return JSON.parse(t); } catch { return null; } };
 
 async function ask(design, variant) {
@@ -45,7 +49,16 @@ export async function main() {
   let inconclusive = false, broken = false;
   const gift = await get(STORE + GIFT);
   if (blocked(gift)) { say('unknown', 'the store could not be read from here (' + gift.status + ')'); return 2; }
-  const product = json(gift.text), variant = product && product.variants && product.variants.find(v => v.available !== false);
+  if (gift.password || gift.status === 401) {
+    say('fail', 'anonymous access denied; check storefront password and store status before inspecting variants');
+    return 1;
+  }
+  const product = json(gift.text);
+  if (gift.status !== 200 || !Array.isArray(product?.variants)) {
+    say('fail', 'expected mug product JSON, received HTTP ' + gift.status);
+    return 1;
+  }
+  const variant = product.variants.find(v => v?.id && v.available === true);
   if (!variant) { say('fail', 'the mug has no sellable variant to ask about'); return 1; }
 
   // 1. a made-up design: "not ready yet", never Shopify's error page
@@ -61,7 +74,10 @@ export async function main() {
 
   // 2. a design it already finished: "ready", with its picture
   const done = process.env.HS_CANARY_DESIGN_ID || '';
-  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(done)) say('warn', 'no finished design to ask about (the HS_CANARY_DESIGN_ID secret is not set)');
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(done)) {
+    say('unknown', 'no valid finished test design configured; checkout picture readback unverified');
+    inconclusive = true;
+  }
   else {
     const ready = await ask(done, String(variant.id));
     if (blocked(ready)) { say('unknown', 'the finished design could not be asked (' + ready.status + ')'); inconclusive = true; }

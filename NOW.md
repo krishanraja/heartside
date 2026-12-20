@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-19
-head: 75b71cb
+as_of: 2026-12-20
+head: 168abe7
 lifecycle: live
 production_url: https://heartside.io
 state_doc: NOW.md
@@ -14,7 +14,7 @@ never_publish: [any credential or the name of any credential, the Shopify store 
 ---
 # Heartside (heartside.io): where it is right now
 
-<!-- north-star-state {"week_of":"2026-11-30","week_target":3178,"current":0,"current_as_of":"2026-12-01","current_source":"Shopify Admin API, orders net of refunds, trailing 28 days, read by Control Center","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Shopify net sales, trailing 4 weeks: $0, against $3,178 this week, on the way to $50,000 by 22 February 2027. Everything else pauses unless it moves the number.
+<!-- north-star-state {"week_of":"2026-12-14","week_target":5612,"current":0,"current_as_of":"2026-12-20","current_source":"Shopify Admin sales report, net sales, trailing 28 calendar days including today GMT","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Shopify net sales, trailing 4 weeks: $0, against $5,612 this week, on the way to $50,000 by 22 February 2027. Everything else pauses unless it moves the number.
 
 > This is the single current release-state and next-action record. [`docs/SCOPE.md`](docs/SCOPE.md) owns approved scope; [`docs/ECONOMICS.md`](docs/ECONOMICS.md) records the 26 October economic decision: maximize expected total net operating profit subject to a 30% net operating margin floor after all attributable business costs. The earlier mandatory 50% floor is superseded. Configured prices and modeled margins are not realized margin. Later live readback beats this dated record. Earlier checkpoints have moved to [`docs/history/`](docs/history/README.md).
 
@@ -35,7 +35,11 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-19)
+## Where it is right now (as of 2026-12-20)
+
+**20 December readback.** The store is still locked. Anonymous reads of the homepage and three core product pages redirected to `/password`, and the product JSON returned HTTP 401. All 13 storefront guard checks failed. Admin still lists the three core products as active and published to the Online Store. The Basic plan label alone does not establish billing or payment status. The ledger already has the access check. Treat the historical successful readback below as superseded for public access. No account, plan or theme changes.
+
+The Shopify Admin sales report showed zero orders and $0 net sales for both 16 November through 13 December and 23 November through 20 December (GMT, including the partial final day). This is a manual observation. The scheduled measurement needs its own successful run.
 
 The three current core products are active in Shopify: illustrated mug ($45), unframed/framed portrait ($59/$119) and word-free sherpa blanket ($129). The reviewed theme was published on 27 October, the storefront password is off, and uncookied readback returned HTTP 200 on the homepage and all three product pages with all ten variants at the expected prices. That is route and configuration acceptance, not a fresh interactive checkout. A fee-free compatibility order for one $129 blanket reached Teeinblue and produced an inspectable 15,900 x 18,900 print file; fulfilment stays on manual review. It is not a physical sample, and physical quality and real paid fulfilment are future evidence, not launch claims. Krish will place the real sample blanket order himself.
 
@@ -82,7 +86,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
     - Ruling (Krish, 2026-11-05): he runs Facebook ads, so the blanket keeps its studio photo as its variant picture, and checkout's nested line keeps showing that example blanket. The dog-free tile CoWork attached that day was taken off the same day: the variant picture is the studio photo again and the tile is no longer on the product (it stays in Shopify Files). The mug and the portrait show an example dog there too, for the same reason;
     - the taste and trust calls in section 7 of the record, and whether to spend paints proving a mug brief that puts the dog's face on the front.
 - **Open finding:** three never-publish items have been in public repository files since early October. The Shopify store handle is in two workflow files, the n8n builder and the workflows and guards it generates, the order QC script with its test and setup guide in `tools/qc/`, archived prompts, handoffs and store notes in `docs/archive/` and `docs/history/`, and dated evidence prompts and a report in `docs/evidence/`. Teeinblue campaign ids are in `design/teeinblue/mug-v3/README.md` and dated evidence reports. The n8n instance address and the two chat webhook addresses are the setting defaults in `shopify/sections/hs3-chat.liquid`, and are also in one dated evidence record and three history files; the chat calls those webhooks from the buyer's browser, so any visitor can see them. None is a credential. Moving the handle to a repository variable, a private n8n origin list and placeholders in the order QC files, taking the webhook defaults out of the section in favor of the theme setting, and removing the handle, the ids and the addresses from the documents, is proposed as a separate task.
-- North Star check (2026-12-19): holds.
+- North Star check (2026-12-20): holds.
 
 ## Read next
 

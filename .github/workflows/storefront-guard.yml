@@ -10,14 +10,14 @@
 # Exit 1 (broken: a renamed handle, a 404, a lost template, the chat or phone menu pointing at
 # nothing, the blank base as a gift's checkout picture, the Artist's touch stand-in) opens one
 # GitHub issue labelled storefront-guard, or comments on the open one when the findings change.
-# It never opens a second issue and never repeats the same findings. Exit 2 (Cloudflare or the
-# network kept the runner from reading the store) writes the job summary only: it is not a
+# It never opens a second issue and never repeats the same findings. Exit 2 (a missing fixture or
+# an unreadable response prevented full coverage) writes the job summary only: it is not a
 # finding. Exit 3 (the check itself failed) fails the run without an issue. A broken store does
 # not turn the run red: the issue is the one notice, where a red run would mail every hour.
 #
 # This repository is public, so the summary and the issue name paths, counts and public variant
-# titles only: never the store's host, a theme id or anything a buyer typed. The check sends GETs only, as an anonymous
-# visitor, and writes nothing to the store.
+# titles only: never the store's host, a theme id or anything a buyer typed. The catalog uses GET and the cart path uses read-only
+# proxy lookups via POST. Neither changes the store.
 
 name: Storefront guard
 
@@ -86,7 +86,7 @@ jobs:
             case "$CODE" in
               0) echo "### Storefront guard: all clear" ;;
               1) echo "### Storefront guard: something is broken" ;;
-              2) echo "### Storefront guard: inconclusive (the store could not be read from GitHub's runner; nothing was judged)" ;;
+              2) echo "### Storefront guard: inconclusive (one or more checks lacked a response or a test fixture; see below)" ;;
               *) echo "### Storefront guard: the check itself failed" ;;
             esac
             echo ""
@@ -111,7 +111,11 @@ jobs:
             cat findings.txt
             echo '```'
             echo ""
-            echo "Paths and public variant titles only. Read the store back in Shopify admin before changing anything; a renamed handle is restored there, then this guard and the gates are run again."
+            if grep -q '^FAIL /: .*lands on /password' findings.txt; then
+              echo "The homepage redirects to /password. Check whether the store is intentionally locked under Online Store > Preferences, then check plan status. Product and cart checks remain blocked until anonymous access returns. Rerun this guard before changing product URLs."
+            else
+              echo "Paths and public variant titles only. Read the store back in Shopify admin before changing anything; a renamed handle is restored there, then this guard and the gates are run again."
+            fi
             echo ""
             echo "Run: $RUN_URL"
             echo ""
