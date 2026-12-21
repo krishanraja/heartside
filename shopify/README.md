@@ -1,5 +1,7 @@
 # Shopify theme
 
+> **Paused.** "Heartside site is paused till further notice" (Krish, 2026-12-20). Push no theme until Krish lifts it. The live theme was last pushed on 15 December 2026 at `fc1a9ee` ([run 49645612129](https://github.com/krishanraja/heartside/actions/runs/49645612129)), and no theme source has changed since, so everything below is on the live theme unless its section says otherwise.
+
 This directory holds the theme source and guarded deployment workflow. Current products, configured prices, release state and next action are in [`../NOW.md`](../NOW.md); approved scope is in [`../docs/SCOPE.md`](../docs/SCOPE.md). Earlier four-gift theme instructions have moved to [`../docs/history/SHOPIFY-README-2026-10.md`](../docs/history/SHOPIFY-README-2026-10.md).
 
 Before a theme change, inspect the current source and guarded workflow, identify the exact target revision and theme role, preserve private editor settings, and compare deployed default product templates with the page actually served. Source files alone do not establish a live customer route. Do not deploy from this README.
@@ -15,19 +17,19 @@ Before a theme change, inspect the current source and guarded workflow, identify
 
 ## 15 December: Markdown copies of the answers, and no stale dates in /llms.txt
 
-Ruling (Krish, 2026-12-15): Markdown copies and llms.txt carrying the same words as the live page. Nothing here is live until the guarded push runs.
+Ruling (Krish, 2026-12-15): Markdown copies and llms.txt carrying the same words as the live page. On the live theme since the guarded push of 15 December.
 
 - **Markdown copy of each answer** (`templates/article.md.liquid`, `snippets/hs-md.liquid`): `<answer>?view=md` prints the answer's title as `#`, its short answer, its body and its date line, converted mechanically from the page's own HTML, so it says what the page says in the same order. Shopify serves it from the article itself, so no page is created. `snippets/hs-head.liquid` links it from each answer's head as `rel="alternate" type="text/markdown"`; `/llms.txt` lists it beside each answer. Shopify cannot set its content type or a `Link` header, and runs no crawler hook. Test: `tools/preview/answers-md.test.mjs` (every word of the copy is on the rendered page, in order; same title, short answer and headings); `render.mjs` writes `answers-<handle>.md`.
 - **`/llms.txt` dates** (`templates/llms.txt.liquid`): the December 3 card offer and the December 4 order-by lines are gone, the delivery times stay, and the Christmas line expires itself after Christmas Day against `'now'`. `tools/preview/stale-dates.mjs` finds dates that have passed; `tools/preview/llms-txt.test.mjs` fails on one in the rendered file or a dated line outside a `now` check, and `live-gate.mjs` fails on one in the live `/llms.txt` and on an answer listed without its `?view=md` copy.
 
-## 16 November: the social landing, attribution, no badges, reviews held (needs Krish's yes)
+## 16 November: the social landing, attribution, no badges, reviews confirmed
 
-Record: `docs/evidence/2026-11-16-social-landing.md`. Nothing here is live until the branch is merged and the guarded push runs.
+Record: `docs/evidence/2026-11-16-social-landing.md`. On the live theme since the guarded push of 16 November ([run 43911810146](https://github.com/krishanraja/heartside/actions/runs/43911810146)).
 
 - **Social landing** (`sections/hs-social.liquid`, `templates/product.social.json`): any gift's page with `?view=social`, so no page is created in Shopify. `?hook=` picks the headline from the section's hook blocks (`love`, `roast`, `file`, `christmas`; the first is the default). The real product photo, title and prices come from Shopify. The button opens the journey at the photo with the gift ticked (`/?gift=<gift>&step=photo`). Tests: `tools/preview/social-landing.browser.test.mjs`; `render.mjs` writes `product-<gift>-social.html`.
 - **Attribution** (`assets/hs-attribution.js`, loaded by the landing, the homepage and every gift page): a visit with `utm_*` writes them, the landing page with its hook, and the day to the cart's attributes once per campaign per tab, which Shopify copies to the order. `hs-journey.js` `giftURL()` now carries the `utm_*` onto the gift pages (a live walk on 16 Nov found them dropped there). Nothing else in the theme writes cart attributes.
 - **No Example badges** (Krish, 2 Nov: "We never need EXAMPLE badges anywhere"): the overlay is gone from the showcase, the journey's style and gift cards, the cart drawer, the product gallery and its live preview, the Answers card and the rollback chat. Alt text still says "Example:", and the blanket's "Example placement only" sentence stays. The badge CSS is left in place, unused.
-- **What people say** is switched off (`"disabled": true` on `reviews` in `templates/index.json`) and its four quotes are out of `/llms.txt`, until each person's permission is on record. The blocks keep every word.
+- **What people say** is on, and its four quotes are in `/llms.txt`. It was held for a few hours on 16 November and restored the same day, when Krish confirmed that all nine are real customers who agreed to be quoted.
 
 ## 10 November: search and AI answers (SEO and GEO)
 
@@ -139,21 +141,21 @@ Krish's 4 November purchase found three paintings, a second colour choice and th
 
 ## 30 October: the breed examples
 
-- **Showcase.** `sections/hs-showcase.liquid` (with `assets/hs-showcase.css`, `assets/hs-showcase.js` and `snippets/hs-showcase-fig.liquid`) sits under the first screen on the homepage: photo to painting to gift, six dogs in six styles, each gift in three scenes, one dog in four tones, a set per dog. Its pictures are `assets/hs-ex-*.webp`, built by `tools/print-art/showcase-assets.py` from the growth repository's approved set; `design/examples-2026-10-30-showcase/site.json` records each file's source and output hash and its ledger approval. Every picture carries an Example tag.
+- **Showcase.** `sections/hs-showcase.liquid` (with `assets/hs-showcase.css`, `assets/hs-showcase.js` and `snippets/hs-showcase-fig.liquid`) sits under the first screen on the homepage: photo to painting to gift, six dogs in six styles, each gift in three scenes, one dog in four tones, a set per dog. Its pictures are `assets/hs-ex-*.webp`, built by `tools/print-art/showcase-assets.py` from the growth repository's approved set; `design/examples-2026-10-30-showcase/site.json` records each file's source and output hash and its ledger approval. The Example tag each picture first carried was removed on 16 November.
 - The first screen's picture and the journey's six style cards use the same set. The pug and golden gallery (`hs-example-*`) is retired.
 - Record and screenshots: `docs/evidence/2026-10-30-showcase/README.md`. Go-live: `docs/review/COWORK-SHOWCASE-GO-LIVE.md`.
 
-## 28 October, before the fixes (#59, #60 and #62 live; #64 merged, not yet pushed)
+## 28 October, before the fixes (#59, #60, #62 and #64)
 
 Records: `docs/evidence/2026-10-28-product-cart-live.md` and `docs/evidence/2026-10-28-examples-live.md`.
 
 - **Painting card.** While Teeinblue paints, a card shows the buyer's photo being painted, lines from their own choices and an eased bar, then reveals the design. The review confirmation sits directly under the finished design, and a blocked Add to cart points at it.
 - **Toy and collar.** The product page takes the buyer's words for a toy or collar, which reach the painting, and photos of them for our artist with the Artist's touch.
-- **One unit per design.** A design stays at one unit, because Shopify's checkout merge doubles a design line above one. #64 adds the row's own message, "Each design is one gift, so it stays at one. Nothing was changed.", and serves the plus disabled. The PR #65 push ships it.
+- **One unit per design.** A design stays at one unit, because Shopify's checkout merge doubles a design line above one. #64 adds the row's own message, "Each design is one gift, so it stays at one. Nothing was changed.", and serves the plus disabled.
 - **Phone menu and tax line.** The phone drawer shows Heartside's own menu with Shopify's prices. The cart reads "Free US shipping on every order. Any tax is shown at checkout."
 - **Example paintings.** The chat section's `examples_on` switch, on in `templates/index.json`, swaps the slider demo's painting at each tone and shows the "Same slider, every gift" strip.
 
-## Since the 28 October fixes (PR #65, merged, not yet pushed)
+## The 28 October fixes (PR #65, live 30 October)
 
 Record: `docs/evidence/2026-10-28-acceptance-fixes.md`.
 
@@ -167,4 +169,4 @@ Record: `docs/evidence/2026-10-28-acceptance-fixes.md`.
 - **Cart.** `snippets/cart-products.liquid` lists each Artist's touch line under its gift, and `component-cart-items.js` finds rows by line key, not position. The drawer is an overlay.
 - **One more gift (live since 5 Nov, 19:33 UTC).** On `/cart` only, while the bundle switch is on, `assets/hs-cart-more.js` opens a drawer from the left once per session (early, never while the buyer is busy) offering the gifts not in the cart with the bundle saving in dollars. Its data comes from `snippets/hs-cart-more.liquid`, rendered by `sections/hs2-memo.liquid` on the cart template. Its opener is the bundle line itself, in the box `hs2.css` keeps for it. A fresh, answered photo-first journey is extended (`journeyMore` in `hs2.js`); otherwise the home journey starts with `?gift=` and `&have=` (`hs-journey.js`). Orders from it carry `_hs_from=cart_more`; events are `hs2_more_*`. Tests: `tools/preview/cart-more.test.mjs` and `cart-more.browser.test.mjs`.
 - **Checkout tiles.** Any photo whose alt text says "checkout tile" is hidden from the gallery, the variant picture map and Buddy's gift fan (`design/checkout-tiles/`).
-- **Guards.** The guarded push runs `tools/preview/handle-check.mjs` before writing anything and again after. A broken product address stops the run. A blank variant picture or the heart stand-in only warns there (`--warn-media`), because the push cannot change product media. `.github/workflows/storefront-guard.yml` runs the same check every hour, pictures included, and opens one issue when something breaks. Until CoWork attaches the checkout tiles, it finds the blank pictures and the stand-in, so expect that issue to be open. The check names each blank variant by gift and variant title, and finds the heart stand-in by its file name, alt text or media id (`tools/preview/catalog.mjs`). Both gates now include Krish's Android Edge size (360×640). `tools/preview/live-gate.mjs` fails a product title's lone last word only when that word could have shared a line with the word before it.
+- **Guards.** The guarded push runs `tools/preview/handle-check.mjs` before writing anything and again after. A broken product address stops the run. A blank variant picture or the heart stand-in only warns there (`--warn-media`), because the push cannot change product media. `.github/workflows/storefront-guard.yml` runs the same check every hour, pictures included, and opens one issue when something breaks. While the store is behind its password every check fails, so expect that issue to stay open until the site reopens. The check names each blank variant by gift and variant title, and finds the heart stand-in by its file name, alt text or media id (`tools/preview/catalog.mjs`). Both gates now include Krish's Android Edge size (360×640). `tools/preview/live-gate.mjs` fails a product title's lone last word only when that word could have shared a line with the word before it.

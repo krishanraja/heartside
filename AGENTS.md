@@ -1,5 +1,9 @@
 # AGENTS.md
 
+**Paused.** "Heartside site is paused till further notice" (Krish, 2026-12-20). Until Krish lifts it: no theme push, no store, order or workflow change, and no merge that ships to the site. Accurate documents and prepared work that waits for the restart are welcome.
+
+**The outcome this repository exists for:** $50,000 of Shopify net sales over the trailing four weeks, by 22 February 2027 ([North Star](docs/NORTH_STAR.md)). When the site reopens, put first the work that moves that number. The reading, the gap and the one next step are in [`NOW.md`](NOW.md).
+
 <!-- north-star:start -->
 ## North Star: read it first, every session
 

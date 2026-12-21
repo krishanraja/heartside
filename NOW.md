@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-19
+as_of: 2026-12-21
 head: 75b71cb
 lifecycle: live
 production_url: https://heartside.io
@@ -14,7 +14,9 @@ never_publish: [any credential or the name of any credential, the Shopify store 
 ---
 # Heartside (heartside.io): where it is right now
 
-<!-- north-star-state {"week_of":"2026-11-30","week_target":3178,"current":0,"current_as_of":"2026-12-01","current_source":"Shopify Admin API, orders net of refunds, trailing 28 days, read by Control Center","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Shopify net sales, trailing 4 weeks: $0, against $3,178 this week, on the way to $50,000 by 22 February 2027. Everything else pauses unless it moves the number.
+> **Paused.** "Heartside site is paused till further notice" (Krish, 2026-12-20). Nothing ships to the site and no work is pushed until Krish lifts it.
+
+<!-- north-star-state {"week_of":"2026-12-21","week_target":7275,"current":0,"current_as_of":"2026-12-21","current_source":"Shopify Admin API, net sales and orders, trailing 28 days (24 Nov to 21 Dec 2026), read only","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now); the site is paused by Krish since 2026-12-20"} --> **North Star number: U5, stalled, with the site paused.** Shopify net sales, trailing 4 weeks: $0 from 0 orders (read 21 December), against $7,275 this week, short by $7,275, on the way to $50,000 by 22 February 2027. No order can come in while the storefront is locked.
 
 > This is the single current release-state and next-action record. [`docs/SCOPE.md`](docs/SCOPE.md) owns approved scope; [`docs/ECONOMICS.md`](docs/ECONOMICS.md) records the 26 October economic decision: maximize expected total net operating profit subject to a 30% net operating margin floor after all attributable business costs. The earlier mandatory 50% floor is superseded. Configured prices and modeled margins are not realized margin. Later live readback beats this dated record. Earlier checkpoints have moved to [`docs/history/`](docs/history/README.md).
 
@@ -35,45 +37,48 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-19)
+## Where it is right now (as of 2026-12-21)
 
-The three current core products are active in Shopify: illustrated mug ($45), unframed/framed portrait ($59/$119) and word-free sherpa blanket ($129). The reviewed theme was published on 27 October, the storefront password is off, and uncookied readback returned HTTP 200 on the homepage and all three product pages with all ten variants at the expected prices. That is route and configuration acceptance, not a fresh interactive checkout. A fee-free compatibility order for one $129 blanket reached Teeinblue and produced an inspectable 15,900 x 18,900 print file; fulfilment stays on manual review. It is not a physical sample, and physical quality and real paid fulfilment are future evidence, not launch claims. Krish will place the real sample blanket order himself.
+The range is built and the shop is shut. The mug ($45), the portrait ($59 unframed, $119 framed) and the word-free sherpa blanket ($129) are active in Shopify at those prices (read 21 December), and the storefront password is on. One paid order has come through since 19 October: #1013, $45, in the week of 2 November, delivered on 8 November (`docs/SELLING.md`). Fulfilment stays on manual review. A fee-free test order produced a print file, never a physical sample, so make no claim about physical quality until the real blanket sample is inspected; that order is Krish's to place.
 
-**Payments (28 October):** CoWork switched Shopify Payments off for the mock orders on 28 October. A 29 October note says real payment methods were restored, but no readback is recorded here, so treat it as unverified until Part 0 of the [CoWork prompt](docs/review/COWORK-LIVE-ACCEPTANCE.md) reads it back.
+**Payments:** switched off for mock orders on 28 October and noted as restored on 29 October. The paid order above came after that, so buyers could pay then. No payment settings readback is recorded: read them once more before the site reopens (Part 0 of the [CoWork prompt](docs/review/COWORK-LIVE-ACCEPTANCE.md)).
 
-**The 28 October acceptance fixes** (PR [#65](https://github.com/krishanraja/heartside/pull/65), record [`docs/evidence/2026-10-28-acceptance-fixes.md`](docs/evidence/2026-10-28-acceptance-fixes.md)) reached buyers when the theme was published on 30 October. The one-screen journey (Track B) was built from Krish's 29 October brief and is live since 2 November.
+**The 28 October acceptance fixes** (PR [#65](https://github.com/krishanraja/heartside/pull/65), record [`docs/evidence/2026-10-28-acceptance-fixes.md`](docs/evidence/2026-10-28-acceptance-fixes.md)) reached buyers on 30 October. The one-screen journey (Track B) was built from Krish's 29 October brief and is live since 2 November.
 
 **Live since 27 and 28 October:** the journey redesign ([record](docs/evidence/2026-10-27-go-live.md)), the 15% and 20% bundle and the $29 Artist's touch add-on, and the example paintings on the first screen ([record](docs/evidence/2026-10-28-examples-live.md)). Real orders paint with the chosen tone and style because CoWork applied the 27 October prompt spec on 28 October. On 28 October two High findings were logged for Krish (no print check covered the current products; the $45 mug sat below the 30% floor in every modeled case), and no later record in this repository closes either.
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
-- The live store has been behind the Shopify /password page since 16 Dec 2026. The storefront guard was all clear at 06:36 UTC (run 49736379763); from 18:00 UTC every run has reported 13 of 13 checks broken ('/' and every product page answer 302 to /password, the .js endpoints 401), and an anonymous read on 19 Dec still answered 302. No repository commit explains it, and the logs cannot tell a password switched on in Online Store > Preferences from a paused or unpaid Shopify plan. Trailing sales were already $0 on 1 Dec, so the wall did not cause the $0, but it stops the number moving now. The guard's notice was buried under 14 identical comments on issue #83, and issue #139 repeated weekly because its key included per-buyer counts; both are fixed in #184, and real-buyer now fails the run when no buyer printed a result. Real-buyer has failed the same 4 of 6 buyers since 16 Nov with the runs green; the cause is not diagnosed. (2026-12-19)
-- merged to main in pull request #183 on 2026-12-15 (source only, not live until the guarded theme push): /llms.txt no longer names the December 3 card offer or the December 4 order date, its Christmas line expires itself after Christmas Day, and each answer has a Markdown copy at ?view=md with the page's own words, linked from its head and listed in /llms.txt. (2026-12-15)
+- The storefront password is on: Shopify itself reports password protection enabled on an active Basic plan (Admin API, read only, 21 December), so the lock is the store setting, not a lapsed plan. It appeared on 16 December between 06:36 and 18:00 UTC. Every guard run since then reports 13 of 13 checks broken (latest read: 21 December, 19:04 UTC), which is expected during the pause; issue #83 carries it. (2026-12-21)
+- Real-buyer has had failures every week since 9 November. The same four of six buyers failed until 14 December with the cause undiagnosed (issue #139); all six failed on 21 December at the locked store. The cause of the first four must be found before the site reopens, because it may be stopping real buyers too. (2026-12-21)
+- The live theme carries all merged theme source: the last guarded push went to the live theme on 15 December at `fc1a9ee` (run 49645612129), and nothing under `shopify/` has changed since. That includes #183 (dated offers out of /llms.txt, a Markdown copy of each answer) and the phone fixes #164 and #165. The homepage FAQ in `hs-schema.liquid` still says to order by December 4; #183 says the answer articles stored in Shopify do too. (2026-12-21)
 - As of 2026-12-10 the 6 Dec n8n reset has passed and no run count since 18 Nov is recorded, so whether the 10,000 monthly cap held is unverified. Since 18 Nov the order workflows run every 6 h (send, note) and daily (card, mark fulfilled), and two more Mindmake agents are paused. n8n/README.md says Buddy and every webhook are tested through n8n's test URL, a manual run or the offline checks, never the live webhooks, because each live call spends the cap. (2026-12-10)
-- merged to main in pull request #153 on 2026-11-16; no push to the live theme is recorded in this repository as of 2026-12-16: a social landing at any gift's page with ?view=social and ?hook=, cart attributes that carry utm_* to the order, the Example badges removed sitewide, and "What people say" switched off pending verified permission (docs/evidence/2026-11-16-social-landing.md). (2026-11-16)
-- merged to main in pull request #153 on 2026-11-16; no push to the live theme is recorded in this repository as of 2026-12-16: the first gift's page shows the painting the moment it is ready, at the next question's boundary, and the note's questions follow it; the tick and Add to cart wait for them (Ruling, Krish, 2026-11-16). Landing to painting is 7 taps when the painting is back by the end of the studio, 7 plus the answers given when it lands mid-questions, and 15 as before when it lands after the note (docs/evidence/2026-11-16-social-landing.md, section 4). (2026-11-16)
+- Live since the guarded push of 16 November (run 43911810146, #153): the social landing at any gift's page with ?view=social and ?hook=, utm_* carried to the order, Example badges removed, and "What people say" on, after Krish confirmed that day that all nine are real customers who agreed to be quoted (docs/evidence/2026-11-16-social-landing.md). The first gift's painting shows the moment it is ready, before the note's questions (Ruling, Krish, 2026-11-16): 7 taps from landing when it is back by the end of the studio, 15 when it lands after the note. (2026-11-16)
 - the dachshund carrying a heart letter (design/brand-v5/) is the favicon at every size and, through the theme push's new `logo` input, the top-left header icon (heartside-icon-dachshund.png in Shopify Files, 44 px, 36 on phones, rounded corners). (2026-11-10)
 
 ## What changed recently
 
+- 2026-12-21 The documents called the storefront password both off and unexplained, and said the 16 November and 15 December theme work was not live. The push logs show both went to the live theme, and Shopify shows the password setting is on. Corrected from those readings.
 - 2026-12-19 Nothing in the store. Two workflow files changed (storefront-guard.yml, real-buyer.yml).
 - 2026-12-15 /llms.txt, which AI assistants quote, still offered a passed card offer and order date (Ruling, Krish, 2026-12-15).
 - 2026-12-11 five offline browser tests had failed on every pull request from 4 December, so nothing could merge itself: the storefront was right, the tests pinned dates that had passed (the 2026-12-10 order deadline, the card offer ending 2026-12-04, the Christmas line). The browser clock is now pinned at 2026-11-26 in two files and the social landing test follows the section's cutoff (#179). Test-only; no storefront change.
 - 2026-12-11 the fleet's weekly branch sweep was added, copied unchanged from ai-harness because the canon says every repository carries it (#178).
-- 2026-11-24 the help chat's reply was hidden behind the phone keyboard (#160, fixed in #164), and the mobile sticky bar covered the footer text on the shop home page (#163, fixed in #165). Both came from issues and were fixed by internal-auditor's fix queue in `shopify/assets/hs-help.js` and `hs-journey.css`; neither is recorded as pushed to the live theme.
+- 2026-11-24 the help chat's reply was hidden behind the phone keyboard (#160, fixed in #164), and the mobile sticky bar covered the footer text on the shop home page (#163, fixed in #165). Both came from issues and were fixed by internal-auditor's fix queue in `shopify/assets/hs-help.js` and `hs-journey.css`; both went live with the 15 December push.
 - 2026-11-23 Buddy and webhooks are tested through n8n's test URL, never the live webhooks, and order timers are slowed until 6 Dec (#154; Rulings, Krish, 2026-11-17 and 2026-11-18).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-19): Filed in Krish's actions ledger on 2026-12-19 (register_krish_action, Heartside storefront locked six days before Christmas): Krish opens Shopify admin and finds out why the storefront is behind /password: either Online Store > Preferences has password protection on, or the plan is paused or unpaid. He clears it or confirms it is meant to stay on. It is done when the next storefront guard run's summary says 'Storefront guard: all clear'. The guard is scheduled hourly but has run only every 6 to 12 hours.
+- Next (2026-12-21): Krish decides when the pause ends and, that day, turns off password protection in Shopify admin under Online Store > Preferences. Proof: the next storefront guard summary reads "Storefront guard: all clear". Nothing else moves the number while the shop is shut.
+- **Before the site reopens,** a session prepares, and ships only after Krish lifts the pause: the cause of the four real-buyer failures (#139), the passed December 4 date out of the homepage FAQ and the answer articles, and a payments readback. Draft #187 (cart guard evidence) waits for the same word.
 - **Waiting on Krish:**
-  - **CoWork run:** his yes is given up front (Ruling, Krish, 28 October: "Remove all the approvals. Just have this co-work prompt punch through everything."). He is still needed for his own phones in Part 2.3 and order 5, and for the screen recording. The painting cap stays at 14 (about $1.80).
+  - **The 19 December ledger ask** (why the store is behind /password) is answered: the password setting is on, and Krish paused the site the next day. Who switched it on is not recorded. Krish can clear the ask.
+  - **CoWork run:** on hold with the site. No result is recorded for the 28 October prompt, and its theme release has been overtaken by later pushes, so only its payments check and mock orders still apply. Krish gave the yes up front on 28 October; reconfirm it when the pause lifts.
   - **Still open:**
     - whether to lift the one-per-design cap;
     - the real blanket sample order;
     - the mug price, which is below the 30% floor;
     - whether the Artist's touch may name him;
-    - one reminder email, before Christmas delivery closes, to customers tagged `buddy-reminder`.
+    - the Christmas reminder email to customers tagged `buddy-reminder`: **missed.** The December 4 order-by date passed with no send recorded here. Krish rules whether those customers hear from Heartside when it reopens.
   - He can change the add-on's $29 price or end the bundle in Shopify at any time.
   - The checkout merge app stays through Christmas at $69 a month (Ruling, Krish, 28 October), and is reviewed in January against measured conversion.
   - Do not claim physical quality or paid-order fulfillment until the sample is inspected.
@@ -82,7 +87,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
     - Ruling (Krish, 2026-11-05): he runs Facebook ads, so the blanket keeps its studio photo as its variant picture, and checkout's nested line keeps showing that example blanket. The dog-free tile CoWork attached that day was taken off the same day: the variant picture is the studio photo again and the tile is no longer on the product (it stays in Shopify Files). The mug and the portrait show an example dog there too, for the same reason;
     - the taste and trust calls in section 7 of the record, and whether to spend paints proving a mug brief that puts the dog's face on the front.
 - **Open finding:** three never-publish items have been in public repository files since early October. The Shopify store handle is in two workflow files, the n8n builder and the workflows and guards it generates, the order QC script with its test and setup guide in `tools/qc/`, archived prompts, handoffs and store notes in `docs/archive/` and `docs/history/`, and dated evidence prompts and a report in `docs/evidence/`. Teeinblue campaign ids are in `design/teeinblue/mug-v3/README.md` and dated evidence reports. The n8n instance address and the two chat webhook addresses are the setting defaults in `shopify/sections/hs3-chat.liquid`, and are also in one dated evidence record and three history files; the chat calls those webhooks from the buyer's browser, so any visitor can see them. None is a credential. Moving the handle to a repository variable, a private n8n origin list and placeholders in the order QC files, taking the webhook defaults out of the section in favor of the theme setting, and removing the handle, the ids and the addresses from the documents, is proposed as a separate task.
-- North Star check (2026-12-19): holds.
+- North Star check (2026-12-21): recalibration proposed. The ladder keeps climbing to $50,000 by 22 February 2027 while the site is paused and takes no orders; Krish sets the number to paused for as long as the site is, or gives it a new start date when it reopens.
 
 ## Read next
 
@@ -90,7 +95,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 - [Current scope](docs/SCOPE.md): products, buyer experience and release boundaries.
 - [Economics](docs/ECONOMICS.md): current prices, modeled costs and margin decision.
 - [Sync](docs/SYNC.md): repository and Drive source mapping.
-- [Live acceptance](docs/review/COWORK-LIVE-ACCEPTANCE.md): the CoWork prompt for the 28 October release: payments, the platforms, the theme release with Krish's phone tests, and five recorded mock orders. [Repository acceptance](docs/review/CLAUDE-CODE-REPOSITORY-ACCEPTANCE.md): the brief, answered in [the 27 October report](docs/evidence/2026-10-27-repository-acceptance.md).
+- [Live acceptance](docs/review/COWORK-LIVE-ACCEPTANCE.md): the 28 October CoWork prompt, on hold; its payments check and mock orders still apply. [Repository acceptance](docs/review/CLAUDE-CODE-REPOSITORY-ACCEPTANCE.md): the brief, answered in [the 27 October report](docs/evidence/2026-10-27-repository-acceptance.md).
 
 ## Do not trust
 
