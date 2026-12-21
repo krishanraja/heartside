@@ -1,6 +1,8 @@
 # Heartside: current execution contract
 
-Owner: Krish. Issued October 24, 2026; reconciled October 28. Status: scope approved. The 27 October implementation, the 28 October acceptance fixes (PR #65, live 30 October), the one-screen journey (live 2 November) and the 4 November changes below are live. Independent live acceptance and the owner's real physical sample remain open. [`../NOW.md`](../NOW.md) owns current operational state and next action.
+**The site is paused** ("Heartside site is paused till further notice", Krish, 2026-12-20). The scope below stands and resumes when Krish reopens it.
+
+Owner: Krish. Issued October 24, 2026; reconciled December 21. Status: scope approved. The 27 October implementation, the 28 October acceptance fixes (PR #65, live 30 October), the one-screen journey (live 2 November), the 4 and 5 November changes, and the 16 November painting-first change below are on the live theme, which has been behind the store password since 16 December. Independent live acceptance and the owner's real physical sample remain open. [`../NOW.md`](../NOW.md) owns current operational state and next action.
 
 This file holds the approved scope and enduring product constraints for the revamp. Read it with [`../NOW.md`](../NOW.md) for release state, configured prices and the single next action. Older task queues, handoffs, initial economics scenarios and implementation snapshots are in [`history/`](history/README.md). Later explicit owner rulings take precedence.
 
@@ -75,10 +77,10 @@ The three supplied reference images are approved portrait direction, approved bl
 
 ## The one-screen journey (Track B), built and live
 
-Krish asked on 28 October for a one-screen-at-a-time journey from the reveal to the cart. Its order: tone first, then the words, then one-tap chips; a clear signal that the photo is next; the photo and the painting; then more gifts; the gift named for its person; a short personalization screen; and no scrolling. Buddy's pick is painted first, then more gifts (Krish, 28 October), because a painting belongs to one product's Teeinblue campaign. The mock-ups go to Krish first. Nothing is built until he says yes.
-
+Krish asked on 28 October for a one-screen-at-a-time journey from the reveal to the cart. Its order: tone first, then the words, then one-tap chips; a clear signal that the photo is next; the photo and the painting; then more gifts; the gift named for its person; a short personalization screen; and no scrolling. Buddy's pick is painted first, then more gifts (Krish, 28 October), because a painting belongs to one product's Teeinblue campaign.
 
 Built from Krish's 29 October brief (`shopify/assets/hs-journey.js`, `hs-journey-choose.js`) and live since 2 November; [`../NOW.md`](../NOW.md) records each later change. The order above is the original request and stays as history.
+
 ## Current action
 
 Use the single next action in [`../NOW.md`](../NOW.md). The old six-style billing canary and unpublished-theme handoff are archived and must not be repeated from this document. No new image generation, order or supplier confirmation is authorized by reading this brief.

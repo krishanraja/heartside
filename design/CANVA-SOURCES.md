@@ -4,7 +4,7 @@ Current handoff: 27 October 2026. Drive paths updated 9 November 2026: every fol
 
 ## Import these identity assets
 
-- Logo: `01_Identity/heartside-logo.png` (the current Shopify logo). Use this as the primary brand logo. `favicon.svg`, `favicon-512.png` and `favicon.ico` are small icon sources, not substitutes for the wordmark.
+- Logo: `01_Identity/heartside-logo.png` (the current Shopify logo). Use this as the primary brand logo. Small icon files come from [`brand-v5/`](brand-v5/README.md) (the dachshund with the heart letter, Krish, 2026-11-10), and are not substitutes for the wordmark.
 - Brand colours from the current storefront stylesheet: cream `#FBF6F1`, paper `#FFFDF9`, ink `#121010`, body brown `#3E322D`, muted brown `#5A4A44`, blush `#F0C0C0`, stamp red `#A8284E`, chestnut `#8A4A2B`. Use cream/paper and ink as the base. Blush and stamp red are accents, not background defaults.
 - Type: Fraunces for expressive headlines, DM Sans for body/UI, Courier Prime for note or paper details. The matching licensed font files and OFL licences are in `01_Identity/Fonts`. Cormorant Garamond belongs to historical work and has been moved out of the active font folder.
 - Core line: **Your dog loves you too.** Brand name: **Heartside**. The brand's chat host is **Buddy**. A customer's dog has its own name; do not call the customer dog Buddy by default.
