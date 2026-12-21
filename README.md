@@ -2,7 +2,7 @@
 
 > **Paused.** "Heartside site is paused till further notice" (Krish, 2026-12-20). The storefront is behind its password page and takes no orders. Only Krish lifts the pause; until then ship nothing to the site.
 
-**The outcome:** Heartside becomes the gift US dog owners reach for first. **The number:** $50,000 of Shopify net sales over the trailing four weeks, by 22 February 2027 ([North Star](docs/NORTH_STAR.md)). The latest reading and the gap to this week's target are in [`NOW.md`](NOW.md).
+**The outcome:** Heartside becomes the gift US dog owners reach for first. **The number:** Shopify net sales over the trailing four weeks; the target and the deadline are in the [North Star](docs/NORTH_STAR.md). The latest reading and the gap to this week's target are in [`NOW.md`](NOW.md).
 
 Heartside sells personalized gifts from a customer's dog, hosted by Buddy. The current US core is an 11 oz illustrated mug, a word-free 50 × 60 sherpa blanket, and a 12 × 18 portrait sold unframed or framed. Every gift is artwork only, with no words printed on it (Ruling, Krish, 2026-10-31); the note in the dog's voice comes in the box and on a free digital card. The configured retail baseline is $45 mug, $129 blanket, $59 unframed portrait and $119 framed portrait. These are storefront prices, not proof of realized net margin. The ornament is held, the pillow is a conditional pilot and the book is planned for 2027. The lead line is "Your dog loves you too."
 

@@ -2,7 +2,7 @@
 
 **The site is paused** ("Heartside site is paused till further notice", Krish, 2026-12-20). The scope below stands and resumes when Krish reopens it.
 
-Owner: Krish. Issued October 24, 2026; reconciled December 21. Status: scope approved. The 27 October implementation, the 28 October acceptance fixes (PR #65, live 30 October), the one-screen journey (live 2 November) the 4 and 5 November changes, and the 16 November painting-first change below are on the live theme, which has been behind the store password since 16 December. Independent live acceptance and the owner's real physical sample remain open. [`../NOW.md`](../NOW.md) owns current operational state and next action.
+Owner: Krish. Issued October 24, 2026; reconciled December 21. Status: scope approved. The 27 October implementation, the 28 October acceptance fixes (PR #65, live 30 October), the one-screen journey (live 2 November), the 4 and 5 November changes, and the 16 November painting-first change below are on the live theme, which has been behind the store password since 16 December. Independent live acceptance and the owner's real physical sample remain open. [`../NOW.md`](../NOW.md) owns current operational state and next action.
 
 This file holds the approved scope and enduring product constraints for the revamp. Read it with [`../NOW.md`](../NOW.md) for release state, configured prices and the single next action. Older task queues, handoffs, initial economics scenarios and implementation snapshots are in [`history/`](history/README.md). Later explicit owner rulings take precedence.
 
