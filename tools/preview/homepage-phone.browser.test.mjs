@@ -228,3 +228,36 @@ for (const width of [320, 360, 390]) {
     await ctx.close();
   });
 }
+
+// Issue #159 (a phone screenshot from 3 Nov): a line crediting the stock photos sat against the button, and a "Pause"
+// pill floated on its own. The line is gone, the pause is an icon on its own row of pictures, and nothing touches the button
+for (const [width, height] of [[320, 568], [360, 640], [390, 844]]) {
+  test(`${width}x${height}: no photo credit line, the pause sits on its strip, and no text touches the button at the end`, async () => {
+    const {ctx, page, errors} = await open({width, height});
+    assert.doesNotMatch(await page.evaluate(() => document.body.innerText), /pexels|reference photos|photo credit/i);
+    await page.locator('[data-hss-strip]').scrollIntoViewIfNeeded();
+    const strip = await page.locator('[data-hss-strip-view]').boundingBox();
+    const pause = page.locator('[data-hss-strip] [data-hss-pause]');
+    const p = await pause.boundingBox();
+    assert.ok(p.x >= strip.x && p.x + p.width <= strip.x + strip.width && p.y >= strip.y && p.y + p.height <= strip.y + strip.height, `the pause is inside its strip: ${JSON.stringify({p, strip})}`);
+    assert.equal((await pause.innerText()).trim(), '', 'an icon, not a "Pause" pill');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(100);
+    const near = await page.evaluate(() => {
+      const dock = document.querySelector('.hsj-dock--pin'), top = dock.getBoundingClientRect().top, bad = [];
+      let read = 0;
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = walk.nextNode());) {
+        const el = n.parentElement;
+        if (!n.data.trim() || dock.contains(el) || !el.checkVisibility({visibilityProperty: true, opacityProperty: true})) continue;
+        const r = document.createRange(); r.selectNodeContents(n);
+        for (const b of r.getClientRects()) if (b.width > 2 && b.height > 2 && b.bottom > 0) { read++; if (b.bottom > top - 8) bad.push(n.data.trim().slice(0, 60)); }
+      }
+      return {read, bad};
+    });
+    assert.ok(near.read > 5, `the end of the page was read (${near.read} lines)`);
+    assert.deepEqual(near.bad, [], 'every line ends at least 8 px above the pinned button');
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
