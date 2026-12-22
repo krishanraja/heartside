@@ -49,6 +49,7 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- Paused by Krish. This changes tests only: nothing under `shopify/`, `n8n/` or the workflows, so nothing ships to the store. (2026-12-22)
 - Paused by Krish. This changes test tools only: nothing under `shopify/`, `n8n/` or the workflows, so nothing ships to the store. (2026-12-22)
 - The storefront password is on: Shopify itself reports password protection enabled on an active Basic plan (Admin API, read only, 21 December), so the lock is the store setting, not a lapsed plan. It appeared on 16 December between 06:36 and 18:00 UTC. Every guard run since then reports 13 of 13 checks broken (latest read: 21 December, 19:04 UTC), which is expected during the pause; issue #83 carries it. (2026-12-21)
 - Real-buyer has had failures every week since 9 November. The same four of six buyers failed until 14 December with the cause undiagnosed (issue #139); all six failed on 21 December at the locked store. The cause of the first four must be found before the site reopens, because it may be stopping real buyers too. (2026-12-21)
@@ -59,6 +60,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What changed recently
 
+- 2026-12-22 Two phone faults reported in November are proved gone and their issues can close. The help chat opens with no field focused, so no keyboard comes up, and the welcome, every question and the box are in view (#161). The photo credit line that touched the button is gone and the pause sits on its strip (#159). Both are now tested at phone sizes, offline; the live store is locked, so neither was seen on a real phone. The checkout picture test no longer depends on how fast the machine is.
 - 2026-12-22 The weekly real buyer with two dogs now answers the store's "More than one dog in this photo" question, which it never did, so that one of the four failures in #139 was the script's fault and not the store's. A locked store no longer reads as six broken buyers: no buyer starts, nothing is painted, the issue gets no comment, and the run is red because nothing was checked. Each FAIL line now says which page the buyer was on and what went wrong last, and errors the script causes itself are left out. The other three failures need an open store to diagnose; one of them did not reproduce offline.
 - 2026-12-21 The documents called the storefront password both off and unexplained, and said the 16 November and 15 December theme work was not live. The push logs show both went to the live theme, and Shopify shows the password setting is on. Corrected from those readings.
 - 2026-12-19 Nothing in the store. Two workflow files changed (storefront-guard.yml, real-buyer.yml).
