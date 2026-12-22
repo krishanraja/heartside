@@ -61,6 +61,8 @@ Krish, 6 November: "How do we make this pipeline completely antifragile so that 
 - **Real buyers, weekly** (`.github/workflows/real-buyer.yml`, Mondays, approved by Krish on 6 Nov at about $1.30 a week):
   - Six invented buyers go through Teeinblue's real painter on the live store, to the checkout page and never past it. Ten paintings at most.
   - The cases: three gifts in Roast, refused photos, double taps and a repaint, two dogs, a 4 MB original on slow data, and a reload mid-paint.
-  - A buyer who does not reach checkout opens one issue labelled real-buyer. The screenshots are a run artifact.
+  - A buyer who does not reach checkout opens one issue labelled real-buyer. The screenshots are a run artifact. Each FAIL line says which page the buyer was on and the last thing that went wrong there.
+  - A photo of more than one dog: the buyer taps "Paint this photo anyway" when the store asks.
+  - When the store is behind its password no buyer starts, nothing is painted and no issue is touched. The run is red, because nothing was checked, and its log says the store is locked.
   - To run one buyer by hand: `node tools/preview/real-buyer.cjs p04-bob`.
 - **The cart path** (`tools/preview/cart-path-check.mjs`, in the same hourly guard since 6 Nov): asks the checkout-picture service about a made-up design and the `HS_CANARY_DESIGN_ID` design. A failure opens or updates the same one issue.

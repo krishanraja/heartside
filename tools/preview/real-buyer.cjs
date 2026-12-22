@@ -1,11 +1,12 @@
 // One simulated buyer on the photo-first journey, on the live store (or a draft theme's preview with PREVIEW set),
 // through Teeinblue's real painter, to the checkout page and never past it: nothing is typed there, nothing is paid.
-// Each painting costs Teeinblue credit (about /bin/bash.13), so each persona carries its own paint cap, and the weekly run
-// (.github/workflows/real-buyer.yml, approved by Krish on 6 Nov at about .30 a week) runs a fixed set under ten.
+// Each painting costs Teeinblue credit (about $0.13), so each persona carries its own paint cap, and the weekly run
+// (.github/workflows/real-buyer.yml, approved by Krish on 6 Nov at about $1.30 a week) runs a fixed set under ten.
 // Usage: node tools/preview/real-buyer.cjs <persona-id>   -> out/real-buyer/<id>/NN-*.png and run.json
 // The photos are the repo's own dogs and copies made from them (fixtures/real-buyer/photos); never a buyer's.
 const fs = require('fs'), path = require('path');
 const {chromium, devices} = require('playwright');
+const {startPainting, isLocked, isBlockedCall} = require('./real-buyer-steps.cjs');
 const HERE = path.join(__dirname, 'fixtures', 'real-buyer'), P = JSON.parse(fs.readFileSync(path.join(HERE, 'personas.json'), 'utf8'))[process.argv[2]];
 if (!P) { console.error('no persona ' + process.argv[2]); process.exit(2); }
 const PREVIEW = process.env.PREVIEW || '';
@@ -109,7 +110,7 @@ async function giftsStep() {
   const offer = await page.textContent('[data-hsj-offer]').catch(() => '');
   ev('offer', offer.trim());
   await shot('home-gifts-ready');
-  await tap('[data-hsj-start]');
+  if (await startPainting(page, tap)) ev('edge', 'the store asked about more than one dog; keeps this photo');
 }
 
 // ---------------------------------------------------------------- the gift pages
@@ -241,22 +242,23 @@ async function cartAndCheckout() {
   ctx = await browser.newContext({...dev, deviceScaleFactor: 1, locale: 'en-US', timezoneId: 'America/Chicago'});
   // the agent proxy adds the n8n API key to every request to that host, and n8n keeps webhook headers in its
   // execution log (5 Nov): test browsers never call n8n; the note writer is tested inside n8n instead
-  await ctx.route(/\.app\.n8n\.cloud\//, r => r.abort());
+  const blocked = [];
+  await ctx.route(/\.app\.n8n\.cloud\//, r => { blocked.push(now()); return r.abort(); });
   await ctx.addInitScript(SHIFT_JS);
   page = await ctx.newPage();
   if (P.slow) { const cdp = await ctx.newCDPSession(page); await cdp.send('Network.emulateNetworkConditions', {offline: false, latency: 300, downloadThroughput: 1.6e6 / 8, uploadThroughput: 0.75e6 / 8}); }
-  page.on('pageerror', e => R.errors.push({t: now(), msg: e.message.slice(0, 300), stack: String(e.stack || '').split('\n').slice(1, 4).map(x => x.trim().replace(/\?token=[^ )]*/g, '')).join(' | ').slice(0, 400)}));
+  page.on('pageerror', e => R.errors.push({t: now(), blocked: isBlockedCall(e.message, now(), blocked), msg: e.message.slice(0, 300), stack: String(e.stack || '').split('\n').slice(1, 4).map(x => x.trim().replace(/\?token=[^ )]*/g, '')).join(' | ').slice(0, 400)}));
   T0 = Date.now(); R.started = new Date().toISOString();
   try {
     await page.goto(BASE + '/' + (PREVIEW ? '?preview_theme_id=' + PREVIEW + '&pb=0' : ''), {waitUntil: 'domcontentloaded'});
     await sleep(3500);
     await shot('home');
+    if (isLocked(page.url())) { R.locked = true; R.outcome = 'the store is locked'; throw new Error('stop'); }
     if (P.shippingFirst) { await page.goto(BASE + '/policies/shipping-policy', {waitUntil: 'domcontentloaded'}); await sleep(2000); await shot('shipping-policy'); await page.goBack({waitUntil: 'domcontentloaded', timeout: 60000}); await sleep(2500); }
     await page.locator('[data-hsj-go]').first().click({timeout: 15000});
     if (!(await photoStep())) { R.outcome = 'gave up: no photo accepted'; throw new Error('stop'); }
     await lookStep();
-    await giftsStep();
-    await page.waitForURL(u => /\/products\//.test(String(u)), {timeout: 60000, waitUntil: 'commit'});
+    await giftsStep(); // ends on the first gift's page
     for (let i = 0; i < P.gifts.length; i++) {
       if (!/\/products\//.test(page.url())) break;
       if (R.paints.length >= (P.paintCap || 2) + (P.repaint ? 1 : 0) + 1) { ev('cap', 'stops before painting more'); R.outcome = 'stopped at paint cap'; throw new Error('stop'); }
@@ -267,6 +269,8 @@ async function cartAndCheckout() {
     if (e.message !== 'stop') { R.errors.push({t: now(), msg: 'harness: ' + String(e && e.message || e).slice(0, 400)}); await shot('harness-error').catch(() => {}); }
   }
   R.totalSeconds = Math.round(now() / 1000);
+  // where the buyer was at the end: the page and its step, never the rest of the address
+  try { const u = new URL(page.url()), s = step() || ask(); R.at = u.pathname.replace(/checkouts?\/.*/, 'checkouts/…') + (s ? ' (' + s + ')' : ''); } catch (e) { /* no page */ }
   save();
   console.log(`[${P.id}] done: ${R.outcome}; ${R.paints.length} paints; ${R.colourChoices} colour choices; questions ${JSON.stringify(R.questionsAsked)}; ${R.totalSeconds}s`);
   await browser.close();
