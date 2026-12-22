@@ -2,7 +2,7 @@
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
 as_of: 2026-12-22
-head: 75b71cb
+head: 3878d45
 lifecycle: live
 production_url: https://heartside.io
 state_doc: NOW.md
