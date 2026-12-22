@@ -17,11 +17,20 @@ const tick=()=>new Promise(r=>setImmediate(r));
 const later=(f,ms)=>{const t=setTimeout(f,ms);if(ms>=60000)t.unref();return t;};
 for(const minified of [false,true]) {
   const mode=minified?'minified':'source';
+  // The helper's timers run on the test's word, never on the machine's speed: a wait before asking again passes at once,
+  // and the 32 s request timeout fires only when a stand-in server calls hang(). It used to fire after a real 30 ms,
+  // so on a busy machine a healthy answer was timed out and asked twice. The 90 s budget's clock stands still, so what
+  // ends a request that never succeeds is always the twelve-request limit.
+  let timeouts;
   const getHelper=()=>{
+    timeouts=new Map();let last=0;
     const window={location:{href:'https://shop.example/products/gift'}};
-    vm.runInNewContext(minified?transformSync(helper,{minify:true}).code:helper,{window,URL,AbortController,setTimeout:(f,ms)=>setTimeout(f,ms>=8000?30:0),clearTimeout});
+    const setTimer=(f,ms)=>{const id=++last;if(ms===32000)timeouts.set(id,f);else setImmediate(f);return id;};
+    vm.runInNewContext(minified?transformSync(helper,{minify:true}).code:helper,{window,URL,AbortController,Date:{now:()=>0},setTimeout:setTimer,clearTimeout:id=>timeouts.delete(id)});
     return window.HSCheckoutImage;
   };
+  // a server that never answers: the one request timeout waiting on it runs out
+  const hang=()=>{assert.equal(timeouts.size,1,'the request has its own 32 s timeout');const [[id,f]]=timeouts;timeouts.delete(id);f();return new Promise(()=>{});};
   const options=fetch=>({endpoint:'/apps/checkout-image',cdnPrefix:prefix,fetch});
   test(mode+': registers only customization and variant, preserves all eight native properties and cart data',async()=>{
     const original={items:[line()],sections:'cart-drawer',sections_url:'/products/gift'};let call;
@@ -76,7 +85,7 @@ for(const minified of [false,true]) {
   test(mode+': a slow first registration (the app proxy gives up, or the request outlives the server) is asked again, not failed',async()=>{
     // 5 Nov, ten buyers on the live store: the portrait's and the blanket's first add failed and a second tap went through
     // 6 Nov: the server's 503 "preview not ready yet" arrives as Shopify's own error page, with a 500
-    for(const first of [async()=>({status:504,json:async()=>{throw Error('HTML');}}),async()=>({status:502,json:async()=>{throw Error('HTML');}}),async()=>({status:500,json:async()=>{throw Error('HTML');}}),()=>new Promise(()=>{})]) {
+    for(const first of [async()=>({status:504,json:async()=>{throw Error('HTML');}}),async()=>({status:502,json:async()=>{throw Error('HTML');}}),async()=>({status:500,json:async()=>{throw Error('HTML');}}),hang]) {
       let count=0;
       const out=JSON.parse(await getHelper().prepare(JSON.stringify(line()),options(async(...a)=>++count===1?first(...a):response(ready()))));
       assert.equal(count,2);assert.equal(out.properties._hs_checkout_image,ready().imageUrl);
@@ -91,6 +100,7 @@ for(const minified of [false,true]) {
     const out=JSON.parse(await getHelper().prepare(JSON.stringify({items:[line(1),line(2),line(3)]}),options(fetch)));
     assert.equal(peak,2,'two at a time');assert.deepEqual(seen.sort(),['1','2','3']);
     assert.deepEqual(out.items.map(x=>x.properties._hs_checkout_bundle_id),[uuid+'-1',uuid+'-2',uuid+'-3']);
+    assert.equal(timeouts.size,0,'every request clears its timeout when it is answered');
     await assert.rejects(getHelper().prepare(JSON.stringify({items:[line(1),line(2),line(3)]}),options(async(_,i)=>JSON.parse(i.body).variantId==='2'?response({state:'error',code:'invalid_proxy_signature'},403):response(ready(JSON.parse(i.body).variantId)))));
   });
   test(mode+': a slow server answer is waited for up to its own 30 s ceiling, not abandoned at 20 s',()=>{
@@ -113,7 +123,7 @@ for(const minified of [false,true]) {
     assert.equal(out.properties._customization_id,uuid);
   });
   test(mode+': service errors, malformed JSON, hanging body, wrong identity and foreign CDN never become ready',async()=>{
-    const bad=[async()=>response({},503),async()=>({status:200,json:async()=>{throw Error('HTML');}}),async()=>({status:200,json:()=>new Promise(()=>{})}),async()=>response({...ready(),variantId:'456'}),async()=>response({...ready(),fileId:null}),async()=>response({...ready(),imageUrl:'https://cdn.shopify.com/s/files/1/4444/5555/6666/files/art.jpg'}),async()=>response({...ready(),properties:{...ready().properties,_hs_checkout_parent:'false'}}),async()=>response({state:'pending',retryAfterSeconds:0},202)];
+    const bad=[async()=>response({},503),async()=>({status:200,json:async()=>{throw Error('HTML');}}),async()=>({status:200,json:hang}),async()=>response({...ready(),variantId:'456'}),async()=>response({...ready(),fileId:null}),async()=>response({...ready(),imageUrl:'https://cdn.shopify.com/s/files/1/4444/5555/6666/files/art.jpg'}),async()=>response({...ready(),properties:{...ready().properties,_hs_checkout_parent:'false'}}),async()=>response({state:'pending',retryAfterSeconds:0},202)];
     for(const fetch of bad)await assert.rejects(getHelper().prepare(JSON.stringify(line()),options(fetch)),/does not need another upload/);
   });
   test(mode+': invalid configuration and native payload fail without sending registration',async()=>{

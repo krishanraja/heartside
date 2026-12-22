@@ -198,6 +198,30 @@ test('on a phone, opening the chat and asking for a person never opens the keybo
   await ctx.close();
 });
 
+// Issue #161 (a phone screenshot from 10 Nov): the chat opened with the keyboard over the welcome, the questions and the box
+for (const [width, height] of [[360, 640], [390, 844]]) {
+  test(`${width}x${height}: the chat opens with no field focused, and the welcome, the questions and the box all in view`, async () => {
+    const { ctx, p } = await open({ width, height });
+    // every field focused from here on is written down, so one that is focused and let go again is caught too
+    await p.evaluate(() => { window.__fields = []; document.addEventListener('focusin', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) window.__fields.push(e.target.id || e.target.name); }); });
+    await p.click('.hs-help__launch');
+    await p.waitForFunction(() => document.activeElement.classList.contains('hs-help__title'));
+    await p.waitForTimeout(400);
+    assert.deepEqual(await p.evaluate(() => window.__fields), [], 'opening the chat focuses no field');
+    const panel = await p.locator('.hs-help__panel').boundingBox();
+    assert.ok(panel.y >= 0 && panel.y + panel.height <= height + 0.5, `the panel is on screen: ${JSON.stringify(panel)}`);
+    const seen = [p.locator('.hs-help__msg--buddy').first(), p.locator('#hs-help-input'), ...await p.locator('.hs-help__chip').all()];
+    assert.ok(seen.length >= 7, 'the welcome, the box and at least five questions');
+    const log = await p.locator('.hs-help__log').boundingBox();
+    for (const [i, l] of seen.entries()) {
+      const b = await l.boundingBox(), box = i ? panel : log;
+      assert.ok(b && b.y >= box.y - 0.5 && b.y + b.height <= box.y + box.height + 0.5 && b.x >= panel.x && b.x + b.width <= panel.x + panel.width + 0.5, `${await l.textContent()} is in view: ${JSON.stringify({ b, box })}`);
+    }
+    if (SHOTS) await shot(p, `phone-open-${width}`);
+    await ctx.close();
+  });
+}
+
 test('on a phone with the keyboard up, the sheet fits above it and the email field stays in view', async () => {
   const { ctx, p } = await open({ width: 390, height: 844 });
   await p.click('.hs-help__launch');
