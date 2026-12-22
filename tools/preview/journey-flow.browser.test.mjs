@@ -16,6 +16,7 @@ import http from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright';
+import {startPainting} from './real-buyer-steps.cjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(here, 'out'), shots = path.join(out, 'journey-flow');
@@ -463,6 +464,26 @@ test('a photo with two dogs, kept: one tap on "Paint this photo anyway" and it p
     await page.locator('[data-hsj-dogs-keep]').click();
     await page.waitForURL(/\/products\/your-dogs-personality-blanket\?.*journey=1/, {waitUntil: 'commit'});
   } finally { await ctx.close(); }
+});
+
+// the weekly real buyer with two dogs never answered the sheet, so she failed every week from 9 Nov (issue #139)
+test('the weekly real buyer: answers the two-dog sheet once and paints, and goes straight on when nothing is asked', async () => {
+  for (const dogs of [true, false]) {
+    const {ctx, page} = await open({width: 390, height: 844});
+    try {
+      await page.goto(`${base}/?step=photo&gift=blanket`);
+      await page.evaluate((two) => { window.HSPhotoQuality = {check: () => Promise.resolve(two ? {verdict: 'warn', reasons: [{code: 'dogs', message: 'I see more than one dog here.'}], detection: {dogs: [{}, {}]}} : {verdict: 'ok', reasons: []})}; }, dogs);
+      await page.locator('[data-hsj-file]').setInputFiles(PHOTO);
+      await page.waitForURL(/step=look/);
+      await page.locator('[data-hsj-next]').click();
+      await page.waitForURL(/step=tone/);
+      await page.locator('[data-hsj-next]').click();
+      await toSpot(page);
+      await page.waitForSelector('[data-hsj-screen="gifts"]');
+      assert.equal(await startPainting(page, (sel) => page.locator(sel).first().click(), 15000), dogs);
+      assert.match(page.url(), /\/products\/your-dogs-personality-blanket\?.*journey=1/);
+    } finally { await ctx.close(); }
+  }
 });
 
 // review, 5 Nov: the gift page's "Back to the gifts" and Start painting again, with nothing changed, began a new journey
