@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-22
-head: 3878d45
+as_of: 2026-12-23
+head: 13eef7f
 lifecycle: live
 production_url: https://heartside.io
 state_doc: NOW.md
@@ -37,7 +37,7 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-22)
+## Where it is right now (as of 2026-12-23)
 
 The range is built and the shop is shut. The mug ($45), the portrait ($59 unframed, $119 framed) and the word-free sherpa blanket ($129) are active in Shopify at those prices (read 21 December), and the storefront password is on. One paid order has come through since 19 October: #1013, $45, in the week of 2 November, delivered on 8 November (`docs/SELLING.md`). Fulfilment stays on manual review. A fee-free test order produced a print file, never a physical sample, so make no claim about physical quality until the real blanket sample is inspected; that order is Krish's to place.
 
@@ -49,7 +49,6 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
-- Paused by Krish. This changes tests only: nothing under `shopify/`, `n8n/` or the workflows, so nothing ships to the store. (2026-12-22)
 - Paused by Krish. This changes test tools only: nothing under `shopify/`, `n8n/` or the workflows, so nothing ships to the store. (2026-12-22)
 - The storefront password is on: Shopify itself reports password protection enabled on an active Basic plan (Admin API, read only, 21 December), so the lock is the store setting, not a lapsed plan. It appeared on 16 December between 06:36 and 18:00 UTC. Every guard run since then reports 13 of 13 checks broken (latest read: 21 December, 19:04 UTC), which is expected during the pause; issue #83 carries it. (2026-12-21)
 - Real-buyer has had failures every week since 9 November. The same four of six buyers failed until 14 December with the cause undiagnosed (issue #139); all six failed on 21 December at the locked store. The cause of the first four must be found before the site reopens, because it may be stopping real buyers too. (2026-12-21)
