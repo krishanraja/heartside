@@ -30,7 +30,7 @@ Lead line: **"Your dog loves you too."** The Christmas line, "This year, the dog
 1. Add one clear photo of the dog on heartside.io.
 2. Pick a look (style) and a feel (tone). The tones run from sentimental to Roast, where the dog teases the person it loves. Answer a few taps about the dog, such as where it rules the house.
 3. The painter paints the dog in about a minute. The buyer sees the painting on the gift before adding it to the cart.
-4. A person checks every order before it prints. Printful prints and ships it.
+4. The paid order goes to Printful on its own, the note is added, and Printful prints and ships it. A person looks first only when the order carries an Artist's touch, a line the workflow does not know, or an address it cannot use (`n8n/SEND-TO-PRINTFUL.md`).
 
 ## Promises we can make (each one is backed by a live policy or a live system)
 
@@ -49,16 +49,17 @@ Lead line: **"Your dog loves you too."** The Christmas line, "This year, the dog
 - **Roast.** A tone where the dog teases the person it loves, with affection: who throws the ball badly, who steals the couch. It is shareable and funny, and it is never cruel.
 - **The gift from the dog.** People already sign cards "from the dog", and Heartside makes that real for partners, parents, best friends and dog moms and dads.
 - **Fast and easy on a phone.** One photo, a few taps, and the painting is ready in about a minute. You see it before you pay.
-- **A person checks every order.** The AI never has the last word: a human reviews each design before it prints.
+- **The buyer sees it first.** The painting is on the gift before anything is added to the cart, and the buyer confirms it is their dog.
 
 ## Claims we must not make (yet)
 
+- **"A person checks every order."** This page said so until 24 December 2026, and the store's pages, `llms.txt` and the help chat still do. It is not what happens. Since 31 October the note workflow has confirmed ordinary paid orders with nobody looking (`n8n/NOTE-AND-CONFIRM.md`), and since 2 November the send workflow has passed them to Printful the same way. Krish decides before the store reopens: put a person back before the confirm step, or change the words. Do not repeat the claim until then.
 - **Reviews: quote them only as published.** Since 10 November the homepage carries nine quotes from people who used the site or received Heartside gifts made by hand before it ("What people say", `templates/index.json`, Krish's own list). Quote them word for word, with the name and place as shown. Don't add star ratings, counts ("thousands of happy customers") or new quotes, and don't reword one. Each card shows the reviewer's photo, which Krish added in the theme editor on 10 November. A card without a photo shows initials. Use a reviewer's photo outside the site only with their permission. One paid order has come through the site so far (#1013, delivered on 8 November). Krish confirmed on 16 November that all nine are real customers who agreed to be quoted (his word: "Yes"). Reviews and testimonials are covered by the FTC's 2024 rule.
 - **Physical quality.** Don't claim physical quality, durability or "gallery quality" until the sample order has been inspected (`NOW.md`). We can say "printed and shipped by Printful".
 - **Delivery dates as guarantees.** Typical times only, as listed above.
 - **Words on the gifts.** None are printed, and the note comes in the box.
 - **Countries outside the US.** We ship to US addresses only.
-- **"Handmade" or "hand-painted".** The painting is made by the painter, an AI artwork system, and checked by a person. The Artist's touch is the only hand rework.
+- **"Handmade" or "hand-painted".** The painting is made by the painter, an AI artwork system. The Artist's touch is the only hand rework.
 
 ## Example material
 
