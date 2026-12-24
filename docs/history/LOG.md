@@ -4,6 +4,16 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-24
+
+- reconciled at `2127bde`: NOW.md cut to meet the audit (17219 to under 16000 characters) and the 2026-11-23 bullet rolled. Head and as_of re-stamped; the North Star check line (2026-12-22, recalibration proposed) is carried forward unchanged.
+- rolled from NOW.md: 2026-12-19 Nothing in the store. Two workflow files changed (storefront-guard.yml, real-buyer.yml).
+- rolled from NOW.md: 2026-12-11 the fleet's weekly branch sweep was added, copied unchanged from ai-harness (#178).
+- rolled from NOW.md: 2026-12-11 five offline browser tests had failed on every pull request from 4 December because they pinned dates that had passed; the browser clock is now pinned at 2026-11-26 in two files and the social landing test follows the section's cutoff (#179). Test-only.
+- rolled from NOW.md: 2026-11-23 Buddy and webhooks are tested through n8n's test URL, never the live webhooks, and order timers are slowed until 6 Dec (#154; Rulings, Krish, 2026-11-17 and 2026-11-18). The rule stays in n8n/README.md.
+- rolled from NOW.md: 2026-11-16 live since the guarded push of 16 November (run 43911810146, #153): the social landing at any gift's page with ?view=social and ?hook=, utm_* carried to the order, Example badges removed, and "What people say" on, after Krish confirmed all nine are real customers who agreed to be quoted (docs/evidence/2026-11-16-social-landing.md). The first gift's painting shows the moment it is ready (Ruling, Krish, 2026-11-16): 7 taps from landing when back by the end of the studio, 15 when after the note.
+- rolled from NOW.md: 2026-11-10 the dachshund carrying a heart letter (design/brand-v5/) is the favicon at every size and the top-left header icon through the theme push's `logo` input (44 px, 36 on phones).
+
 ## 2026-12-19
 
 - reconciled at `75b71cb`: NOW.md line 50 cut to meet the audit (1948 to under 1500 characters). Head and as_of re-stamped; the North Star check line (2026-12-19) is carried forward unchanged.
