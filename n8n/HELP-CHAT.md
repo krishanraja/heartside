@@ -60,24 +60,15 @@ Krish asked for this on 10 November 2026: "a good looking and easy to use chatbo
   - an answer with an em dash, an exclamation mark and an unknown chip came back clean;
   - a handoff built the email to jonny@heartside.io;
   - a bad email was refused.
-- No real Claude call or email has been made yet.
 
-## Live state (10 November 2026, on Krish's yes)
+## Live state (since 10 November 2026, on Krish's yes)
 
 - **The workflow is published.** A real question was answered by Claude in about 2 seconds (it acknowledged the problem, gave the policy answer and offered a person). A real test handoff reached Gmail as sent to jonny@heartside.io (Gmail message id 1a1c553ef3685860). Both runs went through n8n directly, because this sandbox's proxy adds its own n8n sign-in to webhook calls, which n8n refuses.
-- **The theme** goes out through the guarded push with `help_chat: on`.
-- **The address:** the repository secret `HS_HELP_CHAT_URL` has to be added by Krish (a session may not write secrets). Until then, paste the production webhook into the memo strip's Help chat address in the theme editor.
-
-## Going live (each step needs Krish's yes)
-
-1. Publish the workflow in n8n.
-2. Push the theme through the guarded workflow.
-3. Put the workflow's production webhook address in the memo strip's **Help chat address** setting (theme editor, header, HS memo bar).
-4. Send one real handoff and confirm it reaches jonny@heartside.io.
+- **The chat is on the store.** The guarded theme push wrote the workflow's address into the memo strip's **Help chat address** setting, and it was checked on a live phone view the same day (`docs/history/LOG.md`). The store has been behind its password page since 16 December, so no buyer reaches the chat until it reopens.
 
 To turn it off, empty the setting.
 
 ## Still to do
 
 - **The avatar** in `hs-help-agent.svg` is a placeholder drawn in code. The final one is made through the Codex lane (`codex/README.md`) once Krish approves a direction.
-- **Contact address:** the policies list krish@heartside.io as the contact, while handoffs go to jonny@heartside.io. Check that jonny@heartside.io receives mail before going live.
+- **Contact address:** the policies list krish@heartside.io as the contact, while handoffs go to jonny@heartside.io. The 10 November test shows the handoff was sent. No record shows it arriving in that inbox.

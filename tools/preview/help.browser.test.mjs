@@ -245,6 +245,28 @@ test('on a phone with the keyboard up, the sheet fits above it and the email fie
   await ctx.close();
 });
 
+// Issue #160 (24 Nov): some phone browsers shrink the page along with the keyboard, so the sheet never noticed it and the reply sat behind
+test('on a phone whose page shrinks with the keyboard, the reply to a typed question is in view above it', async () => {
+  const { ctx, p } = await open({ width: 390, height: 844 });
+  await p.click('.hs-help__launch');
+  await p.click('.hs-help__chip >> nth=0'); // a long answer first, so the log has to scroll
+  await p.fill('#hs-help-input', 'Do you ship to Canada?');
+  await p.evaluate(() => {
+    Object.defineProperty(window, 'innerHeight', { configurable: true, get: () => 424 });
+    Object.defineProperty(window.visualViewport, 'height', { configurable: true, get: () => 424 });
+    Object.defineProperty(window.visualViewport, 'offsetTop', { configurable: true, get: () => 0 });
+    window.visualViewport.dispatchEvent(new Event('resize'));
+  });
+  await p.keyboard.press('Enter');
+  const reply = p.locator('.hs-help__msg--buddy:has-text("US addresses only")').last();
+  await reply.waitFor();
+  await p.waitForTimeout(400);
+  const panel = await p.locator('.hs-help__panel').boundingBox(), b = await reply.boundingBox();
+  assert.ok(panel.y >= 0 && panel.y + panel.height <= 424.5, `the sheet fits above the keyboard: ${JSON.stringify(panel)}`);
+  assert.ok(b.y >= panel.y && b.y + b.height <= 424.5, `the reply is in view above the keyboard: ${JSON.stringify(b)}`);
+  await ctx.close();
+});
+
 test('typing straight away on a phone keeps the cursor in the box', async () => {
   const { ctx, p } = await open({ width: 390, height: 844 });
   await p.click('.hs-help__launch');

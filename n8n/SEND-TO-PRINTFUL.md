@@ -12,7 +12,7 @@ On 2 November CoWork found that Teeinblue never sends an order to Printful on it
 
 ## What it does
 
-It runs every 6 hours at :05 until 6 Dec, then hourly (Krish, 15 Nov 2026: slowed from every 10 minutes because n8n's monthly execution cap was nearly spent), and it can also be run by hand.
+It runs every 6 hours at :05 (Krish, 15 Nov 2026: slowed from every 10 minutes because n8n's monthly execution cap was nearly spent), and it can also be run by hand. It was due back to hourly after 6 December, and no record says it was changed: read the schedule live in n8n.
 
 1. **Reads the paid, unfulfilled orders** placed since `since`, through the Shopify helper (`SHOPIFY-ADMIN-CALL.md`), which signs in with the "Heartside n8n orders" app (`read_orders`).
 2. **Reads Printful's orders** and leaves alone any order Printful already has. Teeinblue and this workflow both use the Shopify order name as the external id, so an order is never sent twice, even if someone also presses Teeinblue's button.

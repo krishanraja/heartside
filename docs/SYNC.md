@@ -9,7 +9,7 @@ Updated 21 December 2026 (icon facts; the Drive table is the 9 November reading)
 - The current storefront's brand tokens are in `shopify/assets/hs-brand.css` (`--hs-*`, from the 27 October brand book), loaded first on every page; the chat's own styles are in `shopify/assets/hs3.css`; font loading is in `shopify/snippets/hs2-head.liquid`.
 - The favicon and the top-left header icon are the dachshund carrying a heart letter (Ruling, Krish, 2026-11-10; `design/brand-v5/`, built by `tools/build_icon_v5.py`); `heartside-icon-dachshund.png` is the file in Shopify Files. The brand-v4 watercolor heart and the brand-v3 Buddy head stay as history.
 - `design/checkout-tiles/` (28 October) holds the pictures Shopify shows for a gift's component line at checkout and for the Artist's touch add-on, with their exact alt text. They are uploaded to Shopify, not Drive or Canva. The blanket keeps its studio photo instead of its tile (Ruling, Krish, 2026-11-05).
-- `design/CANVA-SOURCES.md` is the current written Canva brand-kit handoff, except for its icon files: it predates the current icon, and the `favicon.svg` it names exists only in the retired brand-v3 set. Take icon files from `design/brand-v5/`. The matching Drive file is `Heartside/01_Identity/CANVA-BRAND-KIT-GUIDE.md`.
+- `design/CANVA-SOURCES.md` is the current written Canva brand-kit handoff. It takes its icon files from `design/brand-v5/`. The matching Drive file is `Heartside/01_Identity/CANVA-BRAND-KIT-GUIDE.md`.
 - [`docs/history/BRAND-SYSTEM-PRE-REVAMP.md`](history/BRAND-SYSTEM-PRE-REVAMP.md) preserves the old October brand system. It is not the current product or social brief.
 
 ## Drive brand-assets layout

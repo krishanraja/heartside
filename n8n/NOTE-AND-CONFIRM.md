@@ -8,7 +8,7 @@ The workflow "Heartside: dog note on the packing slip, then confirm" runs in n8n
 
 ## What it does
 
-The workflow runs every 6 hours at :35 until 6 Dec, then hourly, half an hour after the send workflow (Krish, 15 Nov 2026: slowed from every 10 minutes because n8n's monthly execution cap was nearly spent), and it can also be run by hand. An order still stuck after two hours is emailed once, on the run between two and eight hours (two and three once it is hourly again).
+The workflow runs every 6 hours at :35, half an hour after the send workflow (Krish, 15 Nov 2026: slowed from every 10 minutes because n8n's monthly execution cap was nearly spent), and it can also be run by hand. It was due back to hourly after 6 December, and no record says it was changed: read the schedule live in n8n. An order still stuck after two hours is emailed once, on the run between two and eight hours (two and three once it is hourly again).
 
 1. **Reads Printful's drafts** (n8n credential `Printful - Heartside orders`) and keeps only those that:
    - Teeinblue sent: the external id is the Shopify order name, like `#1012`;
@@ -23,7 +23,7 @@ The workflow runs every 6 hours at :35 until 6 Dec, then hourly, half an hour af
    - The text comes from the line property `Your note` (or `_hs_lines`).
    - The recipient's name comes from `_hs_answers` ("For: …"), unless the buyer is buying for themselves.
    - The sign-off is `Signed` (or "Love, " plus `Dog's name`).
-   - It goes into Printful's gift message: subject "A note from <dog>", at most 500 characters.
+   - It goes into Printful's gift message: subject "A note from <dog>", at most 200 characters, Printful's limit (the 2 November section below).
    - An order with no note at all is confirmed without one.
 4. **If `dryRun` is false**, it puts the gift message on the order (`PUT /orders/{id}?confirm=false`) and then confirms it (`POST /orders/{id}/confirm`). Printful charges for the order at that point, under Krish's standing approval (31 October 2026). Setting `dryRun` back to `true` stops all confirming.
 
@@ -33,12 +33,6 @@ The workflow runs every 6 hours at :35 until 6 Dec, then hourly, half an hour af
 - **Shopify app:** the token exchange works, and the token reads a past test order with all its line properties.
 - **Decision logic, on simulated data:** the old test draft and the cost-quote draft are ignored. A paid order gets "Jo-anne, / I'm in charge here, and I choose you. / Love, Pickle". An order with files not yet ready waits. A dry run stops before Printful.
 - **A live dry run** against both services succeeded and touched nothing.
-
-## Still to do before it goes live
-
-- **Failure alerts.** n8n has no email credential yet. Until one exists, an order the workflow skips stays a draft, and is visible only in n8n's execution list.
-- **The printed card.** Add the 4×6 card item with the Christmas front, and enforce the 3 December cutoff.
-- **Switch it on.** Set `dryRun: false`, then activate the workflow. This happens when the theme goes artwork only, before Krish's order as a customer.
 
 The store's myshopify address appears only inside n8n, never here: it is on the never-publish list.
 
