@@ -26,13 +26,13 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Check.** Blocks the merge: `node --test tools/print-art/artwork-system.test.mjs` proves every style, tone and gift builds a prompt, and that no tone asks to stretch the body. `node tools/bench/briefs.test.mjs` does the same for every answer a buyer can tap. Both read words. Neither sees a painting.
 - **Judge.** Krish's pick from an unlabelled sheet decides. Three AI judges (a portrait artist, a buyer, the dog's owner) sort the sheet first; the 5 November record calls them triage.
 - **Last result.** 5 November: Krish on the winking Roast, "Wink 1 is good." It shipped as v21. The wink has never been painted on a portrait, in the bed scene or in the feet scene.
-- **Raise it.** Paint Roast with the wink in the bed, the couch and the feet scenes, two each: six paintings, about $0.80, with Krish's yes. Show him the sheet with no labels and keep the pictures beside his words. Then run the 12-dog set.
+- **Raise it.** Paint Roast with the wink on the portrait, in the bed, couch and feet scenes, two each: six paintings, about $0.80, with Krish's yes. Show him the sheet with no labels and keep the pictures beside his words. Then run the 12-dog set.
 - **Stop when.** Every judge gives 8 and Krish names the tone unprompted. Drop a scene after two failed rounds; the cushion throne is the one that kept the dog's build.
 
 ### The print file
 
-- **Bar.** Exactly the printer's size at 300 dots an inch: mug 2700 x 1050, portrait 3600 x 5400, blanket 15900 x 18900 pixels. RGB, no holes, no plain strip at an edge, no words ([supplier record](evidence/2026-10-26-note-label-and-supplier-checks.md)).
-- **Good.** The blanket file of 26 October: right size, fully decoded, solid beyond 10 pixels from the edge ([record](evidence/2026-10-26-blanket-owner-test.md)).
+- **Bar.** Exactly the printer's size at 300 dots an inch: mug 2700 x 1050, portrait 3600 x 5400, blanket 15900 x 18900 pixels. RGB, no holes, no plain strip at an edge, no words. The sizes are the printer's ([mug and portrait](evidence/2026-10-26-note-label-and-supplier-checks.md)) and the campaign's own output ([blanket](evidence/2026-10-26-blanket-owner-test.md)).
+- **Good.** The blanket file of 26 October: right size, fully decoded, solid beyond 10 pixels from the edge (the blanket record above).
 - **Bad.** Until 31 October the portrait still carried a strip of note paper, 740 pixels deep, after Krish had ruled every gift artwork only ([report](evidence/2026-10-31-portrait-artwork-only/REPORT.md)).
 - **Check.** Blocks the merge: `python3 tools/qc/test_print_file_check.py` feeds the check good files and 13 seeded bad ones. Run by hand: `python3 tools/qc/print_file_check.py --product mug FILE` on a real file. It misses a wrong dog, a cropped ear, stray lettering and a small picture stretched to size. No real order goes through it yet.
 - **Judge.** A person looks at the file at full size, using the list the check prints. Printful's own file check is not a view on the dog.
@@ -46,8 +46,8 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Good.** The first live order was printed, shipped and delivered by 8 November ([the fulfilment record](../n8n/MARK-FULFILLED.md)).
 - **Bad.** The same order sat for six hours on 2 November because nothing sent it on. Its note was then cut at 200 characters and lost its signature, and Shopify never told the buyer it had shipped. Each cause was fixed by 10 November.
 - **Check.** None yet: the send, note, card and tracking workflows live only in n8n, with no copy here to test. It should be a copy of each with the private ids replaced, and a test that feeds it a long note, a foreign address and an order with no file.
-- **Judge.** Nobody looks at an ordinary order before it prints. The store tells buyers a person does. See [Open](#open).
-- **Last result.** One live order through the whole path. How often the workflows run now is read live in n8n.
+- **Judge.** By the records, nobody looks at an ordinary order before it prints. The store tells buyers a person does. See [Open](#open).
+- **Last result.** The first live order, sent on 2 November and marked shipped on 10 November. No later reading is recorded here. How often the workflows run now is read live in n8n.
 - **Raise it.** Copy the note workflow's code into `n8n/` first, because it confirms the order and Printful charges at that step. Test the 200-character rule on it. Then do the send workflow.
 - **Stop when.** Ten orders in a row need no rescue.
 
@@ -110,7 +110,7 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 
 - **Bar.** Each page answers one real question in its first lines, in the same words for people and for AI assistants. A visitor from a post lands on the gift they saw.
 - **Good.** The Markdown copy of each answer, made from the page's own words (commit aa919f9).
-- **Bad.** Up to 16 November, 470 visits from Facebook brought no cart; most landed on the homepage ([record](evidence/2026-11-16-social-landing.md)).
+- **Bad.** In the 30 days to 16 November, 470 visits from Facebook brought no cart; most landed on the homepage ([record](evidence/2026-11-16-social-landing.md)).
 - **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/answers-md.test.mjs` (same words, same order), `tools/preview/answers.browser.test.mjs` and `tools/preview/social-landing.browser.test.mjs`. They cannot say whether anyone is persuaded.
 - **Judge.** Visitors: carts per visit for each landing page, read live in Shopify.
 - **Last result.** Never measured since the landing pages went live on 16 November.
