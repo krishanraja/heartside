@@ -4,7 +4,7 @@
 
 **What 11 out of 10 means.** Freeze photos of 12 dogs whose owners agree, including black, white, flat-faced and multi-coloured coats. Paint each one on all three gifts in all four tones through the live painter. Each owner picks their own dog out of five lookalikes, and at least 11 of 12 are right. Krish names the tone with no label at least 9 times in 10. The print-file check holds every seeded bad file. One real sample of each gift is held and approved. Any miss joins the 12 and blocks the next recipe version. That is 144 paintings, about $19 at $0.13 each, plus three samples. The test is a proposal, and none of it has been run.
 
-**Where it stands, 24 December 2026.** Nobody can buy. Krish paused the site on 20 December and every page has been behind a password since 16 December, so no stranger reaches any part below today. The latest scores on file are 6.9 out of 10 for likeness and 4.1 for buyer trust, both from AI judges on 4 November. No physical sample has been inspected.
+**Where it stands, 24 December 2026.** Nobody can buy. Krish paused the site on 20 December and every page has been behind a password since 16 December, so no stranger reaches any part below today. The latest scores on file are 6.9 out of 10 for likeness and 4.1 for buyer trust, both from AI judges on 5 November. No physical sample has been inspected.
 
 ## How to use this
 
@@ -12,7 +12,7 @@
 2. Follow [The loop](#the-loop). Change one thing and prove it.
 3. Write the reading back into **Last result**, with its date and evidence. If something got through, add a row to the misses table.
 
-Until Krish lifts the pause, work here is documents, tests and prepared changes. Nothing goes to the theme, the store, the orders or n8n.
+Until Krish lifts the pause, work here is documents, tests and prepared changes. Nothing goes to the theme, the store, the orders or n8n. Every painting, new note and typed chat question is a paid model call, so each needs Krish's yes. The first step under **Raise it** for the note can be done today, free and offline; most of the others say what they wait for.
 
 "Blocks the merge" means `.github/workflows/offline-tests.yml` runs the check on every pull request, and automatic merging waits for it. Commands that start `node test-` run inside `n8n/`. Whether GitHub also stops a merge by hand is read live in the repository settings.
 
@@ -34,10 +34,10 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Bar.** Exactly the printer's size at 300 dots an inch: mug 2700 x 1050, portrait 3600 x 5400, blanket 15900 x 18900 pixels. RGB, no holes, no plain strip at an edge, no words. The sizes are the printer's ([mug and portrait](evidence/2026-10-26-note-label-and-supplier-checks.md)) and the campaign's own output ([blanket](evidence/2026-10-26-blanket-owner-test.md)).
 - **Good.** The blanket file of 26 October: right size, fully decoded, solid beyond 10 pixels from the edge (the blanket record above).
 - **Bad.** Until 31 October the portrait still carried a strip of note paper, 740 pixels deep, after Krish had ruled every gift artwork only ([report](evidence/2026-10-31-portrait-artwork-only/REPORT.md)).
-- **Check.** Blocks the merge: `python3 tools/qc/test_print_file_check.py` feeds the check good files and 13 seeded bad ones. Run by hand: `python3 tools/qc/print_file_check.py --product mug FILE` on a real file. It misses a wrong dog, a cropped ear, stray lettering and a small picture stretched to size. No real order goes through it yet.
+- **Check.** Blocks the merge: `python3 tools/qc/test_print_file_check.py` feeds the check good files and 15 seeded bad ones. Run by hand: `python3 tools/qc/print_file_check.py --product mug FILE` on a real file. It misses a wrong dog, a cropped ear, stray lettering and a small picture stretched to size. It may also hold a sound painting whose flat sky meets a straight ground line, which costs one look. No real order goes through it yet.
 - **Judge.** A person looks at the file at full size, using the list the check prints. Printful's own file check is not a view on the dog.
-- **Last result.** 24 December: every seeded bad file held, every good one passed. Those files are made up; no real order's file has been through it.
-- **Raise it.** After the pause, put the check in front of the confirm step in [the note workflow](../n8n/NOTE-AND-CONFIRM.md), so a held file leaves the order a draft. Someone then has to look at each held order. Next, find a test that tells a stretched picture from a sharp one: two were tried on 24 December and good and bad files overlapped.
+- **Last result.** 24 December: every seeded bad file held, every good one passed. Those files are made up. The store's six style examples, enlarged to 5300 x 6300 pixels, also passed that day, the fine ink dog on its bare wall included. No real order's file has been through it.
+- **Raise it.** After the pause, put the check in front of the confirm step in [the note workflow](../n8n/NOTE-AND-CONFIRM.md), so a held file leaves the order a draft. Someone then has to look at each held order. Next, find a test that tells a small picture stretched to size from a sharp one, and prove it on both.
 - **Stop when.** A held file cannot be confirmed, and one sample of each gift has been approved in the hand.
 
 ### The paid order
@@ -48,17 +48,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Check.** None yet: the send, note, card and tracking workflows live only in n8n, with no copy here to test. It should be a copy of each with the private ids replaced, and a test that feeds it a long note, a foreign address and an order with no file.
 - **Judge.** By the records, nobody looks at an ordinary order before it prints. The store tells buyers a person does. See [Open](#open).
 - **Last result.** The first live order, sent on 2 November and marked shipped on 10 November. No later reading is recorded here. How often the workflows run now is read live in n8n.
-- **Raise it.** Copy the note workflow's code into `n8n/` first, because it confirms the order and Printful charges at that step. Test the 200-character rule on it. Then do the send workflow.
+- **Raise it.** Read the note workflow in n8n and copy its code into `n8n/` first, because it confirms the order and Printful charges at that step. Reading changes nothing. Test the 200-character rule on it. Then do the send workflow.
 - **Stop when.** Ten orders in a row need no rescue.
 
 ### The journey on the phone
 
 - **Bar.** One question a screen, nothing clipped from 320 x 568 to 430 x 932, and the photo goes to the painter once. The buyer sees the painting before paying and says it is their dog.
 - **Good.** The first gift's painting shows the moment it is ready, 7 taps from landing when it is back in time (Krish, 16 November; [record](evidence/2026-11-16-social-landing.md)).
-- **Bad.** 4 November: "Painting your dog" sat empty for 11 to 22 seconds for 9 of 11 test buyers, and a photo of two dogs was accepted with one dog dropped ([record](evidence/2026-11-04-photo-first-journey.md), section 7).
-- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` walks it in a browser with a stand-in painter (`tools/preview/journey-flow.browser.test.mjs`, `tools/preview/journey-product.browser.test.mjs`). It misses the real painter, Safari and iPhone photos. On Mondays `.github/workflows/real-buyer.yml` sends six invented buyers through the live store and the real painter, for about $1.30 a week.
+- **Bad.** 5 November: "Painting your dog" sat empty for 11 to 22 seconds for 9 of 11 test buyers, and a photo of two dogs was accepted with one dog dropped ([record](evidence/2026-11-04-photo-first-journey.md), section 7).
+- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` walks it in a browser with a stand-in painter (`tools/preview/journey-flow.browser.test.mjs`, `tools/preview/journey-product.browser.test.mjs`). It misses the real painter, Safari and iPhone photos. On Mondays `.github/workflows/real-buyer.yml` sends six invented buyers through the live store and the real painter, for about $1.30 a week. While the store is locked none starts and nothing is spent.
 - **Judge.** People who have never seen it, on their own phones. So far only AI buyers have been used.
-- **Last result.** 4 November: buyer trust 4.1, design 4.0, and 6 of 11 reached checkout. The same four of six weekly buyers failed from 9 November to 14 December (issue #139). One was the script's own fault. The other three are not explained.
+- **Last result.** 5 November: buyer trust 4.1, design 4.0, and 6 of 11 reached checkout. The same four of six weekly buyers failed from 9 November to 14 December (issue #139). One was the script's own fault. The other three are not explained.
 - **Raise it.** When the store opens, run the three failed buyers one at a time and read which page each stopped on, before any new screen. Then watch five strangers do it on their own phones.
 - **Stop when.** Six of six weekly buyers reach checkout four weeks running.
 
@@ -80,19 +80,30 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Bad.** 22 October: "Two-word sentences stacked against two- or three-word sentences are just a clear tell." (Krish, commit fd00399). 4 November: the writer copied its own example line into real notes.
 - **Check.** Blocks the merge: `node test-voice.mjs` and `node test-rules.mjs` refuse invented facts, numbers, names, stacked fragments and long lines; `node n8n/build.mjs` proves the committed rules are fresh. They test the rules on fixed lines. They do not read a new note, and they would pass a copied example.
 - **Judge.** Krish reads notes with the breed hidden. The offline voice lab ([guide](../n8n/README.md)) prints them side by side; running it calls paid models, so it needs his yes.
-- **Last result.** 4 November: six of six notes kept their own last line, up from one in four. The test used the real writer.
-- **Raise it.** Add a rule that refuses any line taken from the prompt's own examples, with the 4 November coffee line as the first case. Then publish it in n8n after the pause.
+- **Last result.** 4 to 5 November: six of six notes kept their own last line, up from one in four. The test used the real writer.
+- **Raise it.** Add a rule to `okLine` in `n8n/shared.js` that refuses any line taken from the prompt's own examples. Make "Our morning coffee smells good, but I still prefer my bone." its first failing case in `n8n/test-voice.mjs`, then run `node n8n/build.mjs`. Publishing it in n8n waits for the pause to lift.
 - **Stop when.** Krish names the breed from the note alone more often than chance would.
+
+### The order emails and the digital card
+
+- **Bar.** Every order email shows the buyer's own painting. The confirmation links to a free card page with that painting and the whole note. The shipping email carries the tracking.
+- **Good.** 10 November: the resent confirmation showed the painting in both places, and Krish confirmed it on his phone ([record](evidence/2026-11-10-fulfillment-and-thumbnails/REPORT.md)).
+- **Bad.** 10 November: the first resend still showed an example golden retriever, because checkout draws a grouped line in its own loop (the same record).
+- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/line-item-painting-email.test.mjs` and `tools/preview/digital-card-email.test.mjs`. They test the snippets in `shopify/notifications/`. They cannot see the templates in Shopify, where the snippets were pasted by hand.
+- **Judge.** Someone who did not paste them opens a resent email on a phone.
+- **Last result.** 10 November: the confirmation email was right. The four shipping emails had not been seen with a real shipment, and the order status page still showed the example dog.
+- **Raise it.** After the pause and with Krish's yes, install the app that adds the painting to the order status page ([steps](review/COWORK-ORDER-PAINTING.md)). No result of that run is recorded. Then read the shipping emails of the next real order.
+- **Stop when.** One real order shows the buyer's dog in all five emails and on the status page.
 
 ### The help chat
 
 - **Bar.** Common questions are answered at once from fixed words. Anything else gets a short, true answer about Heartside. Anyone can reach a person. The keyboard never hides the reply.
 - **Good.** 10 November: a real question answered in about 2 seconds, with the policy and the offer of a person ([record](../n8n/HELP-CHAT.md)).
 - **Bad.** 24 November: on a phone the reply sat behind the keyboard (issue #160, commit 4091e45).
-- **Check.** Blocks the merge: `node --test tools/preview/help.browser.test.mjs` covers phone sizes, the handoff and a failed answer. `node --test tools/preview/prices-agree.test.mjs` holds its prices to the catalog. Neither reads what the live chat writes.
+- **Check.** Blocks the merge: `node --test tools/preview/help.browser.test.mjs` covers phone sizes, a reply with the keyboard up, the handoff and a failed answer. `node --test tools/preview/prices-agree.test.mjs` holds its prices to the catalog. Neither reads what the live chat writes.
 - **Judge.** A person who did not write the answers reads each one beside the live policy.
 - **Last result.** 22 December: opening the chat no longer raises the keyboard, proved offline (commit e34daf6). Not seen on a real phone.
-- **Raise it.** Ask 20 awkward questions through n8n's test address, never the live one, and mark each against the policies. Start with refunds, late parcels and "does a person check my order?". Then replace the placeholder face.
+- **Raise it.** After the pause, and with Krish's yes to 20 paid model calls, ask 20 awkward questions through n8n's test address, never the live one. Mark each against the policies. Start with refunds, late parcels and "does a person check my order?". Then replace the placeholder face.
 - **Stop when.** All 20 are true and a test handoff is seen in the team's inbox.
 
 ### Prices, offers and claims
@@ -106,12 +117,12 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Raise it.** Settle the person-check claim. Then run the passed-date check in `tools/preview/stale-dates.mjs` over the chat, the journey and the homepage questions, once draft #191 has cleared the Christmas words.
 - **Stop when.** Every claim on the sell sheet names its proof.
 
-### The answers and the landing pages
+### The homepage, landing and answer pages
 
-- **Bar.** Each page answers one real question in its first lines, in the same words for people and for AI assistants. A visitor from a post lands on the gift they saw.
+- **Bar.** The homepage shows a painted dog and one way to start. A visitor from a post lands on the gift they saw. Each answer page answers one real question in its first lines, in the same words for people and for AI assistants.
 - **Good.** The Markdown copy of each answer, made from the page's own words (commit aa919f9).
 - **Bad.** In the 30 days to 16 November, 470 visits from Facebook brought no cart; most landed on the homepage ([record](evidence/2026-11-16-social-landing.md)).
-- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/answers-md.test.mjs` (same words, same order), `tools/preview/answers.browser.test.mjs` and `tools/preview/social-landing.browser.test.mjs`. They cannot say whether anyone is persuaded.
+- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/homepage-phone.browser.test.mjs`, `tools/preview/answers-md.test.mjs` (same words, same order), `tools/preview/answers.browser.test.mjs` and `tools/preview/social-landing.browser.test.mjs`. They cannot say whether anyone is persuaded.
 - **Judge.** Visitors: carts per visit for each landing page, read live in Shopify.
 - **Last result.** Never measured since the landing pages went live on 16 November.
 - **Raise it.** Read carts per visit from 16 November to 15 December for each landing page. Then change the hook on the worst one.
@@ -124,12 +135,12 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 3. Change one thing. Agree the number of paintings and the cost with Krish before any are made.
 4. Run the part's checks. Add a test that fails on the old version where one can be written.
 5. Put it before a judge who did not make it, with the versions unlabelled, beside the current one.
-6. Keep it only if it wins and nothing else drops. Record the pictures, scores and his words under `docs/evidence/`.
+6. Keep it only if it wins and nothing else drops. Record the pictures, scores and his words under `docs/evidence/`. This repository is public: a customer's photo, painting, name or order never goes in it.
 7. After two rounds with no gain, stop and pick another part.
 
 ## Focus on
 
-- **Is it my dog?** Likeness averaged 6.9 across eight paintings on 4 November. It is what the customer is buying.
+- **Is it my dog?** Likeness averaged 6.9 across eight paintings on 5 November. It is what the customer is buying.
 - **Which file prints.** The check exists since 24 December and sits outside the order path. The gap had been open since 28 October ([NOW.md](../NOW.md)).
 - **The three unexplained failed buyers.** They may be real buyers' failures too (issue #139).
 - **One sample of each gift.** Until one is held, nobody can claim physical quality ([sell sheet](SELLING.md)).
@@ -142,7 +153,7 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Testing on live n8n addresses.** About 50 test calls used half a day's allowance on 17 November, and at the cap every order stops too ([n8n guide](../n8n/README.md)).
 - **Pressing Update on a Teeinblue campaign without checking addresses after.** It changed the blanket's address, title and price on 30 October ([log](history/LOG.md)) and the portrait's address the next day.
 - **Fixed dates in tests.** Five tests failed on every pull request from 4 December, so nothing could merge itself (commit 54bf292).
-- **Calling AI judges proof.** They scored shipped Roast "yes, just" and "maybe" on 5 November; Krish did not see Roast at all.
+- **Calling AI judges proof.** On 5 November one gave the shipped Roast "yes, just". Krish, on the same sheet: "None of them really look like roast as such."
 
 ## Misses that became checks
 
@@ -154,7 +165,7 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 | 4 November | Every lying dog was painted too long | `tools/print-art/artwork-system.test.mjs` refuses "stretch" in a tone |
 | 4 November | The note writer copied its own example | no check yet |
 | 6 November | A checkout picture that was not ready stopped the sale | `tools/preview/checkout-image.browser.test.mjs` |
-| 24 November | The chat's reply sat behind the phone keyboard | `tools/preview/help.browser.test.mjs`, extended on 22 December |
+| 24 November | The chat's reply sat behind the phone keyboard | `tools/preview/help.browser.test.mjs`, since 24 December; the fix itself had no test |
 | 4 December | Tests pinned to passed dates failed every pull request | The browser clock is fixed in the two files concerned (54bf292); no general check |
 | 15 December | A passed offer on the page AI assistants read | `tools/preview/llms-txt.test.mjs` |
 | 22 December | A weekly buyer "failed" because the script ignored the store's question | `tools/preview/real-buyer.test.mjs` |
@@ -165,6 +176,7 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Does a person look before printing?** Krish's move, before the store reopens. A person before the confirm step costs a look at every order and slows it to the next look. Changing the words means the theme, the chat and the answer pages.
 - **When the pause ends.** Krish's move ([NOW.md](../NOW.md)).
 - **Physical quality, colour and wash.** Nothing has been inspected. The real blanket order is Krish's to place, at the cost of one blanket.
+- **The Artist's touch.** A paid extra where an artist reworks the painting by hand. It is on sale whenever the store is open, and no order for one is recorded here, so its quality has never been judged. A session's move: when the first one comes, compare it with the original painting, and record the verdict without the pictures.
 - **The mug price.** Krish's move. On its own it misses the 30% floor ([economics](ECONOMICS.md)).
 - **Three failed weekly buyers.** A session's move, as soon as the store is open.
 - **The order workflows' code.** A session's move: copy them out of n8n with the private ids replaced.
