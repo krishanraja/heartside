@@ -88,7 +88,7 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 
 - **Bar.** Every order email shows the buyer's own painting. The confirmation links to a free card page with that painting and the whole note. The shipping email carries the tracking.
 - **Good.** 10 November: the resent confirmation showed the painting in both places, and Krish confirmed it on his phone ([record](evidence/2026-11-10-fulfillment-and-thumbnails/REPORT.md)).
-- **Bad.** 10 November: the first resend still showed an example golden retriever, because checkout draws a grouped line in its own loop (the same record).
+- **Bad.** 10 November: the first resend still showed an example golden retriever, because Shopify draws a bundled line in a separate block of the email (the same record).
 - **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/line-item-painting-email.test.mjs` and `tools/preview/digital-card-email.test.mjs`. They test the snippets in `shopify/notifications/`. They cannot see the templates in Shopify, where the snippets were pasted by hand.
 - **Judge.** Someone who did not paste them opens a resent email on a phone.
 - **Last result.** 10 November: the confirmation email was right. The four shipping emails had not been seen with a real shipment, and the order status page still showed the example dog.
