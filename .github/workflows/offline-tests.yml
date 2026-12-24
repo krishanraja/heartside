@@ -35,6 +35,10 @@ jobs:
           node-version: "20"
           cache: npm
           cache-dependency-path: tools/preview/package-lock.json
+      - name: Quality manual (every path, command and link in it is real)
+        run: |
+          node tools/check-quality-manual.mjs --self-test
+          node tools/check-quality-manual.mjs
       - name: Install the preview tools from the lockfile
         working-directory: tools/preview
         run: npm ci
@@ -97,6 +101,8 @@ jobs:
           python3 tools/print-art/hero-sets.py --check
       - name: Economics
         run: python3 tools/economics/test_net_margin.py
+      - name: Print files for the gifts on sale (good files pass, seeded bad ones are held)
+        run: python3 tools/qc/test_print_file_check.py
       - name: Mug QC and order QC
         run: |
           python3 tools/qc/test_mug_qc.py

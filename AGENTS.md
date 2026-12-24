@@ -4,6 +4,8 @@
 
 **The outcome this repository exists for:** Heartside becomes the gift US dog owners reach for first, measured by Shopify net sales over the trailing four weeks ([North Star](docs/NORTH_STAR.md), which holds the target and the deadline). When the site reopens, put first the work that moves that number. The reading, the gap and the one next step are in [`NOW.md`](NOW.md).
 
+**Quality manual:** before you make, change or judge a painting, a print file, a page, a note, a price or a claim, read its entry in [`docs/QUALITY_MANUAL.md`](docs/QUALITY_MANUAL.md) and write the new reading back.
+
 <!-- north-star:start -->
 ## North Star: read it first, every session
 
