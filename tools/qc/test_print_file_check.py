@@ -58,6 +58,11 @@ run('mug, sound', save(mug), 'mug')
 run('portrait, sound, sRGB profile', save(portrait, icc_profile=ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()), 'portrait')
 run('mug, six clear rows on top and five below', save(clear_edges(mug, top=6, bottom=5)), 'mug')
 run('portrait, seven clear columns each side', save(clear_edges(portrait, left=7, right=7)), 'portrait')
+# the fine ink style can paint a dog in front of a bare wall, as the store's own example does (hs-ex-style-ink.webp)
+ink = Image.new('RGB', PORTRAIT, (251, 241, 224))
+ink.paste(art((3600, 3000)), (0, 2400))
+ink.paste(art((1200, 1400)), (1200, 1000))
+run('portrait, a dog in front of a bare wall', save(ink), 'portrait')
 
 # the wrong size
 run('the 960 px screen preview', save(art((960, 960))), 'mug', 'size')
@@ -85,9 +90,17 @@ run('blank', save(Image.new('RGB', MUG, (255, 255, 255))), 'mug', 'full picture'
 paper = portrait.copy()
 paper.paste((250, 246, 240), (0, 5400 - 740, 3600, 5400))
 run('the paper strip the portrait carried until 31 October', save(paper), 'portrait', 'full picture')
+pen = ImageDraw.Draw(paper)
+for y in (4905, 5115):
+    for x in range(2000, 3400, 60):
+        pen.line((x, y + 40, x + 30, y - 40), fill=(40, 50, 90), width=8)
+run('the same strip with the note written on it', save(paper), 'portrait', 'full picture')
 square = Image.new('RGB', PORTRAIT, (255, 255, 255))
 square.paste(art((3600, 3600)), (0, 900))
 run('a square painting with white bars', save(square), 'portrait', 'full picture')
+small = Image.new('RGB', PORTRAIT, (255, 255, 255))
+small.paste(art((1800, 2700)), (900, 1350))
+run('a small painting in the middle of a white sheet', save(small), 'portrait', 'full picture')
 
 if '--full' in sys.argv[1:]:
     blanket = clear_edges(art(BLANKET), top=6, bottom=5)

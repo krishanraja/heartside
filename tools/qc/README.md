@@ -8,7 +8,7 @@
 python3 tools/qc/print_file_check.py --product mug|portrait|blanket FILE
 ```
 
-- **It holds a file (exit 1)** that will not open whole, is the wrong size for the product, is not in RGB or sRGB, has see-through holes, is blank, or has a plain strip along an edge.
+- **It holds a file (exit 1)** that will not open whole, is the wrong size for the product, is not in RGB or sRGB, has see-through holes, is blank, floats on a plain sheet, or has a strip of paper or a white bar along an edge. A bare wall or sky the dog rises into passes. A flat sky that meets a straight ground line may be held, which costs one look.
 - **It cannot tell** whether it is the buyer's dog, whether an ear is cropped, whether lettering got into the painting, or whether a small picture was stretched to size. It prints that list for the person who looks.
 - **It does not run on real orders.** Nothing calls it between the painting and Printful, so today it is run by hand on a file someone has downloaded. Putting it before the confirm step in `../../n8n/NOTE-AND-CONFIRM.md` is an order-workflow change, so it waits for Krish to lift the pause.
 - `test_print_file_check.py` runs on every pull request. It feeds the check good files and seeded bad ones, and fails if a bad one gets through.
