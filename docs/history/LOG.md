@@ -4,6 +4,11 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-25
+
+- reconciled at `4df8b95`: head and as_of re-stamped after the quality manual (#194); the North Star check line (2026-12-24, recalibration proposed) is carried forward unchanged. A doubled date in the 2026-12-24 bullet was fixed.
+- rolled from NOW.md: 2026-11-24 the help chat's reply was hidden behind the phone keyboard (#160, fixed in #164), and the mobile sticky bar covered the footer text on the shop home page (#163, fixed in #165). Both came from issues and were fixed by internal-auditor's fix queue in `shopify/assets/hs-help.js` and `hs-journey.css`; both went live with the 15 December push.
+
 ## 2026-12-24
 
 - reconciled at `2127bde`: NOW.md cut to meet the audit (17219 to under 16000 characters) and the 2026-11-23 bullet rolled. Head and as_of re-stamped; the North Star check line (2026-12-22, recalibration proposed) is carried forward unchanged.
