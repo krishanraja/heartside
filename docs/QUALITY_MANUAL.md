@@ -128,6 +128,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Raise it.** Read carts per visit from 16 November to 15 December for each landing page. Then change the hook on the worst one.
 - **Stop when.** A landing page beats the homepage on carts per visit. Cut a hook that brings none after 200 visits.
 
+### The look of the pages
+
+- **Bar.** Every page looks like the two brand pictures Krish approved, the social card and the end card: warm off-white, deep burgundy, ink, and large Brygada 1918 lettering. One written rule says which face a thing is set in, at the top of `shopify/assets/hs-brand.css`: Brygada 1918 for a title, a name, a price, a filled button and a line in the dog's voice; Karla for everything read or filled in. Nothing a shopper must read on a phone is under 13px, a headline is one colour, and printed things keep their own type ([fonts](../tools/fonts/README.md)).
+- **Good.** The pinned price line on the phone homepage: solid cream behind it, 15px, with the button under it in burgundy with cream words at 7.1 to 1.
+- **Bad.** Before 25 December the pinned strip let the page show through behind the prices, the gift page's Upload button and its Text and Style fields kept the personalizer's own look because the stylesheet named classes it no longer renders, and the company line was 11px.
+- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/gift-page-audit.test.mjs` (the two families have one home, a gift's name and price are in the display face, and no page but the printed card sets Fraunces or DM Sans) and `tools/preview/homepage-phone.browser.test.mjs` (the pinned button's colour, its contrast and its pulse, and no text cut off). The fleet's font rule also fails a pull request that adds a banned font. None of them looks at a page: they cannot say whether it looks like the brand pictures, and the local pages use stand-ins for Helio's and Teeinblue's own styles.
+- **Judge.** Krish, on rendered pages beside the two brand pictures. Then shoppers on their own phones.
+- **Last result.** 25 December: built on a branch and rendered locally at 1440 x 900 and 390 x 844. Krish has not seen a shop page in this look. It is on no theme, and nobody has seen it on a real phone.
+- **Raise it.** Show Krish the rendered pages. After his yes and the end of the pause, push to an unpublished theme copy and read every page on a mid-range Android and an iPhone at 320, 360 and 390 wide, with the real pictures loaded.
+- **Stop when.** He approves the pages on the unpublished copy and publishes it. After that, change the look only for something a shopper could not read or find.
+
 ## The loop
 
 1. Say which part moves the [North Star](NORTH_STAR.md) and take its current reading.

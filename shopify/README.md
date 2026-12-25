@@ -6,6 +6,18 @@ This directory holds the theme source and guarded deployment workflow. Current p
 
 Before a theme change, inspect the current source and guarded workflow, identify the exact target revision and theme role, preserve private editor settings, and compare deployed default product templates with the page actually served. Source files alone do not establish a live customer route. Do not deploy from this README.
 
+## The look, since 25 December 2026 (in the source, on no theme)
+
+Krish approved Heartside's look on two brand pictures, the social card and the end card, and on 25 December 2026 said the shop is part of the same upgrade ("Doesn't matter if stuff is paused"). The theme source now follows them. He has not seen a shop page in this look, and it is on no theme: the first paragraph of this file still holds for what is live.
+
+- **Colour.** The page is `#FBF6F1`, type is `#121010`, and the one accent is the burgundy `#9E1A45` (`--hs-stamp`), with `#FAF3EB` words on it at 7.1 to 1. The pinned button and the offer strip were the logo heart's pink with ink words; they are burgundy with cream words. The button is still pinned and still pulses.
+- **Type.** Brygada 1918 for a title, a name, a price, a filled button and a line in the dog's voice. Karla for everything read or filled in: labels, options, fields, hints, legal lines and the footer. Courier Prime for paperwork. The rule is written once, at the top of `assets/hs-brand.css`, and every stylesheet points its `--serif` and `--sans` at the two brand tokens. Files, sources and licences: [`../tools/fonts/README.md`](../tools/fonts/README.md).
+- **Small text.** Nothing a shopper must read on a phone is under 13px; the company line is 12px. No label is set in capitals or with added letter spacing by CSS. A headline is one colour.
+- **Corners.** 6px on anything pressed or filled in, 8px on a card or a picture.
+- **What did not change.** Every word, price and product fact, the order of the journey and what each control does. Printed things keep their type: the free card's page (`sections/hs-card.liquid`, `assets/hs-card.css`) and the mug note still use Fraunces, and checkout keeps Shopify's own type.
+- **Earlier rulings this replaces on the pages.** The 2 November type system (Fraunces, DM Sans, the dog's name in italic stamp red), the gift page's one sans family of 30 October, and the pink of the 3 November pinned button. Each is its own few rules, named in the comments of `assets/hs-brand.css`, `assets/hs-journey.css` and `assets/hs2.css`, so one can be put back without undoing the others.
+- **Checked by.** `tools/preview/gift-page-audit.test.mjs` and `tools/preview/homepage-phone.browser.test.mjs`. The pages were rendered locally with `node tools/preview/render.mjs`, which uses stand-ins for Helio's and Teeinblue's own styles, so the true check is an unpublished theme copy.
+
 ## Since the 27 October redesign
 
 - Every page carries `hs-brand.css` through the memo strip, which also holds the store-wide switches: `bundle_offer_live` (the bundle saving, off until the automatic discount exists) and `artist_touch_product` (the Artist's touch add-on, hidden until picked).
