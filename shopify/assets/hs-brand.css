@@ -333,6 +333,9 @@ cart-items-component .cart-items__title { font-family: var(--hs-serif); font-wei
 cart-items-component .cart-items__remove { color: var(--hs-ink); min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
 cart-items-component .quantity-selector { min-height: 44px; }
 cart-items-component .quantity-selector :is(button, input) { min-height: 44px; min-width: 44px; }
+/* three 44px targets need 132px and a hairline each side; on desktop Helio makes the box 105px wide, which left the
+   plus outside it, beside the remove cross */
+cart-items-component .cart-items .quantity-selector { --quantity-selector-width: 134px; }
 cart-items-component .quantity-selector { border-radius: var(--hs-radius-field); border-color: var(--hs-line); background-color: var(--hs-white); }
 
 /* the brand's primary button: continue shopping and checkout */

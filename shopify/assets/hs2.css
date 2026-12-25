@@ -883,6 +883,18 @@ html.hs2-tib-folded .tee-btn-wrapper--personalize { display: none !important; }
 #buy .tee-photo-placeholder { border: 2px dashed #d6c8bd !important; border-radius: 6px !important; background: var(--white) !important; }
 #buy .tee-btn.tee-btn--upload { background: var(--ink) !important; color: var(--cream) !important; border: 0 !important; border-radius: 6px !important; font-family: var(--serif) !important; font-size: 16px !important; font-weight: 600 !important; min-height: 44px !important; margin-top: 10px !important; padding: 0 18px !important; }
 #buy .tee-upload-instruction { color: var(--muted) !important; font-style: normal !important; font-size: 13px !important; }
+/* The same parts under the class names Teeinblue renders today (tools/preview/fixtures/teeinblue-classes.json):
+   the photo button is a bare .tee-btn inside .tee-photo-action, a text field carries .tee-field__input itself,
+   and a picker sits in .tee-select-wrapper. Without these the Upload button and the Text and Style fields kept
+   Teeinblue's own look: a system-font button tight against the dashed box, and square grey fields. */
+#buy .tee-photo-action .tee-btn { display: inline-flex !important; align-items: center; min-height: 44px !important; margin-top: 10px !important; padding: 0 18px !important; border: 0 !important; border-radius: 6px !important; background: var(--ink) !important; color: var(--cream) !important; font-family: var(--serif) !important; font-size: 16px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; cursor: pointer; }
+#buy input.tee-field__input, #buy textarea.tee-field__input, #buy .tee-select-wrapper select {
+  box-sizing: border-box !important; width: 100% !important; min-height: 48px !important; padding: 8px 12px !important;
+  font-family: var(--sans) !important; font-size: 16px !important; color: var(--ink) !important; background-color: #fffdf9 !important;
+  border: 1.5px solid #cdbfb4 !important; border-radius: 6px !important; box-shadow: none !important;
+}
+#buy input.tee-field__input:focus, #buy textarea.tee-field__input:focus, #buy .tee-select-wrapper select:focus { border-color: var(--ink) !important; outline: 3px solid var(--rose) !important; outline-offset: 1px; }
+#buy .tee-field__total-characters { font-size: 13px !important; color: var(--muted) !important; }
 #buy .tee-radio { background: transparent !important; border-radius: 6px !important; outline: none !important; color: var(--ink) !important; }
 #buy .tee-radio-label {
   color: var(--ink) !important; background: var(--white) !important; border: 1.5px solid #d6c8bd !important; border-radius: 6px !important;
@@ -1427,6 +1439,8 @@ cart-items-component :is(.cart-items__properties dd, .hs2-redo span, .hs2-redo p
 .cart-items__quantity-controls [name="plus"][data-hs2-one-per] { opacity: .4; cursor: default; }
 /* the gift page adds one of each design; Teeinblue's quantity box would only promise more (hs2.js withHsProps) */
 #buy[data-hs2-artwork-kind] .tee-form-actions .tee-quantity, #buy[data-hs2-blanket-purchase] .tee-form-actions .tee-quantity { display: none !important; }
+/* and the box that held it goes too, so Add to cart starts at the same left edge as the fields above it */
+#buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) .tee-form-action:has(.tee-quantity) { display: none !important; }
 
 /* ========================================== Teeinblue's chrome on the gift pages (28 Oct, wp1b)
    The native mug, portrait and blanket pages (#buy[data-hs2-artwork-kind], #buy[data-hs2-blanket-purchase])
