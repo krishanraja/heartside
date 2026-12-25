@@ -3,7 +3,7 @@
    must randomly change size". The frame is the journey's own (hs-journey.css: the bar, the progress line,
    the headline, the body, the dock); this file only places the painting card, the reveal and the dock in it,
    at fixed sizes, and steps the rest of the product page aside. */
-.hs-jm { max-width: 560px; margin: 0 auto; grid-column: 1 / -1; width: 100%; background: #FBF7F3; }
+.hs-jm { max-width: 560px; margin: 0 auto; grid-column: 1 / -1; width: 100%; background: #FBF6F1; }
 .hs-jm[hidden], .hs-jm [hidden] { display: none !important; }
 
 /* everything else on the page steps aside. Teeinblue's working parts stay in the page and keep working
@@ -16,7 +16,7 @@ html.hs-jm-on #buy > :not(.hs-jm):not(link):not(script) {
   position: absolute !important; left: 0; top: 0; width: 100% !important; height: 0 !important;
   overflow: hidden !important; opacity: 0; pointer-events: none; margin: 0 !important; padding: 0 !important;
 }
-html.hs-jm-on body { background: #FBF7F3; }
+html.hs-jm-on body { background: #FBF6F1; }
 /* Teeinblue's own framing box is saved as the painter framed it and never shown (Krish, 4 Nov) */
 html.hs-jm-on .vm--container, html.hs-jm-on .vm--overlay { opacity: 0 !important; pointer-events: none !important; }
 
@@ -79,7 +79,7 @@ html.hs-jm-on .vm--container, html.hs-jm-on .vm--overlay { opacity: 0 !important
 .hs-jm__reveal:not([hidden]) { animation: hs-jm-rise .42s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes hs-jm-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hs-jm__reveal:not([hidden]) { animation: none; } }
-.hs-jm__square { position: relative; width: min(100%, calc(100svh - 420px)); aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #F1E9E2; }
+.hs-jm__square { position: relative; width: min(100%, calc(100svh - 420px)); aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #F1E9E2; }
 .hs-jm__gallery { position: absolute; inset: 0; display: grid; place-items: center; }
 .hs-jm__gallery [data-hs2-tib-gallery] { width: 100%; }
 .hs-jm__gallery .tee-gallery__thumbs, .hs-jm__gallery .tee-gallery-thumbnails { display: none !important; }
@@ -94,20 +94,20 @@ html.hs-jm-on .vm--container, html.hs-jm-on .vm--overlay { opacity: 0 !important
 /* the dock: the tick, the button and the quiet link always take their room, shown or not */
 .hs-jm__dock { display: grid; gap: 8px; }
 .hs-jm__tick { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; font-size: 16px; font-weight: 600; cursor: pointer; }
-.hs-jm__tick input { width: 22px; height: 22px; accent-color: #A8284E; margin: 0; flex: none; }
+.hs-jm__tick input { width: 22px; height: 22px; accent-color: #9E1A45; margin: 0; flex: none; }
 .hs-jm__dock .hsj-btn .hsj-btn__dots { display: none; }
 .hs-jm__dock .hsj-btn.is-busy .hsj-btn__dots { display: inline-block; }
-.hs-jm__small { margin: 0; font-size: 13px; line-height: 18px; color: #7A6D66; text-align: center; }
+.hs-jm__small { margin: 0; font-size: 13px; line-height: 18px; color: #6B5F59; text-align: center; }
 /* the dock's line is one line, said short (Krish, 6 Nov: "The error message takes up two lines, which is not
    necessary"), and keeps that room when empty, so the dock never moves and the picture above gets the rest. Every
    line it says fits one line on a 320 px phone (journey-flow roomy); nothing is ever cut off to make it fit */
-.hs-jm__line { margin: 0; min-height: 18px; font-size: 13px; line-height: 18px; color: #7A6D66; text-align: center; text-wrap: balance; }
-.hs-jm__repaint { appearance: none; width: auto; min-height: 36px; padding: 0 8px; border: 0; background: none; font-size: 14px; font-weight: 500; color: #7A6D66; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hs-jm__line { margin: 0; min-height: 18px; font-size: 13px; line-height: 18px; color: #6B5F59; text-align: center; text-wrap: balance; }
+.hs-jm__repaint { appearance: none; width: auto; min-height: 36px; padding: 0 8px; border: 0; background: none; font-size: 14px; font-weight: 500; color: #6B5F59; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* the one free repaint */
 .hs-jm-sheet { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgba(18, 16, 16, .42); }
-.hs-jm-sheet__panel { width: 100%; max-width: 560px; display: grid; gap: 12px; background: #FBF7F3; border-radius: 22px 22px 0 0; padding: 20px 16px max(16px, env(safe-area-inset-bottom)); box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, .4); }
-.hs-jm-sheet__title { margin: 0; font-family: "HS Fraunces", "Fraunces", Georgia, serif; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; }
+.hs-jm-sheet__panel { width: 100%; max-width: 560px; display: grid; gap: 12px; background: #FBF6F1; border-radius: 8px 8px 0 0; padding: 20px 16px max(16px, env(safe-area-inset-bottom)); box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, .4); }
+.hs-jm-sheet__title { margin: 0; font-family: var(--hs-serif, Georgia, serif); font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; }
 .hs-jm-sheet .hs-jm__small { text-align: left; font-size: 15px; line-height: 22px; color: #4A3F3A; }
 .hs-jm__keep { appearance: none; width: 100%; min-height: 48px; border: 0; background: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
@@ -130,7 +130,7 @@ html.hs-jm-on .vm--container, html.hs-jm-on .vm--overlay { opacity: 0 !important
   .hs-jm__dock .hsj-btn { grid-column: 2; grid-row: 1; width: auto; min-width: 240px; }
   .hs-jm__line { text-align: left; }
   .hs-jm-sheet { align-items: center; }
-  .hs-jm-sheet__panel { border-radius: 22px; max-width: 520px; padding: 24px; }
+  .hs-jm-sheet__panel { border-radius: 8px; max-width: 520px; padding: 24px; }
 }
 
 /* the painting stopped (a reload mid-paint): the studio stops pretending to paint, and nothing changes size */

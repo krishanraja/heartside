@@ -3,7 +3,7 @@
 // every gift's price shows before the first question, and the header is cleared before the first paint.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 
 const read = (p) => readFileSync(new URL('../../shopify/' + p, import.meta.url), 'utf8');
 
@@ -24,14 +24,44 @@ test('a direct visit never points the buyer to the old chat', () => {
   assert.match(read('assets/hs2.js'), /function notePlaceholder\(\)[\s\S]{0,400}Your note, a line or two/);
 });
 
-test('gift-page fields are 16 px and the gift page is set in one sans family', () => {
+// The 30 Oct audit set the gift page in one sans family. On 25 Dec 2026 the shop took the look of the two brand
+// pictures Krish approved (the social card and the end card), and the page follows one written rule instead
+// (the top of assets/hs-brand.css): the display face for a title, a name, a price, a filled button and a line
+// in the dog's voice; the reading face for every label, field, option and small line. The 16 px fields stay.
+test('gift-page fields are 16 px and the gift page follows the face rule', () => {
   const css = read('assets/hs2.css');
   assert.match(css, /\.hs-art-choices select, #buy \.tee-form-wrapper input[^{]*\{ font-size: 16px; \}/);
-  assert.match(css, /\.hs2-product__info h1 \{ font-family: var\(--sans\)/);
-  assert.match(css, /\.hs2-product__price \{ font-family: var\(--sans\)/);
+  assert.match(css, /\.hs2-product__info h1 \{ font-family: var\(--serif\)/, "the gift's name is in the display face");
+  assert.match(css, /\.hs2-product__price \{ font-family: var\(--serif\)/, 'its price is in the display face');
+  assert.match(css, /\.hs2-product__when \{ font-family: var\(--sans\)/, 'the small line under it stays in the reading face');
+  assert.match(css, /\.hs-journey__line \{ font-family: var\(--serif\)/, "Buddy's line is in the display face");
   const brand = read('assets/hs-brand.css');
-  assert.doesNotMatch(brand, /\.hs-menu li a \{[^}]*--hs-serif/, 'menu links in sans');
-  assert.doesNotMatch(brand, /\.hs-cart-empty__line \{[^}]*Fraunces/, 'empty cart line in sans');
+  assert.match(brand, /\.hs-menu li a \{[^}]*--hs-serif/, "a gift's name in the menu is in the display face");
+  assert.match(brand, /\.hs-cart-empty__line \{[^}]*--hs-serif/, "Buddy's empty-cart line is in the display face");
+  assert.match(brand, /\.hs-footer \{[^}]*font-family: var\(--hs-sans\)/, 'the footer stays in the reading face');
+});
+
+test('the two families have one home, and no shop page names a face the font rule is retiring', () => {
+  const brand = read('assets/hs-brand.css');
+  assert.match(brand, /--hs-serif: "HS Brygada", Georgia, serif;/);
+  assert.match(brand, /--hs-sans: "HS Karla", system-ui, -apple-system, "Segoe UI", sans-serif;/);
+  for (const f of ['assets/hs2.css', 'assets/hs3.css', 'assets/hs-journey.css']) {
+    assert.match(read(f), /--serif: var\(--hs-serif, Georgia, serif\);/, f + ' points its serif at the brand token');
+    assert.match(read(f), /--sans: var\(--hs-sans, system-ui, sans-serif\);/, f + ' points its sans at the brand token');
+  }
+  assert.match(read('assets/hs-showcase.css'), /--sans: var\(--hs-sans, system-ui, sans-serif\);/);
+  const head = read('snippets/hs2-head.liquid');
+  for (const file of ['hs-brygada.woff2', 'hs-brygada-italic.woff2', 'hs-karla.woff2']) assert.ok(head.includes("'" + file + "' | asset_url"), file + ' is declared');
+  assert.match(head, /'hs-brygada\.woff2' \| asset_url \| preload_tag/, 'the display face is the one preloaded');
+  // the printed card's own page (hs-card) keeps Fraunces and DM Sans: PDF.co prints it. Nothing else may set them.
+  const set = /"HS Fraunces"|"HS DM Sans"|font(?:-family)?:[^;{}]*\b(?:Fraunces|DM Sans)\b/;
+  const dirs = {assets: /\.(css|js)$/, sections: /\.liquid$/, snippets: /\.liquid$/};
+  for (const [dir, want] of Object.entries(dirs)) {
+    for (const name of readdirSync(new URL('../../shopify/' + dir + '/', import.meta.url))) {
+      if (!want.test(name) || /^hs-card\./.test(name)) continue;
+      assert.doesNotMatch(read(dir + '/' + name), set, dir + '/' + name + ' sets a face only the printed card may use');
+    }
+  }
 });
 
 test('every gift price shows on the first screen, from Shopify, and on the gifts step', () => {

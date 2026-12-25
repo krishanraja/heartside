@@ -4,7 +4,7 @@
 .cart-totals__tax-note:has(> [data-hs-more-open])::before { display: none !important; }
 .hs-more-open {
   display: block; flex: 0 0 100%; grid-column: 1 / -1; box-sizing: border-box; width: 100%; min-height: 40px; margin: 0 0 8px; padding: 0;
-  border: 0; background: none; color: #8A4A2B; font: 600 14px/20px "HS DM Sans", "DM Sans", system-ui, sans-serif; text-align: start; text-wrap: balance;
+  border: 0; background: none; color: #8A4A2B; font: 600 14px/20px var(--hs-sans, system-ui, sans-serif); text-align: start; text-wrap: balance;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer;
 }
 .hs-more-open:focus-visible { outline: 2px solid #121010; outline-offset: 2px; border-radius: 4px; }
@@ -12,7 +12,7 @@
 
 /* The drawer: from the left edge, over the page, its width fixed per breakpoint. The panel bleeds 24px past
    the left edge so the bounce's overshoot never opens a gap there. */
-.hs-more { position: fixed; inset: 0 auto 0 0; z-index: 80; width: min(360px, calc(100vw - 48px)); font-family: "HS DM Sans", "DM Sans", system-ui, sans-serif; color: #121010; }
+.hs-more { position: fixed; inset: 0 auto 0 0; z-index: 80; width: min(360px, calc(100vw - 48px)); font-family: var(--hs-sans, system-ui, sans-serif); color: #121010; }
 .hs-more[hidden] { display: none; }
 @media (min-width: 900px) { .hs-more { width: 400px; } }
 .hs-more__panel {
@@ -34,33 +34,34 @@
 .hs-more__head { position: relative; flex: none; padding: 14px 52px 10px 16px; border-bottom: 1px solid #EFE6DD; }
 .hs-more__close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #121010; font-size: 26px; line-height: 1; cursor: pointer; }
 /* the deal is the headline; set before the drawer shows and fixed while it is open */
-.hs-more__title { margin: 0; font: 600 20px/26px "HS Fraunces", Fraunces, Georgia, serif; text-wrap: balance; outline: none; }
+.hs-more__title { margin: 0; font: 700 20px/26px var(--hs-serif, Georgia, serif); text-wrap: balance; outline: none; }
 .hs-more__sub { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #4A3F3A; text-wrap: pretty; }
 
 .hs-more__list { flex: 1 1 auto; min-height: 0; margin: 0; padding: 12px 16px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
 .hs-more__card { min-width: 0; }
-.hs-more__art { position: relative; display: block; border-radius: 10px; overflow: hidden; background: #F3EEE8; }
+.hs-more__art { position: relative; display: block; border-radius: 6px; overflow: hidden; background: #F3EEE8; }
 .hs-more__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hs-more__tag { position: absolute; top: 6px; left: 6px; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, .92); font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #121010; }
+.hs-more__tag { position: absolute; top: 6px; left: 6px; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, .92); font-size: 13px; line-height: 16px; font-weight: 600; color: #121010; }
 /* the price keeps the room of the longest one, so a frame that changes it never moves a line */
-.hs-more__name { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin: 0; font-size: 15px; font-weight: 700; line-height: 20px; }
+/* a gift's name and its price: the display face (hs-brand.css, the face rule) */
+.hs-more__name { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin: 0; font-family: var(--hs-serif, Georgia, serif); font-size: 17px; font-weight: 700; line-height: 20px; letter-spacing: -0.01em; }
 .hs-more__name > span:first-child { min-width: 0; }
-.hs-more__price { flex: none; min-width: 4.6ch; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.hs-more__price { flex: none; min-width: 4.6ch; font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .hs-more__spec { margin: 0; font-size: 13px; line-height: 18px; color: #5A4A44; }
 .hs-more__save { margin: 0; font-size: 13px; font-weight: 700; line-height: 18px; color: #8A4A2B; }
-.hs-more__pick { display: flex; flex-direction: column; gap: 2px; margin: 0; font-size: 12px; line-height: 16px; color: #5A4A44; }
+.hs-more__pick { display: flex; flex-direction: column; gap: 2px; margin: 0; font-size: 13px; line-height: 17px; color: #5A4A44; }
 /* the colour or frame chosen on the home page, said once and not asked again */
 .hs-more__pick.is-set { display: block; font-size: 13px; line-height: 18px; }
 .hs-more__pick.is-set b { font-weight: 600; color: #121010; }
 .hs-more__pick select {
-  -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; min-height: 42px; padding: 6px 28px 6px 10px; border: 1.5px solid #E2D4C8; border-radius: 12px; color: #121010; font-size: 16px; line-height: 1.25; font-family: inherit;
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; min-height: 42px; padding: 6px 28px 6px 10px; border: 1.5px solid #E2D4C8; border-radius: 6px; color: #121010; font-size: 16px; line-height: 1.25; font-family: inherit;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23121010' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 12px 8px;
 }
 /* set when the drawer is drawn (a change pending, a gift painted before), and fixed while it is open: the page
    behind is inert, so nothing there can change it */
-.hs-more__note { margin: 0; font-size: 12px; line-height: 16px; color: #5A4A44; }
+.hs-more__note { margin: 0; font-size: 13px; line-height: 17px; color: #5A4A44; }
 .hs-more__note:empty { display: none; }
-.hs-more__go { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: #E7A1BF; color: #121010; font: 700 15px/1.2 "HS DM Sans", "DM Sans", system-ui, sans-serif; cursor: pointer; }
+.hs-more__go { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: #9E1A45; color: #FAF3EB; font: 600 16px/1.2 var(--hs-serif, Georgia, serif); cursor: pointer; }
 .hs-more__go[disabled] { background: #CFC4BB; cursor: default; }
 
 /* two gifts: side by side, their rows lined up (Krish, 6 Nov: "offer both options"). The picture takes what height
@@ -82,7 +83,7 @@
 .hs-more__line { margin: 0 0 2px; font-size: 13px; line-height: 18px; color: #4A3F3A; }
 .hs-more__line:empty { display: none; }
 .hs-more__row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 8px; }
-.hs-more__row button { box-sizing: border-box; min-height: 48px; border-radius: 999px; font: 700 15px/1.2 "HS DM Sans", "DM Sans", system-ui, sans-serif; cursor: pointer; }
+.hs-more__row button { box-sizing: border-box; min-height: 48px; border-radius: 6px; font: 600 16px/1.2 var(--hs-serif, Georgia, serif); cursor: pointer; }
 .hs-more__no { border: 1.5px solid #121010; background: #FFFDF9; color: #121010; }
 .hs-more__pay { border: 0; background: #121010; color: #FBF6F1; }
 .hs-more__pay[disabled] { background: #CFC4BB; color: #121010; cursor: default; }
@@ -91,8 +92,8 @@
    "slightly visible even when it's closed"). Under the drawer, the picture zoom and any dialog. */
 .hs-more-peek {
   position: fixed; left: 0; top: 50%; z-index: 70; display: flex; flex-direction: column; align-items: center; gap: 6px; box-sizing: border-box; width: 36px; min-height: 44px;
-  margin: 0; padding: 12px 0 10px; border: 0; border-radius: 0 14px 14px 0; background: #E7A1BF; color: #121010; box-shadow: 4px 0 18px -6px rgba(30, 23, 20, .4);
-  font: 700 13px/16px "HS DM Sans", "DM Sans", system-ui, sans-serif; cursor: pointer; transform: translateY(-50%);
+  margin: 0; padding: 12px 0 10px; border: 0; border-radius: 0 6px 6px 0; background: #9E1A45; color: #FAF3EB; box-shadow: 4px 0 18px -6px rgba(30, 23, 20, .4);
+  font: 700 13px/16px var(--hs-sans, system-ui, sans-serif); cursor: pointer; transform: translateY(-50%);
 }
 .hs-more-peek[hidden] { display: none; }
 .hs-more-peek__say { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
@@ -108,6 +109,6 @@ body:has(.hs2-zoom, #hs-quantity-recovery) .hs-more-peek { display: none; }
   .hs-more { width: calc(100vw - 32px); }
   .hs-more__title { font-size: 18px; line-height: 24px; }
   .hs-more__sub { font-size: 13px; line-height: 18px; }
-  .hs-more__name { font-size: 14px; }
-  .hs-more__line { font-size: 12px; line-height: 16px; }
+  .hs-more__name { font-size: 16px; }
+  .hs-more__line { font-size: 13px; line-height: 17px; }
 }

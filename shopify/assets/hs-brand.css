@@ -14,7 +14,23 @@
 
    hs2.css loads after this file and Helio writes its colour schemes as inline <style> blocks
    further down the page, so the rules below win on specificity, not on order. All motion sits
-   under prefers-reduced-motion: no-preference. */
+   under prefers-reduced-motion: no-preference.
+
+   The look (25 Dec 2026), from the two brand pictures Krish approved, the social card and the end
+   card: warm off-white, deep burgundy, ink, and large Brygada 1918 lettering.
+
+   Which face goes where, on every page:
+     --hs-serif, Brygada 1918: anything that is a title, a name, a price, a button or a line in
+       the dog's voice. Page titles, section and card headings, product names, prices, primary
+       buttons, the note and its sign-off.
+     --hs-sans, Karla: anything read or filled in. Labels, options (chips, tabs, rows), fields,
+       hints, instructions, legal lines and the footer. Set at normal letter spacing, always.
+     --hs-mono, Courier Prime: paperwork only.
+   Nothing a shopper must read on a phone is under 13px (the company line is 12px, and so is the
+   offer strip's deal line on a phone narrower than 360, to keep it to one line), and a label is
+   written the way it is typed: no capitals set by CSS, no added letter spacing. A headline is
+   one colour; where the card's burgundy second line is wanted it is a line of its own.
+   Printed things keep their own type (the free card's page, the mug note): see hs-card.css. */
 
 /* ---------------------------------------------------------------- tokens */
 :root {
@@ -29,26 +45,31 @@
   --hs-line: #e2d4c8;
   --hs-line-rgb: 226 212 200;
   --hs-pencil: #b9ada4;      /* draft words only */
-  --hs-chestnut: #8a4a2b;    /* Buddy, eyebrow labels, the paw signature, warm shadows */
-  --hs-stamp: #a8284e;       /* headline italic accent, a field that needs an answer; never a button */
-  --hs-heart: #e7a1bf;       /* the logo heart's pink: the pinned homepage button, always with an ink label (Krish, 3 Nov) */
-  --hs-heart-rgb: 231 161 191;
+  --hs-chestnut: #8a4a2b;    /* Buddy, the paw signature, warm shadows */
+  --hs-stamp: #9e1a45;       /* the brand burgundy: the pinned button, the offer strip, a chosen answer, a field that needs one */
+  --hs-stamp-rgb: 158 26 69;
+  --hs-on-stamp: #faf3eb;    /* words on burgundy (7.1:1) */
   --hs-blush: #f0c0c0;       /* the customer's own replies, Buddy's collar */
   --hs-night: #1e1714;       /* the strip and the share screen */
   --hs-gold: #c9a048;
   --hs-blanket-tan: #e3d3bf;
   --hs-disabled: #cfc4bb;    /* a disabled primary goes flat */
 
-  --hs-serif: "HS Fraunces", "Fraunces", Georgia, serif;
-  --hs-sans: "HS DM Sans", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hs-serif: "HS Brygada", Georgia, serif;
+  --hs-sans: "HS Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
   --hs-mono: "HS Courier Prime", "Courier Prime", "Courier New", monospace;
+  /* Karla is drawn with open spacing between its letters. No rule adds any; this takes a hair off
+     so the small text reads as words, not as typed characters. */
+  --hs-sans-tight: -0.015em;
 
+  /* corners are small and square-ish, as on the brand card's mark: 6px on anything pressed or
+     filled in, 8px on a card or a picture. The names are older than the sizes. */
   --hs-radius-note: 8px;
-  --hs-radius-field: 12px;
-  --hs-radius-control: 14px;
-  --hs-radius-card: 24px;
-  --hs-radius-hero: 28px;
-  --hs-radius-pill: 999px;
+  --hs-radius-field: 6px;
+  --hs-radius-control: 6px;
+  --hs-radius-card: 8px;
+  --hs-radius-hero: 8px;
+  --hs-radius-pill: 6px;
   --hs-shadow-note: 0 16px 28px -18px rgba(30, 23, 20, 0.55), 0 0 0 1px #efe6dd;
   --hs-shadow-bubble: 0 6px 14px -10px rgba(30, 23, 20, 0.4);
   --hs-shadow-blanket: 0 26px 38px -22px rgba(30, 23, 20, 0.55);
@@ -74,6 +95,12 @@
   --hs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* ------------------------------------------------------------ reading text */
+/* every surface of ours, and Helio's header and cart: the reading face a hair tight. A heading, a price
+   or a button sets its own spacing. */
+:is(.hs2, .hsj, .hss, .hsr, .hs3, .hs-footer, .hs-lost, .hs-answer, .hs-lib, .hsl, .hs-more, .hs-help, .hs-menu, .hs-jm-sheet, .hsj-sheet),
+header-component.header, cart-items-component, #cart-drawer .theme-drawer__dialog { letter-spacing: var(--hs-sans-tight); }
+
 /* ----------------------------------------------------------------- focus */
 /* The first two sit one step above hs2.css's generic rose rings (.hs2 :where(...):focus-visible
    and .hs2 input:focus) and below its few component rings, which keep their own offsets. */
@@ -90,12 +117,12 @@ cart-items-component :is(a, button, summary, input, select, textarea, [tabindex]
 .hs2-memo, .hs2-management, .hs2-closure__scene, .hs2-buy, .hs2-shop__bar, .hs2-next, .hs2-phone { --hs-focus: var(--hs-cream); }
 
 /* ---------------------------------------------------- the announcement strip */
-/* One 32px line on night in cream Courier Prime capitals, the same voice as the chat's ribbon,
+/* One 32px line on night in cream Courier Prime, the same voice as the chat's ribbon,
    directly above the cream header. hs2.js turns a line too long for the screen into a ticker;
    with reduced motion it stays still and wraps rather than hide words. */
 .hs2 .hs2-memo.hs-strip {
   min-height: var(--hs-strip); background: var(--hs-night); color: var(--hs-cream);
-  font-family: var(--hs-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--hs-mono); font-size: 13px; font-weight: 400;
 }
 .hs2 .hs2-memo.hs-strip .hs2-memo__viewport { padding: 8px 16px; line-height: 16px; text-align: center; }
 .hs2 .hs2-memo.hs-strip.is-ticker .hs2-memo__viewport { padding: 8px 0; text-align: left; }
@@ -105,16 +132,18 @@ cart-items-component :is(a, button, summary, input, select, textarea, [tabindex]
   /* phones carry the shipping line alone, so the default line fits on one */
   .hs2 .hs2-memo.hs-strip .hs2-memo__count { display: none; }
 }
-/* The strip as the Christmas offer (Krish, 3 Nov: one offer, not two): the logo heart's pink with ink type, two short
-   centred lines, still. Ink on this pink reads at about 9:1. */
-.hs2 .hs2-memo.hs-strip.hs-strip--offer { background: var(--hs-heart); color: var(--hs-ink); font-family: var(--hs-sans); text-transform: none; letter-spacing: 0; --hs-focus: var(--hs-ink); }
+/* The strip as the Christmas offer (Krish, 3 Nov: one offer, not two): two short centred lines, still. Since
+   25 Dec 2026 it is the brand burgundy with cream type (7.1:1), where it was the logo heart's pink with ink. */
+.hs2 .hs2-memo.hs-strip.hs-strip--offer { background: var(--hs-stamp); color: var(--hs-on-stamp); font-family: var(--hs-sans); text-transform: none; letter-spacing: 0; --hs-focus: var(--hs-cream); }
 .hs2 .hs2-memo.hs-strip--offer .hs2-memo__viewport { padding: 7px 16px 8px; line-height: 1.25; text-align: center; }
 .hs2 .hs2-memo.hs-strip--offer p { margin: 0; }
-.hs2 .hs2-memo.hs-strip--offer .hs2-memo__top { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.hs2 .hs2-memo.hs-strip--offer .hs2-memo__top { font-size: 13px; font-weight: 500; }
 .hs2 .hs2-memo.hs-strip--offer .hs2-memo__deal { margin-top: 2px; font-size: 14px; font-weight: 700; text-wrap: balance; }
-.hs2 .hs2-memo.hs-strip.hs-strip--offer .hs2-memo__count { display: inline; margin-left: 0; color: var(--hs-ink); font-weight: 700; }
+.hs2 .hs2-memo.hs-strip.hs-strip--offer .hs2-memo__count { display: inline; margin-left: 0; color: var(--hs-on-stamp); font-weight: 700; }
 .hs2 .hs2-memo.hs-strip--offer .hs2-memo__count[hidden] { display: none; }
-.hs2 .hs2-memo.hs-strip--offer .hs2-memo__count::before { content: " · "; color: var(--hs-ink); font-weight: 700; }
+.hs2 .hs2-memo.hs-strip--offer .hs2-memo__count::before { content: " · "; color: var(--hs-on-stamp); font-weight: 700; }
+/* the one line under 13px: on a phone narrower than 360 the deal keeps 12px, so "Fast, free US shipping" and the
+   saving stay on one line and the first screen keeps its height (tools/preview/homepage-phone.browser.test.mjs) */
 @media (max-width: 359px) { .hs2 .hs2-memo.hs-strip--offer .hs2-memo__deal { font-size: 12px; } }
 @media (max-width: 899px) {
   /* hs2.css hides the memo on the v3 product page on phones; the strip now shows on every page */
@@ -127,11 +156,11 @@ cart-items-component :is(a, button, summary, input, select, textarea, [tabindex]
 .hs-buddy__ear { transform-origin: 44px 34px; }
 
 /* -------------------------------------------------------- primary button */
-/* 54px, ink, radius-control, DM Sans 600, named for what happens next. One per screen. */
+/* 54px, ink, radius-control, Brygada 600, named for what happens next. One per screen. */
 .hs-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: var(--hs-button); padding: 0 24px; border: 0; border-radius: var(--hs-radius-control);
-  background: var(--hs-ink); color: var(--hs-cream); font-family: var(--hs-sans); font-size: 17px; font-weight: 600; line-height: 1;
+  background: var(--hs-ink); color: var(--hs-cream); font-family: var(--hs-serif); font-size: 18px; font-weight: 600; line-height: 1;
   text-decoration: none; cursor: pointer;
 }
 .hs-btn:hover { background: var(--hs-night); color: var(--hs-cream); }
@@ -147,41 +176,41 @@ cart-items-component :is(a, button, summary, input, select, textarea, [tabindex]
 .hs-footer__in { max-width: var(--hs-frame-wide); margin: 0 auto; border-top: 1px solid var(--hs-line); }
 .hs-footer__buddy { width: 64px; height: 46px; margin: -47px auto 0; overflow: hidden; }
 .hs-footer :where(p, ul) { margin: 0; padding: 0; }
-.hs-footer__line { padding-top: 22px; color: var(--hs-chestnut); font-family: var(--hs-mono); font-size: 12px; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; }
+.hs-footer__line { padding-top: 22px; color: var(--hs-chestnut); font-family: var(--hs-mono); font-size: 13px; line-height: 1.3; }
 .hs-footer__links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 6px; list-style: none; }
 .hs-footer__links a {
   display: inline-flex; align-items: center; min-height: var(--hs-touch);
-  color: var(--hs-body); font-size: 13.5px; line-height: 1.45; text-decoration: underline; text-decoration-color: var(--hs-line); text-underline-offset: 3px;
+  color: var(--hs-body); font-size: 14px; line-height: 1.45; text-decoration: underline; text-decoration-color: var(--hs-line); text-underline-offset: 3px;
 }
 .hs-footer__links a:hover { color: var(--hs-ink); text-decoration-color: currentColor; }
-.hs-footer__company { margin-top: 4px; color: var(--hs-muted); font-size: 12px; line-height: 1.45; }
+.hs-footer__company { margin-top: 4px; color: var(--hs-muted); font-size: 13px; line-height: 1.45; }
 
 /* the compact footer on a phone (Krish, 3 Nov: the footer took too much room). The links sit in two short
    rows with 32 px targets, the company note balances over two lines, and the homepage drops the shipping
    line, which its offer card and the memo strip already carry. */
 @media (max-width: 719px) {
   .hs-footer { padding: 40px var(--hs-gutter) 16px; }
-  .hs-footer__line { padding-top: 16px; font-size: 11px; }
+  .hs-footer__line { padding-top: 16px; font-size: 13px; }
   .hs-footer__links ul { gap: 0 12px; margin-top: 2px; }
-  .hs-footer__links a { min-height: 32px; font-size: 12.5px; }
-  .hs-footer__company { margin-top: 2px; font-size: 11px; }
+  .hs-footer__links a { min-height: 32px; font-size: 13px; }
+  .hs-footer__company { margin-top: 2px; font-size: 12px; }
   .hs-footer__company span { white-space: nowrap; }
 }
 body:has(.hs-strip--offer) .hs-footer__line { display: none; }
 body:has(.hs-strip--offer) .hs-footer__links ul { padding-top: 12px; }
 
 /* ------------------------------------------------- the 404 and moved pages */
-/* sections/hs-404.liquid and sections/hs-moved.liquid: Buddy, one Fraunces line, one button,
+/* sections/hs-404.liquid and sections/hs-moved.liquid: Buddy, one Brygada line, one button,
    the three gifts as plain links */
 .hs-lost, .hs-lost *, .hs-lost *::before, .hs-lost *::after { box-sizing: border-box; }
 .hs-lost { background: var(--hs-cream); color: var(--hs-ink); font-family: var(--hs-sans); padding: 48px var(--hs-gutter) 72px; text-align: center; }
 .hs-lost__in { max-width: var(--hs-frame); margin: 0 auto; }
 .hs-lost__buddy { width: 112px; margin: 0 auto 20px; }
-.hs-lost h1 { margin: 0; font-family: var(--hs-sans); font-size: clamp(40px, 12vw, 52px); font-weight: 650; line-height: 0.98; letter-spacing: -0.01em; text-transform: none; color: var(--hs-ink); }
+.hs-lost h1 { margin: 0; font-family: var(--hs-serif); font-size: clamp(40px, 12vw, 52px); font-weight: 700; line-height: 0.98; letter-spacing: -0.02em; text-transform: none; color: var(--hs-ink); }
 .hs-lost__text { margin: 16px 0 0; color: var(--hs-body); font-size: 17px; line-height: 1.45; }
 .hs-lost__go { margin: 28px 0 0; }
 .hs-lost__links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin: 12px 0 0; padding: 0; list-style: none; }
-.hs-lost__links a { display: inline-flex; align-items: center; min-height: var(--hs-touch); color: var(--hs-ink); font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--hs-line); text-underline-offset: 4px; }
+.hs-lost__links a { display: inline-flex; align-items: center; min-height: var(--hs-touch); color: var(--hs-ink); font-family: var(--hs-serif); font-size: 17px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--hs-line); text-underline-offset: 4px; }
 .hs-lost__links a:hover { text-decoration-color: currentColor; }
 .hs-lost noscript a { color: var(--hs-ink); }
 @media (min-width: 900px) {
@@ -236,17 +265,18 @@ header-component.header {
 .header search-button,
 .header .menu-drawer__navigation { display: none !important; }
 .header .menu-drawer { background-color: var(--hs-cream); color: var(--hs-ink); }
-.header .menu-drawer .resource-card__title { font-family: var(--hs-sans); font-weight: 600; text-transform: none; color: var(--hs-ink); }
-.header .menu-drawer .price { font-family: var(--hs-sans); color: var(--hs-body); }
+.header .menu-drawer .resource-card__title { font-family: var(--hs-serif); font-weight: 700; text-transform: none; color: var(--hs-ink); }
+.header .menu-drawer .price { font-family: var(--hs-serif); font-weight: 700; color: var(--hs-ink); }
 .header .menu-drawer .resource-card__media { border-radius: var(--hs-radius-field); overflow: hidden; }
 /* Heartside's own phone menu (hs-footer.liquid, hs2.js heartsideMenu) in place of Helio's product cards */
 .header .menu-drawer:has(.hs-menu) .menu-drawer__featured-content { display: none !important; }
 .hs-menu { padding: 8px 24px 32px; font-family: var(--hs-sans); color: var(--hs-ink); }
-.hs-menu__start { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 8px 0 16px; border-radius: var(--hs-radius-control); background: var(--hs-ink); color: var(--hs-cream); font-size: 17px; font-weight: 600; text-decoration: none; }
+.hs-menu__start { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 8px 0 16px; border-radius: var(--hs-radius-control); background: var(--hs-ink); color: var(--hs-cream); font-family: var(--hs-serif); font-size: 18px; font-weight: 600; text-decoration: none; }
 .hs-menu ul { list-style: none; margin: 0; padding: 0; }
 .hs-menu li + li { border-top: 1px solid var(--hs-line); }
-.hs-menu li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; color: var(--hs-ink); font-family: var(--hs-sans); font-weight: 600; font-size: 19px; text-decoration: none; }
-.hs-menu li a span:last-child { font-family: var(--hs-sans); font-size: 16px; color: var(--hs-body); }
+/* each row is a gift's name and its price, so both are in the display face */
+.hs-menu li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; color: var(--hs-ink); font-family: var(--hs-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; text-decoration: none; }
+.hs-menu li a span:last-child { font-family: var(--hs-serif); font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--hs-ink); }
 .hs-menu__line { margin: 14px 0 0; font-size: 14px; color: var(--hs-muted); }
 .hs-menu__small { display: flex; gap: 22px; margin: 6px 0 0; }
 .hs-menu__small a { display: inline-flex; align-items: center; min-height: 44px; color: var(--hs-ink); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
@@ -277,7 +307,7 @@ html:has(#cart-drawer .theme-drawer__dialog[open]) body {
 #cart-drawer .theme-drawer__close-button { color: var(--hs-ink); }
 .cart-page .cart-title :is(h1, h2),
 #cart-drawer .theme-drawer__title {
-  font-family: var(--hs-sans); font-weight: 700; letter-spacing: -0.02em; text-transform: none; color: var(--hs-ink);
+  font-family: var(--hs-serif); font-weight: 700; letter-spacing: -0.02em; text-transform: none; color: var(--hs-ink);
 }
 .cart-page .cart-title :is(h1, h2) { font-size: 31px; line-height: 1.05; }
 #cart-drawer .theme-drawer__title { font-size: 26px; line-height: 1.1; }
@@ -294,8 +324,12 @@ cart-items-component .cart-items tbody > .cart-items__table-row:not(.cart-items_
   padding: 16px; margin-bottom: var(--hs-gap-md); border-bottom: 0;
   background: var(--hs-paper); border-radius: var(--hs-radius-card); box-shadow: var(--hs-shadow-note);
 }
-cart-items-component .cart-items__title { font-family: var(--hs-sans); font-weight: 600; text-transform: none; color: var(--hs-ink); text-decoration: none; }
-cart-items-component .cart-items__price { font-family: var(--hs-sans); font-weight: 600; color: var(--hs-ink); }
+cart-items-component .cart-items__title { font-family: var(--hs-serif); font-weight: 700; text-transform: none; color: var(--hs-ink); text-decoration: none; }
+/* a price is in the display face wherever it stands: the line's own, and the total Helio draws under the list */
+:is(cart-items-component, #cart-drawer) .cart-items__price:not(.cart-items__price-unit),
+:is(cart-items-component, #cart-drawer) .cart-items__price:not(.cart-items__price-unit) :is(span, bdi, text-component),
+:is(cart-items-component, #cart-drawer, .cart-page) .cart-totals__total > :last-child,
+:is(cart-items-component, #cart-drawer, .cart-page) .cart-totals__total > :last-child :is(span, bdi, text-component) { font-family: var(--hs-serif); font-weight: 700; letter-spacing: 0; color: var(--hs-ink); }
 cart-items-component .cart-items__remove { color: var(--hs-ink); min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
 cart-items-component .quantity-selector { min-height: 44px; }
 cart-items-component .quantity-selector :is(button, input) { min-height: 44px; min-width: 44px; }
@@ -305,7 +339,7 @@ cart-items-component .quantity-selector { border-radius: var(--hs-radius-field);
 :is(cart-items-component, #cart-drawer, .cart-page) :is(.cart-items__empty-button, [name="checkout"]) {
   min-height: var(--hs-button); border: 0; border-radius: var(--hs-radius-control); box-shadow: none;
   background: var(--hs-ink); color: var(--hs-cream);
-  font-family: var(--hs-sans); font-size: 17px; font-weight: 600; line-height: 1; letter-spacing: normal; text-transform: none; text-decoration: none;
+  font-family: var(--hs-serif); font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: normal; text-transform: none; text-decoration: none;
 }
 :is(cart-items-component, #cart-drawer, .cart-page) :is(.cart-items__empty-button, [name="checkout"]) :is(span, .button-text) { color: inherit; font: inherit; }
 :is(cart-items-component, #cart-drawer, .cart-page) :is(.cart-items__empty-button, [name="checkout"]):hover { background: var(--hs-night); color: var(--hs-cream); }
@@ -338,7 +372,8 @@ cart-items-component .quantity-selector { border-radius: var(--hs-radius-field);
 /* the empty cart: Buddy and one line (snippets/cart-products) */
 .hs-cart-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 8px 0 16px; text-align: center; }
 .hs-cart-empty__buddy { width: 96px; }
-.hs-cart-empty__line { margin: 0; font-family: var(--hs-sans, "HS DM Sans", system-ui, sans-serif); font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--hs-ink, #121010); }
+/* Buddy's own line, so it is in the display face */
+.hs-cart-empty__line { margin: 0; font-family: var(--hs-serif); font-weight: 700; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; color: var(--hs-ink, #121010); }
 @media (prefers-reduced-motion: no-preference) { .hs-cart-empty .hs-buddy__ear { animation: hs-ear 3.2s ease-in-out infinite; } }
 
 /* Helio's cart says "Taxes and shipping calculated at checkout." in its own markup; it stays hidden
@@ -347,28 +382,29 @@ cart-items-component .quantity-selector { border-radius: var(--hs-radius-field);
 .cart-totals__tax-note:not([data-hs-note]) { visibility: hidden; }
 /* Helio's line fits one row and ours ("Free US shipping on every order. Any tax is shown at checkout.")
    takes two on a phone, so two rows are kept from the start: nothing below moves when it is swapped */
-.cart-totals__tax-note small { display: block; min-height: 2lh; text-wrap: balance; }
+.cart-totals__tax-note small { display: block; min-height: 2lh; font-size: 13px; line-height: 1.45; text-wrap: balance; }
 
 /* The Artist's touch is an add-on bought from the cart, never browsed: it stays published (so the
    cart can add it) but is hidden from the catalog grid, the menu's featured products and search */
 li:is(.product-grid__item, .menu-drawer__featured-content-list-item, .predictive-search-results__card):has(a[href*="/products/artists-touch"]) { display: none !important; }
 
 /* an Artist's touch line whose design has left the cart (cart-products.liquid, hs2.js artistTouch) */
-.hs2-artist__orphan { margin: 8px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--hs-stamp, #8A4A2B); }
+.hs2-artist__orphan { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--hs-stamp, #9E1A45); }
 /* the memo is one line from the first paint, before hs2.js turns a long one into a ticker (audit, 30 Oct:
    at 320 px the order-by line wrapped to two, then the ticker took it to one and the page moved up 32 px).
    With reduced motion there is no ticker, so it wraps as before. */
 @media (prefers-reduced-motion: no-preference) { .hs2 .hs2-memo.hs-strip .hs2-memo__viewport { white-space: nowrap; overflow: hidden; } }
 
 /* The heart button (Krish, 3 Nov: "pin the CTA to the screen at the bottom, make it pulse our brand pink").
-   The logo heart's pink with an ink label (white on this pink reads at about 2:1; ink reads at about 9:1).
-   A soft ring breathes out from it; the button itself never moves, and the ring stops for reduced motion. */
-.hs-btn-heart { background: var(--hs-heart) !important; color: var(--hs-ink) !important; box-shadow: 0 0 0 0 rgb(var(--hs-heart-rgb) / 0.55), 0 10px 24px -12px rgb(var(--hs-ink-rgb) / 0.45); }
+   Since 25 Dec 2026 its colour is the brand burgundy of the two approved pictures, with cream words (7.1:1),
+   where it was the logo heart's pink with an ink label. It is still pinned and it still pulses: a soft ring
+   breathes out from it; the button itself never moves, and the ring stops for reduced motion. */
+.hs-btn-heart { background: var(--hs-stamp) !important; color: var(--hs-on-stamp) !important; box-shadow: 0 0 0 0 rgb(var(--hs-stamp-rgb) / 0.45), 0 10px 24px -12px rgb(var(--hs-ink-rgb) / 0.45); }
 @media (prefers-reduced-motion: no-preference) {
   .hs-btn-heart { animation: hs-heart-pulse 2.4s ease-out infinite; }
 }
 @keyframes hs-heart-pulse {
-  0% { box-shadow: 0 0 0 0 rgb(var(--hs-heart-rgb) / 0.6), 0 10px 24px -12px rgb(var(--hs-ink-rgb) / 0.45); }
-  70% { box-shadow: 0 0 0 14px rgb(var(--hs-heart-rgb) / 0), 0 10px 24px -12px rgb(var(--hs-ink-rgb) / 0.45); }
-  100% { box-shadow: 0 0 0 0 rgb(var(--hs-heart-rgb) / 0), 0 10px 24px -12px rgb(var(--hs-ink-rgb) / 0.45); }
+  0% { box-shadow: 0 0 0 0 rgb(var(--hs-stamp-rgb) / 0.45), 0 10px 24px -12px rgb(var(--hs-ink-rgb) / 0.45); }
+  70% { box-shadow: 0 0 0 14px rgb(var(--hs-stamp-rgb) / 0), 0 10px 24px -12px rgb(var(--hs-ink-rgb) / 0.45); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--hs-stamp-rgb) / 0), 0 10px 24px -12px rgb(var(--hs-ink-rgb) / 0.45); }
 }

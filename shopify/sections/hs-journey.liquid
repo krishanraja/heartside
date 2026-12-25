@@ -113,13 +113,14 @@
   {%- comment -%} 1. The hook (Krish, 3 Nov: the phone homepage is two screens at most; the carousel is 70 to 80%
     of the phone's first screen; one Christmas offer, not two). On a phone the six example sets fill the screen
     edge to edge with the headline on the picture, and the prices and the button stay pinned to the bottom in
-    the heart's pink. The offer is the memo strip above (sections/hs2-memo.liquid), never a second card. On
+    the brand burgundy (the heart's pink until 25 Dec 2026). The offer is the memo strip above (sections/hs2-memo.liquid), never a second card. On
     desktop: the words, prices and button on the left with the photo-to-gift slider under them, the sets on
     the right. Policies and the company live in the footer. {%- endcomment -%}
   <section class="hsj__screen hsj-hook" data-hsj-screen="hook">
     <div class="hsj-hook__words">
-      <p class="hsj-eyebrow">{{ s.eyebrow }}</p>
       <h1 class="hsj-h1">{{ s.headline }} <em>{{ s.headline_em }}</em></h1>
+      {%- comment -%} the brand card's second line: under the headline, in burgundy, on desktop (hs-journey.css .hsj-subline) {%- endcomment -%}
+      <p class="hsj-subline">{{ s.eyebrow }}</p>
     </div>
     {%- comment -%} The hero: the six example sets, one at a time (hs-showcase.js runs it). Since 3 Nov each shows the real product
       mug, served at 540 and 1080 wide (tools/print-art/hero-sets.py). {%- endcomment -%}

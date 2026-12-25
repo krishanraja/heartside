@@ -3,9 +3,9 @@
    strip are swipe rows; with it, the sets are one picture at a time and the strip drifts (31 Oct).
    Every picture carries an Example tag. */
 .hss {
-  --bg: #FBF7F3; --surface: #FFFFFF; --ink: #1A1514; --body: #4A3F3A; --muted: #7A6D66;
-  --outline: #E6DCD3; --accent: #A8284E; --accent-tint: #FBEFF2;
-  --sans: "HS DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bg: #FBF6F1; --surface: #FFFFFF; --ink: #121010; --body: #4A3F3A; --muted: #6B5F59;
+  --outline: #E6DCD3; --accent: #9E1A45; --accent-tint: #FBEFF2;
+  --sans: var(--hs-sans, system-ui, sans-serif);
   background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5;
   padding: 20px 0 12px; border-top: 1px solid var(--outline);
 }
@@ -16,22 +16,24 @@
 .hss :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 html.hsj-routed .hss, html.hsj-focus .hss { display: none; }
 .hss__wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-.hss-eyebrow { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-.hss-h { font-size: clamp(30px, 7vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; margin-bottom: 8px; }
+.hss-eyebrow { font-size: 13px; line-height: 16px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+/* headings and a dog's name are in the display face (hs-brand.css, the face rule); captions and tags are read, so Karla */
+.hss .hss-h, .hss .hss-h3, .hss--hero .hss-fig figcaption strong { font-family: var(--hs-serif, Georgia, serif); }
+.hss-h { font-size: clamp(30px, 7vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; margin-bottom: 8px; }
 .hss-lead { color: var(--body); max-width: 560px; margin-bottom: 40px; text-wrap: pretty; }
 .hss-block { margin-bottom: 20px; }
-.hss-h3 { font-size: 18px; line-height: 24px; letter-spacing: -0.01em; font-weight: 700; margin: 0 0 8px; text-wrap: balance; }
+.hss-h3 { font-size: 22px; line-height: 26px; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 8px; text-wrap: balance; }
 .hss-small { font-size: 14px; line-height: 20px; color: var(--muted); margin-bottom: 16px; text-wrap: pretty; }
 
 /* one picture */
-.hss-fig { position: relative; background: var(--surface); border: 1.5px solid var(--outline); border-radius: 16px; overflow: hidden; }
+.hss-fig { position: relative; background: var(--surface); border: 1.5px solid var(--outline); border-radius: 6px; overflow: hidden; }
 .hss-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #F1E9E2; }
 /* a picture waiting its turn (hs-showcase.js): the same box, no alt text drawn over the beige */
 .hss-fig img[data-hss-src] { color: transparent; }
 .hss-fig figcaption { display: grid; gap: 0; padding: 8px 12px 10px; font-size: 14px; line-height: 20px; }
 .hss-fig figcaption strong { font-weight: 600; }
-.hss-fig figcaption span { color: var(--muted); font-size: 12px; line-height: 16px; }
-.hss-tag { position: absolute; top: 8px; left: 8px; z-index: 2; background: rgba(26, 21, 20, 0.78); color: #fff; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 8px; }
+.hss-fig figcaption span { color: var(--muted); font-size: 13px; line-height: 18px; }
+.hss-tag { position: absolute; top: 8px; left: 8px; z-index: 2; background: rgba(18, 16, 16, 0.78); color: #fff; font-size: 13px; line-height: 16px; font-weight: 600; padding: 2px 8px; border-radius: 8px; }
 
 /* rows: swipe on a phone */
 .hss-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 44%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; margin: 0 -16px; padding: 0 16px 8px; -webkit-overflow-scrolling: touch; }
@@ -48,7 +50,7 @@ html.hsj-routed .hss, html.hsj-focus .hss { display: none; }
 
 /* photo to painting to gift */
 .hss-flow__stage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 760px; }
-.hss-flow.is-live .hss-flow__stage { display: block; position: relative; max-width: 420px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; }
+.hss-flow.is-live .hss-flow__stage { display: block; position: relative; max-width: 420px; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; }
 .hss-flow.is-live .hss-fig { position: absolute; inset: 0; border: 0; border-radius: 0; opacity: 0; }
 .hss-flow.is-live .hss-fig img { height: 100%; aspect-ratio: auto; }
 .hss-flow__ctl { max-width: 420px; margin: 12px 0 8px; }
@@ -66,11 +68,11 @@ html.hsj-routed .hss, html.hsj-focus .hss { display: none; }
 /* tap to enlarge */
 .hss .hss-fig:not([data-hss-stage] .hss-fig) { cursor: zoom-in; }
 .hss-zoom { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgba(20, 16, 15, .92); }
-.hss-zoom img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 12px; }
-.hss-zoom__close { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: 48px; height: 48px; border: 0; border-radius: 24px; background: #fff; color: #1A1514; font-size: 28px; line-height: 1; cursor: pointer; }
+.hss-zoom img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; }
+.hss-zoom__close { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: 48px; height: 48px; border: 0; border-radius: 8px; background: #fff; color: #121010; font-size: 28px; line-height: 1; cursor: pointer; }
 
 /* the reel: the six sets one at a time (31 Oct) */
-.hss-sets.is-live .hss-row--sets { display: grid; grid-template-columns: 1fr; grid-auto-flow: row; overflow: hidden; margin: 0; padding: 0; max-width: 560px; touch-action: pan-y; border-radius: 16px; }
+.hss-sets.is-live .hss-row--sets { display: grid; grid-template-columns: 1fr; grid-auto-flow: row; overflow: hidden; margin: 0; padding: 0; max-width: 560px; touch-action: pan-y; border-radius: 6px; }
 .hss-sets.is-live .hss-row--sets > li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
 .hss-sets.is-live .hss-row--sets > li.is-on { opacity: 1; visibility: visible; transition: opacity .45s ease, visibility 0s; z-index: 1; }
 .hss-sets.is-live .hss-row--sets img { -webkit-user-drag: none; user-select: none; }
@@ -82,7 +84,7 @@ html.hsj-routed .hss, html.hsj-focus .hss { display: none; }
 .hss-tick[aria-current="true"]::after { background: var(--accent); }
 /* pause: a small round icon (Krish, 3 Nov: the 72 px pills took too much room); still 44 px to tap */
 .hss-pause { appearance: none; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; position: relative; }
-.hss-pause::before { content: ""; position: absolute; width: 32px; height: 32px; border-radius: 16px; background: rgba(255, 255, 255, 0.9); box-shadow: 0 1px 4px rgba(26, 21, 20, 0.25); }
+.hss-pause::before { content: ""; position: absolute; width: 32px; height: 32px; border-radius: 6px; background: rgba(255, 255, 255, 0.9); box-shadow: 0 1px 4px rgba(26, 21, 20, 0.25); }
 .hss-pause svg { position: relative; display: block; }
 .hss-pause .hss-pause__play, .hss-pause.is-paused .hss-pause__bars { display: none; }
 .hss-pause.is-paused .hss-pause__play { display: inline; }
@@ -95,10 +97,10 @@ html.hsj-routed .hss, html.hsj-focus .hss { display: none; }
 .hss-strip > li > .hss-fig { flex: 1; display: flex; flex-direction: column; }
 @media (min-width: 720px) { .hss-strip > li { width: 168px; } .hss-strip__view { margin: 0; } .hss-strip { padding: 0 0 8px; } }
 .hss-strip .hss-fig img { aspect-ratio: 4 / 5; width: 100%; height: auto; flex: none; }
-.hss-strip .hss-fig figcaption { display: block; padding: 6px 8px 8px; font-size: 12px; line-height: 16px; min-height: 48px; text-wrap: balance; overflow-wrap: anywhere; }
+.hss-strip .hss-fig figcaption { display: block; padding: 6px 8px 8px; font-size: 13px; line-height: 17px; min-height: 50px; text-wrap: balance; overflow-wrap: anywhere; }
 .hss-strip .hss-fig figcaption strong { font-weight: 600; }
 .hss-strip .hss-fig figcaption span { display: none; }
-.hss-strip .hss-tag { font-size: 10px; padding: 1px 6px; }
+.hss-strip .hss-tag { font-size: 13px; padding: 1px 6px; }
 [data-hss-strip].is-live .hss-strip__view { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; cursor: grab; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
 [data-hss-strip].is-live .hss-strip__view:active { cursor: grabbing; }
 [data-hss-strip].is-live .hss-strip { will-change: transform; }
@@ -118,9 +120,9 @@ html.hsj-routed .hss, html.hsj-focus .hss { display: none; }
 /* the six sets as the first screen's hero (sections/hs-journey.liquid): the dog's name on the picture,
    the ticks and the pause over its foot */
 .hss--hero { padding: 0; border: 0; background: none; }
-.hss--hero .hss-fig { border-radius: 20px; }
+.hss--hero .hss-fig { border-radius: 8px; }
 .hss--hero .hss-fig figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 28px 56px 26px 14px; background: linear-gradient(rgba(26, 21, 20, 0), rgba(26, 21, 20, 0.72)); color: #fff; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
-.hss--hero .hss-fig figcaption strong { font-size: 16px; }
+.hss--hero .hss-fig figcaption strong { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 .hss--hero .hss-fig figcaption span { color: rgba(255, 255, 255, 0.88); font-size: 13px; }
 .hss--hero .hss-sets { position: relative; }
 .hss--hero .hss-ctl { position: absolute; left: 10px; right: 4px; bottom: 0; z-index: 3; margin: 0; max-width: none; gap: 4px; }

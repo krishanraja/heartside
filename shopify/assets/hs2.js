@@ -1249,8 +1249,8 @@
   /* ----------------------------------------------- the free story cards (1080 x 1920) */
   var W = 1080, H = 1920, P = 86;
   var MONO = '"HS Courier Prime", "Courier Prime", "Courier New", monospace';
-  var SERIF = '"HS Fraunces", "Fraunces", Georgia, serif';
-  var C = { ink: '#121010', paper: '#FFFDF9', stamp: '#A8284E', night: '#1E1714', cream: '#FBF6F1', blush: '#F0C0C0', chestnut: '#8A4A2B' };
+  var SERIF = '"HS Brygada", Georgia, serif';
+  var C = { ink: '#121010', paper: '#FFFDF9', stamp: '#9E1A45', night: '#1E1714', cream: '#FBF6F1', blush: '#F0C0C0', chestnut: '#8A4A2B' };
   var imgCache = {};
   var fontsReady = false;
 
@@ -1428,7 +1428,7 @@
       fontsReady = true;
       Promise.all([
         document.fonts.load('700 40px "HS Courier Prime"'), document.fonts.load('400 40px "HS Courier Prime"'),
-        document.fonts.load('700 120px "HS Fraunces"'), document.fonts.load('600 120px "HS Fraunces"')
+        document.fonts.load('700 120px "HS Brygada"'), document.fonts.load('600 120px "HS Brygada"')
       ]).then(drawSoon, function () {});
     }
   }
@@ -1493,7 +1493,7 @@
     c.width = W; c.height = H;
     var fonts = document.fonts ? Promise.all([
       document.fonts.load('700 40px "HS Courier Prime"'), document.fonts.load('400 40px "HS Courier Prime"'),
-      document.fonts.load('700 120px "HS Fraunces"'), document.fonts.load('600 120px "HS Fraunces"')
+      document.fonts.load('700 120px "HS Brygada"'), document.fonts.load('600 120px "HS Brygada"')
     ]) : Promise.resolve();
     var ph = cardPhoto(val('leak'));
     var ready = new Promise(function (resolve) {

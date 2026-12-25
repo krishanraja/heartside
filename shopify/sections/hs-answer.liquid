@@ -13,45 +13,47 @@
 {%- render 'hs2-head' -%}
 {%- render 'hs-schema', kind: 'article', article: article, blog: blog -%}
 <style>
-  .hs-answer { --ink: #121010; --cream: #FBF6F1; --muted: #5A4A44; --rule: #E8DCD3; --chestnut: #8A4A2B; --red: #A8284E;
-    background: var(--cream); color: var(--ink); padding: 20px 16px 32px; font-family: "HS DM Sans", system-ui, sans-serif; }
+  .hs-answer { --ink: #121010; --cream: #FBF6F1; --muted: #5A4A44; --rule: #E8DCD3; --chestnut: #8A4A2B; --red: #9E1A45;
+    background: var(--cream); color: var(--ink); padding: 20px 16px 32px; font-family: var(--hs-sans); }
   .hs-answer *, .hs-answer *::before, .hs-answer *::after { box-sizing: border-box; }
   .hs-answer__in { max-width: 680px; margin: 0 auto; }
   .hs-answer__back { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--chestnut); text-decoration: none; }
-  .hs-answer h1 { font-family: "HS Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(28px, 7.4vw, 42px); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+  /* the faces follow the rule at the top of assets/hs-brand.css: the question, the section and chapter
+     headings, the other questions, the price line and the button are Brygada 1918; the answer is Karla */
+  .hs-answer h1 { font-family: var(--hs-serif); font-weight: 700; font-size: clamp(28px, 7.4vw, 42px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
   /* the short answer and the picture: the whole answer on the first screen */
-  .hs-answer__card { display: grid; grid-template-columns: minmax(0, 1fr); background: #fff; border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; margin: 0 0 20px; }
+  .hs-answer__card { display: grid; grid-template-columns: minmax(0, 1fr); background: #fff; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin: 0 0 20px; }
   .hs-answer__pic { position: relative; margin: 0; }
   .hs-answer__pic img { display: block; width: 100%; height: clamp(120px, 20svh, 220px); object-fit: cover; object-position: center 30%; }
-  .hs-answer__tag { position: absolute; top: 10px; left: 10px; background: rgba(26, 21, 20, 0.78); color: #fff; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 8px; }
+  .hs-answer__tag { position: absolute; top: 10px; left: 10px; background: rgba(18, 16, 16, 0.78); color: #fff; font-size: 13px; line-height: 16px; font-weight: 600; padding: 2px 8px; border-radius: 8px; }
   .hs-answer__short { padding: 16px 18px; font-size: 18px; line-height: 1.5; }
   .hs-answer__short p { margin: 0; text-wrap: pretty; }
   /* the details: one chapter open at a time */
-  .hs-answer__more { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .hs-answer__more { margin: 0 0 10px; font-family: var(--hs-serif); font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
   .hs-answer__lead { margin: 0 0 10px; font-size: 16px; line-height: 1.55; color: var(--muted); }
   .hs-answer__lead p { margin: 0; text-wrap: pretty; }
   .hs-answer__ch { border-top: 1px solid var(--rule); }
   .hs-answer__ch:last-of-type { border-bottom: 1px solid var(--rule); }
-  .hs-answer__ch summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 2px; cursor: pointer; font-family: "HS Fraunces", Georgia, serif; font-weight: 600; font-size: 19px; line-height: 1.25; }
+  .hs-answer__ch summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 2px; cursor: pointer; font-family: var(--hs-serif); font-weight: 700; font-size: 19px; line-height: 1.25; }
   .hs-answer__ch summary::-webkit-details-marker { display: none; }
-  .hs-answer__ch summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 14px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121010' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow: inset 0 0 0 1px var(--rule); transition: transform .2s ease; }
+  .hs-answer__ch summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 6px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121010' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow: inset 0 0 0 1px var(--rule); transition: transform .2s ease; }
   .hs-answer__ch[open] summary::after { transform: rotate(45deg); }
   .hs-answer__ch-body { padding: 0 2px 18px; font-size: 17px; line-height: 1.6; }
   .hs-answer__ch-body p, .hs-answer__ch-body ul { margin: 0 0 12px; text-wrap: pretty; }
   .hs-answer__ch-body ul { padding-left: 20px; }
   .hs-answer__ch-body li { margin: 0 0 8px; }
-  .hs-answer__ch-body blockquote { margin: 12px 0; padding: 0 0 0 14px; border-left: 3px solid var(--chestnut); font-family: "HS Fraunces", Georgia, serif; font-size: 19px; }
+  .hs-answer__ch-body blockquote { margin: 12px 0; padding: 10px 14px; border: 1px solid var(--hs-line, #e2d4c8); font-family: var(--hs-serif); font-size: 19px; }
   .hs-answer__ch-body blockquote p { margin: 0; }
   .hs-answer__ch-body a, .hs-answer__lead a { color: var(--ink); }
   /* other questions, as chips */
   .hs-answer__also { margin: 24px 0 0; }
   .hs-answer__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .hs-answer__chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.3; font-weight: 600; }
+  .hs-answer__chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); text-decoration: none; font-family: var(--hs-serif); font-size: 17px; line-height: 1.25; font-weight: 700; }
   .hs-answer__meta { color: var(--muted); font-size: 14px; margin: 20px 0 0; }
   /* the pinned button, the same as the homepage's */
-  .hs-answer__dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(251, 247, 243, 0.86), rgba(251, 247, 243, 0.97) 40%); box-shadow: 0 -8px 24px -18px rgba(26, 21, 20, 0.5); text-align: center; }
-  .hs-answer__price { margin: 0 0 8px; font-size: clamp(11.5px, 3.6vw, 13px); line-height: 18px; font-weight: 600; white-space: nowrap; }
-  .hs-answer__btn { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 528px; height: 56px; margin: 0 auto; border-radius: 16px; font-size: 16px; font-weight: 600; text-decoration: none; }
+  .hs-answer__dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--cream); box-shadow: 0 -1px 0 var(--rule), 0 -8px 24px -18px rgba(18, 16, 16, 0.5); text-align: center; }
+  .hs-answer__price { margin: 0 0 8px; font-family: var(--hs-serif); font-size: clamp(13px, 4vw, 15px); line-height: 20px; font-weight: 700; white-space: nowrap; }
+  .hs-answer__btn { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 528px; height: 56px; margin: 0 auto; border-radius: 6px; font-family: var(--hs-serif); font-size: 18px; font-weight: 600; text-decoration: none; }
   body:has(.hs-answer__dock) { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
   .hs-answer :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   /* short phones (Krish's 360 x 640): a smaller title and answer, so the whole answer clears the pinned button */
@@ -72,7 +74,8 @@
     .hs-answer__pic img { height: 300px; }
     .hs-answer__rest { grid-column: 2; grid-row: 2; }
     .hs-answer__dock { position: static; background: none; box-shadow: none; padding: 20px 0 0; text-align: left; }
-    .hs-answer__card .hs-answer__dock { padding: 0 18px 18px; }
+    .hs-answer__card .hs-answer__dock { padding: 14px 18px 18px; }
+    .hs-answer__price { font-size: 17px; line-height: 22px; }
     .hs-answer__btn { margin: 0; max-width: 360px; }
     body:has(.hs-answer__dock) { padding-bottom: 0; }
   }
