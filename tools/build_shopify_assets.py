@@ -48,6 +48,10 @@ LATIN = (list(range(0x20, 0x7F)) + list(range(0xA0, 0x100))
          + [0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026, 0x00B7])
 
 # out file -> (source, axis limits or None for a static font)
+# The shop pages' own faces since 25 Dec 2026 (hs-brygada.woff2, hs-brygada-italic.woff2, hs-karla.woff2) are not
+# built here: they are the Latin subsets their fontsource packages ship, copied unchanged (tools/fonts/README.md
+# has the package, version and sha256 of each). The Fraunces and DM Sans files below are still built because the
+# printed card's page uses them.
 FONT_FILES = {
     "hs-fraunces.woff2": ("Fraunces[opsz,wght].ttf", {"SOFT": 0, "WONK": 1, "wght": (400, 700)}),
     "hs-fraunces-italic.woff2": ("Fraunces-Italic[opsz,wght].ttf", {"SOFT": 0, "WONK": 1, "wght": 400}),
