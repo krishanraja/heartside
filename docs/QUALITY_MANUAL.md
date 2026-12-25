@@ -124,8 +124,8 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Bad.** In the 30 days to 16 November, 470 visits from Facebook brought no cart; most landed on the homepage ([record](evidence/2026-11-16-social-landing.md)).
 - **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/homepage-phone.browser.test.mjs`, `tools/preview/answers-md.test.mjs` (same words, same order), `tools/preview/answers.browser.test.mjs` and `tools/preview/social-landing.browser.test.mjs`. They cannot say whether anyone is persuaded.
 - **Judge.** Visitors: carts per visit for each landing page, read live in Shopify.
-- **Last result.** Never measured since the landing pages went live on 16 November.
-- **Raise it.** Read carts per visit from 16 November to 15 December for each landing page. Then change the hook on the worst one.
+- **Last result.** 25 December, from Shopify's sessions, read only: from 16 November to 15 December the three gift pages took 18 visits and no cart, and the whole store took 2 visits from social, so the landing pages have never met the visitors they were built for. The homepage's 88 visits and 19 carts in that window are nearly all the store's own tests. From 19 October to 15 November, 541 visits from social made 1 cart ([record](evidence/2026-12-25-value-proposition.md)).
+- **Raise it.** The read is done and there was no traffic to judge by. When the store reopens, send the same visitors to two first screens, today's and one that shows a line in the dog's voice before it asks for a photo, and read carts per 250 US social visits on each. That test is a proposal and waits for Krish's yes (the same record). Cut a hook only after that.
 - **Stop when.** A landing page beats the homepage on carts per visit. Cut a hook that brings none after 200 visits.
 
 ## The loop
