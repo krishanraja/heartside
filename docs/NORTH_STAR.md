@@ -8,6 +8,10 @@ Last verified: 2026-10-18
 
 Set by Krish on 18 October 2026. It is not reached yet. It is what every session in this repository works toward.
 
+Serves: the goal "A dynasty that lasts" in Krish's goals (ai-harness `state/goals.yaml`), and through it the Ikigai's "What the company is worth, sold or held".
+
+Job: sell gifts that sound like the buyer's dog, from order to printer, with no asks to Krish.
+
 ## The number
 
 **Shopify net sales, trailing 4 weeks**: $50,000 by 22 February 2027, on a front-loaded weekly ladder. Checkpoints: 16 Nov 2026: $1,624; 14 Dec 2026: $5,612; 11 Jan 2027: $14,792; 8 Feb 2027: $34,080; 22 Feb 2027: $50,000. The deadline week holds February 2027, the month the North Star tests.
