@@ -18,6 +18,7 @@ import { Liquid } from 'liquidjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { template as bioTemplate } from '../bio/links.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..', '..');
@@ -505,8 +506,23 @@ for (const [kind, p] of Object.entries(catalog)) {
 if (exists('product.portrait-native.json')) written.push(await page('product-portrait-native-unframed.html', 'product.portrait-native.json', ctxFor('product.portrait-native.json', withVariant(portrait, (v) => v.options[0] === 'Unframed'))));
 // the social landing (16 Nov): any gift's page with ?view=social, one file per gift
 if (exists('product.social.json')) for (const [kind, p] of Object.entries(catalog)) written.push(await page(`product-${kind}-social.html`, 'product.social.json', { ...ctxFor('product.social.json', p), all_products: byHandle }));
+// the page the social profiles' link opens (26 Dec), at /?view=bio: as it ships, and with made-up posts
+if (exists('index.bio.json')) {
+  const bio = { ...ctxFor('index.bio.json'), all_products: byHandle };
+  written.push(await page('index-bio.html', 'index.bio.json', bio));
+  const made = bioTemplate(JSON.parse(fs.readFileSync(path.join(fixtures, 'bio-posts.json'), 'utf8')));
+  for (const b of Object.values(made.sections.bio.blocks)) b.settings.picture = b.settings.picture.replace('https://cdn.shopify.com/made-up/', 'assets/');
+  written.push(await page('index-bio-posts.html', 'index.bio.json', bio, () => made));
+}
 // the rebuilt journey (29 Oct), previewed at /?view=journey until it replaces the homepage chat
 if (exists('index.journey.json')) written.push(await page('index-journey.html', 'index.journey.json', ctxFor('index.journey.json')));
+// the homepage with the dog's words first (26 Dec), off on the store: rendered as a link opens it and as everyone would see it
+if (exists('index.json')) for (const [file, value] of [['index-first-link.html', 'link'], ['index-first-on.html', 'on']]) {
+  written.push(await page(file, 'index.json', ctxFor('index.json'), (t) => {
+    for (const s of Object.values(t.sections)) if (s.type === 'hs-journey') s.settings = { ...s.settings, words_first: value };
+    return t;
+  }));
+}
 // the chat, the homepage until 29 Oct, kept one release for rollback at /?view=chat
 if (exists('index.chat.json')) written.push(await page('index-chat.html', 'index.chat.json', ctxFor('index.chat.json')));
 written.push(await cartPage('cart-empty.html', []));

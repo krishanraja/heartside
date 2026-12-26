@@ -4,7 +4,7 @@
     { "key": "instagram", "label": "Instagram" },
     { "key": "tiktok", "label": "TikTok" },
     { "key": "facebook", "label": "Facebook" },
-    { "key": "friend", "label": "A friend showed me" },
+    { "key": "friend", "label": "A friend" },
     { "key": "search", "label": "Search" },
     { "key": "other", "label": "Somewhere else" }
   ]

@@ -23,6 +23,15 @@
 {%- comment -%} a visit tagged with utm_* writes them to the cart, so they reach the order (16 Nov, assets/hs-attribution.js) {%- endcomment -%}
 <script src="{{ 'hs-attribution.js' | asset_url }}" defer="defer"></script>
 {%- assign s = section.settings -%}
+{%- comment -%} The dog's words first (Krish, 26 Dec: yes to the screen, built switched off). Off: nothing below prints and
+  the page is today's. Link: only an address with ?first=words opens it, so two links can be compared. On: everyone.
+  Decided before the first paint, and kept for the tab, so Back from a gift returns to the same first screen. {%- endcomment -%}
+{%- assign words_first = s.words_first | default: 'off' -%}
+{%- if words_first != 'off' -%}
+{{ 'hs-first-words.css' | asset_url | stylesheet_tag }}
+<script>(function(){var k='hs-first',w=(/[?&]first=(words|photo)(?:&|$)/.exec(location.search)||[])[1]||'';try{if(w)sessionStorage.setItem(k,w);else w=sessionStorage.getItem(k)||''}catch(e){}if(w==='words'||(!w&&{% if words_first == 'on' %}true{% else %}false{% endif %}))document.documentElement.classList.add('hsj-first');})();</script>
+<script src="{{ 'hs-first-words.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 <script>if(/[?&]step=/.test(location.search)){document.documentElement.classList.add('hsj-routed','hsj-focus');setTimeout(function(){document.documentElement.classList.remove('hsj-routed')},3500);}</script>
 {%- comment -%} The mug's colors in the brand book's order, only those the product sells. {%- endcomment -%}
 {%- assign mug_hex = '#050505,#191A4D,#216251,#D9292C,#E49EAA' | split: ',' -%}
@@ -144,6 +153,11 @@
         </div>
       </div>
     </div>
+    {%- if words_first != 'off' -%}
+    {%- comment -%} one still picture under the dog's words: the carousel's hook comes off before hs-showcase.js (deferred) looks for it {%- endcomment -%}
+    <script>(function(){var r=document.documentElement.classList.contains('hsj-first')&&document.querySelector('.hsj-hook [data-hss-reel]');if(r)r.removeAttribute('data-hss-reel');})();</script>
+    {%- render 'hs-first-words' -%}
+    {%- endif -%}
     {%- comment -%} what each gift costs, from Shopify, before anything is asked (audit, 30 Oct); one line {%- endcomment -%}
     {%- capture price_line -%}
       {%- for k in keys -%}
@@ -154,7 +168,7 @@
     <p class="hsj-small hsj-resume" data-hsj-resume hidden><button type="button" class="hsj-link" data-hsj-resume-go>Pick up where you left off</button> · <button type="button" class="hsj-link" data-hsj-restart>Start over</button></p>
     <div class="hsj-dock hsj-dock--pin">
       {%- if price_line != blank -%}<p class="hsj-price">{{ price_line | strip }}</p>{%- endif -%}
-      <a class="hsj-btn hs-btn-heart" href="?step=photo" data-hsj-go="photo"><span>{{ s.start }}</span><svg class="hsj-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></a>
+      <a class="hsj-btn hs-btn-heart" href="?step=photo" data-hsj-go="photo"><span{% if words_first != 'off' %} data-fw-off{% endif %}>{{ s.start }}</span>{% if words_first != 'off' %}<span data-fw-on>See my dog painted</span>{% endif %}<svg class="hsj-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></a>
     </div>
     {%- comment -%} From a photo to a gift (Krish, 3 Nov: on desktop it belongs in the carousel's section). On a phone it
       follows the first screen, as before; on desktop it fills the column under the button. {%- endcomment -%}
@@ -209,6 +223,7 @@
     { "type": "product", "id": "product_mug", "label": "Mug product" },
     { "type": "product", "id": "product_blanket", "label": "Blanket product" },
     { "type": "product", "id": "product_print", "label": "Portrait product" },
+    { "type": "select", "id": "words_first", "label": "The dog's words first", "info": "Shows a line in the dog's voice before the photo. Link: only for an address with ?first=words. Leave off until Krish says to start the test.", "options": [ { "value": "off", "label": "Off" }, { "value": "link", "label": "Only for ?first=words" }, { "value": "on", "label": "For everyone" } ], "default": "off" },
     { "type": "checkbox", "id": "core_purchase", "label": "Use the native product pages", "default": true },
     { "type": "checkbox", "id": "ai_on", "label": "Write the note with AI", "info": "Off: the note uses the scripted lines for each answer.", "default": true },
     { "type": "text", "id": "compose_url", "label": "Compose webhook", "default": "https://krishraja10101.app.n8n.cloud/webhook/heartside-compose" }
