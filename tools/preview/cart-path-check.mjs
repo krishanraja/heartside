@@ -28,10 +28,14 @@ async function get(url, init) {
   try {
     const r = await fetch(url, {...init, signal: ctrl.signal, headers: {'User-Agent': 'heartside-storefront-guard', ...(init && init.headers)}});
     const text = await r.text();
-    return {status: r.status, text, cf: r.headers.get('cf-mitigated') || ''};
+    return {status: r.status, text, password: new URL(r.url).pathname === '/password', cf: r.headers.get('cf-mitigated') || ''};
+  } catch (error) {
+    // no answer proves neither an outage nor a working cart
+    if (error.name !== 'AbortError' && error.name !== 'TypeError') throw error;
+    return {status: 0, text: '', cf: ''};
   } finally { clearTimeout(t); }
 }
-const blocked = r => /challenge/i.test(r.cf) || r.status === 429 || /<title>[^<]*(?:just a moment|verify you are human|attention required)/i.test(r.text);
+const blocked = r => r.status === 0 || /challenge/i.test(r.cf) || r.status === 429 || /<title>[^<]*(?:just a moment|verify you are human|attention required)/i.test(r.text);
 const json = t => { try { return JSON.parse(t); } catch { return null; } };
 
 async function ask(design, variant) {
@@ -45,7 +49,10 @@ export async function main() {
   let inconclusive = false, broken = false;
   const gift = await get(STORE + GIFT);
   if (blocked(gift)) { say('unknown', 'the store could not be read from here (' + gift.status + ')'); return 2; }
-  const product = json(gift.text), variant = product && product.variants && product.variants.find(v => v.available !== false);
+  if (gift.password || gift.status === 401) { say('fail', 'the store is behind its password, so the cart was not checked'); return 1; }
+  const product = json(gift.text);
+  if (gift.status !== 200 || !Array.isArray(product?.variants)) { say('fail', 'the mug page answered ' + gift.status + ' without its product data'); return 1; }
+  const variant = product.variants.find(v => v.available !== false);
   if (!variant) { say('fail', 'the mug has no sellable variant to ask about'); return 1; }
 
   // 1. a made-up design: "not ready yet", never Shopify's error page
