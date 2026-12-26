@@ -13,7 +13,8 @@ export const MOST_POSTS = 9;
 export const PROFILES = { instagram: 'IG', tiktok: 'TT', facebook: 'FB', pinterest: 'PIN', youtube: 'YT' };
 const POST_ID = /^(IG|FB|TT|YT|PIN)_(EMO|ENT|UTIL|PROOF|OFFER)_(REEL|STORY|POST|CAROUSEL|PIN|SHORT|VIDEO)_C(\d{2,3})_H(\d{2,3})_V(\d{1,2})_(\d{8})$/;
 
-const tags = (source, id) => ({ utm_source: source, utm_medium: 'organic_social', utm_campaign: `hs_growth_${id.slice(-8, -2)}`, utm_content: id });
+const medium = (id) => (/_(REEL|SHORT|VIDEO)_/.test(id) ? 'organic_video' : 'organic_social');
+const tags = (source, id) => ({ utm_source: source, utm_medium: medium(id), utm_campaign: `hs_growth_${id.slice(-8, -2)}`, utm_content: id });
 const link = (path, params) => `${SHOP}${path}?${new URLSearchParams(params)}`;
 
 /** The address one profile would carry, opening the page of posts. */

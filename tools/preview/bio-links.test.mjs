@@ -16,7 +16,8 @@ test('a gift keeps the profile\'s tags; a post carries its own', () => {
   const gift = new URL(giftLink('portrait', profileLink('facebook')));
   assert.equal(gift.pathname, '/products/your-dogs-portrait');
   assert.equal(gift.searchParams.get('utm_content'), 'FB_OFFER_BIO_C900_H01_V1_20261114');
-  assert.equal(postLink(POST), 'https://heartside.io/products/your-dogs-illustrated-mug?view=social&hook=love&utm_source=tiktok&utm_medium=organic_social&utm_campaign=hs_growth_203001&utm_content=TT_EMO_REEL_C01_H02_V1_20300105');
+  assert.equal(postLink(POST), 'https://heartside.io/products/your-dogs-illustrated-mug?view=social&hook=love&utm_source=tiktok&utm_medium=organic_video&utm_campaign=hs_growth_203001&utm_content=TT_EMO_REEL_C01_H02_V1_20300105');
+  assert.match(postLink({ ...POST, creative_id: 'PIN_UTIL_PIN_C01_H02_V1_20300105' }), /utm_source=pinterest&utm_medium=organic_social&/);
 });
 
 test('a list is shown only when every post is whole', () => {
