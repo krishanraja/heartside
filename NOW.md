@@ -49,6 +49,7 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- on 26 December Krish approved the drawing of the page the social profiles link to, the drawing of the thank-you page question, and the words of three emails. All are built or drafted, switched off, and held in pull requests 200, 202 and 201. Nothing is live. (2026-12-26)
 - `tools/readback` turns saved Shopify answers into counts of visits, cart additions, orders by payment status and survey answers, for the growth engine. It holds no customer detail and says "unread" when a number was not read. It is proved on made-up data; no live reading was taken. The four steps of this plan are in `docs/BUILD-LIST.md`. (2026-12-26)
 - A strategy session read the store's own numbers and the market. No customer has bought yet: of the store's two real orders, #1001 (12 October) was refunded and #1013 (2 November) was Krish's own. From 19 October to 15 December, 543 visits from social made 1 add-to-cart and no checkout, and 414 of those visits have no cause on record. The proposed direction is to sell what the dog says and let the painting and the gift carry it. The test for it is graded C and is not ready to run. The record is docs/evidence/2026-12-25-value-proposition.md. Nothing shipped: no theme, store, order, workflow or price was changed. (2026-12-25)
 - docs/QUALITY_MANUAL.md now says, for each part of the shop, what good means, which check catches a bad one and what to improve next. Pull requests also prove a print-file check for the mug, portrait and blanket on seeded bad files, and hold the typed prices to the catalog. The print-file check is not on real orders yet: that is an order change, so it waits for the pause to lift. (2026-12-24)
@@ -65,7 +66,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Krish looks at the two drawings and the three email drafts, and says yes or what to change (pull requests 200, 201 and 202).
+- Next (2026-12-26): when Krish says the shop reopens, ask him which of the three to switch on first.
 - **Before the site reopens,** a session prepares, and ships only after Krish lifts the pause: the cause of the four real-buyer failures (#139), the passed December 4 date out of the gift screen, the help chat, the homepage FAQ and the answer articles, the ended Christmas card off sale, and a payments readback. Draft #187 (cart guard evidence) waits for the same word.
 - **Waiting on Krish:**
   - **The 19 December ledger ask** (why the store is behind /password) is answered: the password setting is on, and Krish paused the site the next day. Who switched it on is not recorded. Krish can clear the ask.
