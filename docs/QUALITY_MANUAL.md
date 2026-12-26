@@ -161,6 +161,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Raise it.** Take one reading for 16 November to 15 December and compare it with the reading of 25 December ([record](evidence/2026-12-25-value-proposition.md)). It reads the store and changes nothing.
 - **Stop when.** Two readings of the same finished window agree with Shopify's own report.
 
+### The question on the thank-you page
+
+- **Bar.** One question and six answers, over in one tap. It sends one word and nothing about the order or the buyer, and the answers arrive as weekly counts.
+- **Good.** 26 December: made-up answers went from the tap, through the counter, into the counts for the growth engine ([how it works](../shopify/apps/thank-you-survey/README.md)).
+- **Bad.** None recorded yet: it has never run in a real checkout.
+- **Check.** Blocks the merge: `node --test tools/readback/*.test.mjs` includes `tools/readback/thank-you-survey.test.mjs`. It cannot see how Shopify draws the question.
+- **Judge.** Krish, who approved the drawing on 26 December, then from one test order on a phone.
+- **Last result.** 26 December: 7 of 7 checks passed on made-up answers, and the code matched Shopify's published types. Not deployed.
+- **Raise it.** After the pause and with Krish's yes, install it and answer once on a test order.
+- **Stop when.** One test answer shows as one count, and four weeks of answers never outnumber the paid orders.
+
 ## The loop
 
 1. Say which part moves the [North Star](NORTH_STAR.md) and take its current reading.
