@@ -60,7 +60,7 @@
   --hs-mono: "HS Courier Prime", "Courier Prime", "Courier New", monospace;
   /* Karla is drawn with open spacing between its letters. No rule adds any; this takes a hair off
      so the small text reads as words, not as typed characters. */
-  --hs-sans-tight: -0.015em;
+  --hs-sans-tight: -0.03em;
 
   /* corners are small and square-ish, as on the brand card's mark: 6px on anything pressed or
      filled in, 8px on a card or a picture. The names are older than the sizes. */
