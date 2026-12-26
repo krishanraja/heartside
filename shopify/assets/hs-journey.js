@@ -133,7 +133,7 @@
   function fresh() {
     return { dog: '', breed: '', breedId: '', pro: '', rel: '', person: '', home: null, spot: null, together: null, meaning: null,
       toys: [], toysDone: false, accessory: null, tone: 'warm', style: 'cinematic', notes: {}, request: null, calls: 0, session: '',
-      hasPhoto: false, photoT: 0, photoDogs: false, photoDogsOk: false, photoDogsT: 0, photoDogIssue: '', typed: {}, follow: null, gifts: {} };
+      hasPhoto: false, photoT: 0, photoDogs: false, photoDogsOk: false, photoDogsT: 0, photoDogIssue: '', typed: {}, follow: null, gifts: {}, told: {}, who: '' };
   }
   function load() {
     var s = null;
@@ -186,6 +186,10 @@
     if (ASK.indexOf(step) !== -1) return !!S[step];
     return true;
   }
+  /* what the first screen already asked, when it opens on the dog's words (hs-first-words.js): those steps drop out,
+     because nothing is asked twice (Krish, 4 Nov). Told nothing, the steps are exactly the lists above. */
+  function told(k) { return !!(S.told && S.told[k]); }
+  function homeSteps() { return HOME.filter(function (x) { return !told(x); }); }
   function aboutDone() { return ASK.every(answered); }
   function note(tone) { return S.notes && S.notes[tone || S.tone] || null; }
   function scripted(tone) {
@@ -503,7 +507,7 @@
   function viewPro() {
     var n = names();
     return screen('pro', esc(n.dog) + ' is a…', 'So the note says he or she.', '<div class="hsj-rows" role="group" aria-labelledby="hsj-q">' + row('pro', 'he', 'Boy', S.pro === 'he') + row('pro', 'she', 'Girl', S.pro === 'she') + '</div>',
-      primary('Next', 'person', answered('pro')));
+      primary('Next', nextOf('pro'), answered('pro')));
   }
   function viewPerson() {
     var n = names();
@@ -543,8 +547,9 @@
       return '<button type="button" class="hsj-style' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" data-hsj-style="' + esc(s.id) + '">' + '<span class="hsj-style__check">' + ICON.check + '</span>' +
         '<span class="hsj-style__art">' + (src ? '<img src="' + esc(src) + '" alt="" decoding="async" width="360" height="450">' : ICON.image) + '</span>' +
         '<span class="hsj-style__name">' + esc(s.label) + '</span></button>';
-    }).join('') + '</div>' + yours('Painted from this photo.'), primary('Next: how it feels', 'tone', true));
+    }).join('') + '</div>' + yours('Painted from this photo.'), lookNext());
   }
+  function lookNext() { var n = nextOf('look'); return primary(n === 'tone' ? 'Next: how it feels' : n === 'spot' ? 'Next: their spot' : 'Next: the gifts', n, true); }
   /* the tone, before the painting: it changes the scene, the body and the light, never the face (recipes v19).
      The same four tones write the note later, and the note screen can still change the words. */
   var TONE_INFO = { sentimental: 'Quiet and tender.', warm: 'Happy, with a small wink.', hilarious: 'Funny at a glance.', over_the_top: 'A loving roast.' };
@@ -554,7 +559,7 @@
       return '<button type="button" class="hsj-style' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" data-hsj-feel="' + t + '"><span class="hsj-style__check">' + ICON.check + '</span>' +
         '<span class="hsj-style__art">' + (src ? '<img src="' + esc(src) + '" alt="" decoding="async" width="360" height="450">' : ICON[t]) + '</span>' +
         '<span class="hsj-style__name">' + esc(TONE_LABEL[t]) + '</span><span class="hsj-style__sub">' + esc(TONE_INFO[t]) + '</span></button>';
-    }).join('') + '</div>', primary('Next: their spot', 'spot', true));
+    }).join('') + '</div>', primary(nextOf('tone') === 'spot' ? 'Next: their spot' : 'Next: the gifts', nextOf('tone'), true));
   }
   // the buyer's own photo, small, so they always know what is being painted
   function yours(text) {
@@ -746,6 +751,7 @@
     if (!step) {
       var resume = root.querySelectorAll('[data-hsj-resume]');
       resume.forEach(function (el) { el.hidden = !S.hasPhoto; });
+      if (window.HSJFirst && window.HSJFirst.draw) window.HSJFirst.draw();
       return;
     }
     var html = '<div class="hsj__screen hsj__screen--step" data-hsj-screen="' + step + '">' + view(step) + '</div>';
@@ -874,7 +880,7 @@
     if (document.documentElement.hasAttribute('data-hsj-vt') && ANSWERS.some(function (a) { return t.hasAttribute(a); })) { e.preventDefault(); return; }
     if (t.hasAttribute('data-hsj-go')) { e.preventDefault(); track('start', {}); warm(); go(firstOpen()); return; }
     if (t.hasAttribute('data-hsj-resume-go')) { go(firstOpen()); return; }
-    if (t.hasAttribute('data-hsj-restart')) { S = fresh(); save(); try { window.sessionStorage.removeItem(HS2); } catch (x) { /* fine */ } go(STEPS[0]); return; }
+    if (t.hasAttribute('data-hsj-restart')) { S = fresh(); save(); STEPS = homeSteps(); try { window.sessionStorage.removeItem(HS2); } catch (x) { /* fine */ } go(STEPS[0]); return; }
     if (t.hasAttribute('data-hsj-back')) {
       if (MODE === 'gift') { var prev = STEPS[STEPS.indexOf(stepFromURL()) - 1]; if (prev) window.history.back(); return; }
       if (window.history.length > 1) window.history.back(); else go(STEPS[STEPS.indexOf(stepFromURL()) - 1] || ''); return;
@@ -1143,10 +1149,29 @@
     /* Back to the home page from a gift page can bring back the page exactly as it was left, Start painting still on
        its busy dots and the journey state from before the gift page (5 Nov, Krish's phone: it hung). The state is read
        again and the step drawn fresh. */
-    window.addEventListener('pageshow', function (e) { if (!e.persisted || MODE !== 'home') return; S = load(); render(stepFromURL()); });
+    window.addEventListener('pageshow', function (e) { if (!e.persisted || MODE !== 'home') return; S = load(); STEPS = homeSteps(); render(stepFromURL()); });
     // a journey begun before the spot moved to the home page still asks it here, so the note has all its lines
     if (MODE === 'gift' && !S.spot) { ASK.splice(ASK.indexOf('home') + 1, 0, 'spot'); GIFT = ASK.concat(['words']); }
-    STEPS = MODE === 'gift' ? GIFT : HOME;
+    // a gift the buyer said is for them, on the first screen, does not ask who it is for again
+    if (MODE === 'gift' && told('who') && S.rel === 'self') { ASK = ASK.filter(function (x) { return x !== 'person'; }); GIFT = ASK.concat(['words']); }
+    STEPS = MODE === 'gift' ? GIFT : homeSteps();
+    /* the first screen that opens on the dog's words (assets/hs-first-words.js, loaded only when the section's switch is
+       on) reads the note's own lines from here, so there is one copy of them, and leaves its answers here */
+    if (MODE === 'home') window.HSJFirst = {
+      draw: null,
+      icons: ICON,
+      line: function () { return LINES[told('tone') ? S.tone : 'warm'].spot[told('spot') ? S.spot : 'couch']; },
+      every: function () { var out = []; TONES.forEach(function (t) { for (var k in LINES[t].spot) out.push(LINES[t].spot[k]); }); return out; },
+      answers: function () { return { who: told('who') ? S.who : '', spot: told('spot') ? S.spot : '', tone: told('tone') ? S.tone : '' }; },
+      tell: function (k, v) {
+        if (k === 'who') { S.who = v; if (v === 'self') { S.rel = 'self'; S.person = ''; } else if (S.rel === 'self') S.rel = ''; }
+        else if (k === 'spot' && LINES.warm.spot[v]) S.spot = v;
+        else if (k === 'tone' && LINES[v]) S.tone = v;
+        else return;
+        if (!S.told) S.told = {};
+        S.told[k] = true; STEPS = homeSteps(); save(); track('first_' + k, { answer: v });
+      }
+    };
     root.addEventListener('click', onClick);
     root.addEventListener('input', onInput);
     root.addEventListener('change', onChange);

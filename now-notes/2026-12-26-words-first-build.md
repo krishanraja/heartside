@@ -1,0 +1,3 @@
+Status: The homepage can open on a line in the dog's voice before it asks for a photo. It is built and switched off, and it is not on the live theme. With the switch off, every rendered page is the same as before. shopify/README.md says how to switch it on, read the test and stop it.
+Next: On the day Krish reopens the shop, and with his yes to the test, a session pushes the theme, sets the switch to "Only for ?first=words" and gives each version its own link.
+North Star check (2026-12-26): recalibration proposed. The ladder keeps climbing to $50,000 by 22 February 2027 while the site is paused and takes no orders; Krish sets the number to paused for as long as the site is, or gives it a new start date when it reopens.
