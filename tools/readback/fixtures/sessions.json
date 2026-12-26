@@ -1,0 +1,3 @@
+{ "data": { "shopifyqlQuery": { "parseErrors": [], "tableData": {
+  "columns": [ {"name":"sessions"}, {"name":"online_store_visitors"}, {"name":"sessions_with_cart_additions"}, {"name":"sessions_that_reached_checkout"}, {"name":"sessions_that_completed_checkout"} ],
+  "rows": [ {"sessions":"400","online_store_visitors":"350","sessions_with_cart_additions":"20","sessions_that_reached_checkout":"9","sessions_that_completed_checkout":"5"} ] } } } }
