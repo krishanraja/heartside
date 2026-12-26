@@ -391,6 +391,12 @@ cart-items-component .quantity-selector { border-radius: var(--hs-radius-field);
 #cart-drawer .cart-items__quantity-controls { flex-wrap: wrap; }
 #cart-drawer .cart-items__quantity-controls .cart-items__remove { margin-inline-start: auto; }
 #cart-drawer .cart-items__quantity-controls .hs2-one-per { order: 3; flex: 0 0 100%; }
+/* on a 320 px phone the box and the cross do not fit one row either: the cross shares the words' row, so none is left empty */
+@media (max-width: 359px) {
+  #cart-drawer .cart-items__quantity-controls { row-gap: 0; }
+  #cart-drawer .cart-items__quantity-controls .hs2-one-per { order: 2; flex: 1 1 0; }
+  #cart-drawer .cart-items__quantity-controls .cart-items__remove { order: 3; }
+}
 
 /* the total and Check out: the same paper card as the lines beside it */
 cart-items-component .cart-summary { background: var(--hs-paper); border-radius: var(--hs-radius-card); box-shadow: var(--hs-shadow-note); }

@@ -153,3 +153,48 @@ html.hs-jm-on .vm--container, html.hs-jm-on .vm--overlay { opacity: 0 !important
   .hs-jm__body { container-type: size; justify-content: safe center; }
   .hs-jm__square { width: min(100%, calc(100cqh - 112px)); }
 }
+
+/* ------------------------------------------------------------------ a phone on its side (26 Dec 2026)
+   The upright screen stacked the words, the picture and the button, and on a screen 360 to 430 px high the picture was
+   what gave way: the reveal asked "Yes, this is Pickles" with no painting on it, the studio showed no photo, and the
+   note step hid the note. On its side the frame is two columns: what the step is about on the left, as tall as the
+   screen; the question, the choices and the button on the right. The markup and its reading order are the same. The
+   width has no upper end, because the largest phones are over 900 px wide on their side. */
+@media (min-width: 560px) and (max-height: 480px) {
+  .hs-jm { display: block; max-width: none; min-height: 0; padding: 0; }
+  .hs-jm__frame.hsj__screen--step, .hs-jm__ask .hsj__screen--step { width: 100%; max-width: 960px; height: 100svh; margin: 0 auto; border-radius: 0; background: var(--bg); box-shadow: none; grid-template-rows: 44px 4px minmax(0, 1fr) auto; }
+  .hs-jm__ask .hsj-content { padding-top: 12px; }
+  .hs-jm__ask .hsj-dock { padding-top: 8px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .hs-jm .hsj-bar { padding: 0 max(4px, env(safe-area-inset-right)) 0 max(4px, env(safe-area-inset-left)); }
+  .hs-jm .hsj-icon-btn, .hs-jm .hsj-paint { width: 44px; height: 44px; }
+
+  /* the two steps with something to look at: the painting (studio and reveal) and the note */
+  .hs-jm__frame.hsj__screen--step, .hs-jm__ask .hsj__screen--step[data-hsj-screen="words"] {
+    --side: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px;
+    grid-template-rows: 44px 4px auto auto minmax(0, 1fr) auto;
+  }
+  :is(.hs-jm__frame, .hs-jm__ask [data-hsj-screen="words"]) :is(.hsj-content, .hsj-body), .hs-jm__frame .hs-jm__reveal { display: contents; }
+  :is(.hs-jm__frame, .hs-jm__ask [data-hsj-screen="words"]) > :is(.hsj-bar, .hsj-progress) { grid-column: 1 / -1; }
+  :is(.hs-jm__frame, .hs-jm__ask [data-hsj-screen="words"]) .hsj-heading { grid-column: 2; grid-row: 3; margin: 12px var(--side) 0 0; }
+  :is(.hs-jm__frame, .hs-jm__ask [data-hsj-screen="words"]) .hsj-headline { font-size: 22px; line-height: 27px; }
+  :is(.hs-jm__frame, .hs-jm__ask [data-hsj-screen="words"]) .hsj-host { display: none; }
+  :is(.hs-jm__frame, .hs-jm__ask [data-hsj-screen="words"]) > .hsj-dock { grid-column: 2; grid-row: 6; align-self: end; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px var(--side) calc(12px + env(safe-area-inset-bottom)) 0; }
+  :is(.hs-jm__frame, .hs-jm__ask [data-hsj-screen="words"]) > .hsj-dock .hsj-btn { width: 100%; min-width: 0; height: 52px; flex: none; }
+
+  /* the left column */
+  .hs-jm__frame .hs-jm__square { grid-column: 1; grid-row: 3 / -1; align-self: center; justify-self: end; margin-left: var(--side); width: min(100% - var(--side), 100svh - 72px); }
+  .hs-jm__frame .hs-jm__paint { grid-column: 1; grid-row: 3 / -1; align-self: center; width: auto; margin-left: var(--side); }
+  .hs-jm__paint .hs-art__canvas, .hs-jm__paint .hs-art.has-wait .hs-art__canvas { width: min(100%, calc((100svh - 212px) * var(--hs-art-r, 0.8333))); }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-note { grid-column: 1; grid-row: 3 / -1; min-height: 0; margin: 12px 0 calc(12px + env(safe-area-inset-bottom)) var(--side); padding: 12px 16px 4px; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-letter { gap: 5px; overflow: hidden; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-letter p { line-height: 1.38; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-note__foot { margin-top: 4px; }
+
+  /* the right column, under the question */
+  .hs-jm__frame .hs-jm__views { grid-column: 2; grid-row: 4; justify-content: flex-start; margin: 10px var(--side) 0 0; }
+  .hs-jm__frame .hs-jm__repaint { grid-column: 2; grid-row: 5; align-self: start; justify-self: start; margin-right: var(--side); padding: 0; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-tones { grid-column: 2; grid-row: 4; align-self: start; margin: 10px var(--side) 0 0; }
+  .hs-jm__frame .hs-jm__tick { justify-content: flex-start; }
+  .hs-jm__frame .hs-jm__line { text-align: left; }
+}

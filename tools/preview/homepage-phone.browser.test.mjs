@@ -115,6 +115,23 @@ for (const [width, height, most] of PHONES) {
   });
 }
 
+// A phone on its side (the review of 26 Dec 2026): the headline sat under the pinned button.
+for (const [width, height] of [[667, 375], [740, 360], [844, 390]]) {
+  test(`${width}x${height}, a phone on its side: the headline is on the picture and clear of the pinned button`, async () => {
+    const {ctx, page, errors} = await open({width, height});
+    const dock = await page.locator('.hsj-dock--pin').boundingBox(), price = await page.locator('.hsj-dock--pin .hsj-price').boundingBox();
+    assert.ok(dock && dock.y + dock.height >= height - 1 && dock.height <= 80, 'the button is pinned, in one short row: ' + JSON.stringify(dock));
+    assert.ok(price && price.y >= dock.y && price.y + price.height <= height, 'with its prices');
+    const pic = await page.locator('.hsj-hook .hss--hero li:first-child img').boundingBox();
+    for (const sel of ['.hsj-hook__words .hsj-h1', '.hsj-hook .hss--hero li:first-child figcaption', '.hsj-hook .hss--hero .hss-ctl']) {
+      const b = await page.locator(sel).first().boundingBox();
+      assert.ok(b && b.y >= pic.y - 1 && b.y + b.height <= dock.y + 1, `${sel} is on the picture, above the button: ` + JSON.stringify({b, pic, dock}));
+    }
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
 // Krish, 3 Nov: "pin the CTA to the screen at the bottom, make it pulse our brand pink". On 25 Dec 2026 its colour
 // became the brand burgundy of the two pictures he approved (the social card and the end card), with a cream
 // label. Pinned, pulsing, readable and still for reduced motion are held exactly as before.

@@ -297,3 +297,20 @@ test('phone cart at 360: the card offer is one full-width line, the card looks l
     assert.deepEqual(errors, []);
   } finally { await tab.close(); }
 });
+
+// the review of 26 Dec 2026: in the drawer the remove cross ran past the card at 390 px, and once it wrapped, left an
+// empty row at 320. It sits inside its card, level with the quantity box or with the words under it.
+for (const viewport of [{width: 390, height: 844}, {width: 360, height: 640}, {width: 320, height: 568}]) test(`the drawer at ${viewport.width}: the remove cross is inside its card, on a row it shares`, async () => {
+  const {tab, errors} = await open(await drawerPage('margin'), viewport, '/products/your-dogs-illustrated-mug');
+  try {
+    await tab.evaluate(() => document.querySelector('#cart-drawer dialog').show());
+    await tab.waitForTimeout(150);
+    const rows = await tab.evaluate(() => [...document.querySelectorAll('#cart-drawer .cart-items__table-row')].filter(r => r.querySelector('.hs2-one-per')).map(row => {
+      const box = s => row.querySelector(s).getBoundingClientRect(), cross = box('.cart-items__remove'), mid = cross.top + cross.height / 2, level = r => mid > r.top && mid < r.bottom;
+      return {inside: cross.right <= row.getBoundingClientRect().right + 1, shares: level(box('.quantity-selector')) || level(box('.hs2-one-per'))};
+    }));
+    assert.ok(rows.length >= 2, 'the gift lines are there');
+    for (const row of rows) assert.deepEqual(row, {inside: true, shares: true});
+    assert.deepEqual(errors, []);
+  } finally { await tab.close(); }
+});
