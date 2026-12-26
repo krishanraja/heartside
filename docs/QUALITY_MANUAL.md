@@ -145,7 +145,7 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Good.** 26 December: made-up answers went from the tap, through the counter, into the counts for the growth engine ([how it works](../shopify/apps/thank-you-survey/README.md)).
 - **Bad.** None recorded yet: it has never run in a real checkout.
 - **Check.** Blocks the merge: `node --test tools/readback/*.test.mjs` includes `tools/readback/thank-you-survey.test.mjs`. It cannot see how Shopify draws the question.
-- **Judge.** Krish, from the drawing, then from one test order on a phone.
+- **Judge.** Krish, who approved the drawing on 26 December, then from one test order on a phone.
 - **Last result.** 26 December: 7 of 7 checks passed on made-up answers, and the code matched Shopify's published types. Not deployed.
 - **Raise it.** After the pause and with Krish's yes, install it and answer once on a test order.
 - **Stop when.** One test answer shows as one count, and four weeks of answers never outnumber the paid orders.
