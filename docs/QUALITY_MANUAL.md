@@ -124,8 +124,8 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Bad.** In the 30 days to 16 November, 470 visits from Facebook brought no cart; most landed on the homepage ([record](evidence/2026-11-16-social-landing.md)).
 - **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/homepage-phone.browser.test.mjs`, `tools/preview/answers-md.test.mjs` (same words, same order), `tools/preview/answers.browser.test.mjs` and `tools/preview/social-landing.browser.test.mjs`. They cannot say whether anyone is persuaded.
 - **Judge.** Visitors: carts per visit for each landing page, read live in Shopify.
-- **Last result.** Never measured since the landing pages went live on 16 November.
-- **Raise it.** Read carts per visit from 16 November to 15 December for each landing page. Then change the hook on the worst one.
+- **Last result.** 25 December, from Shopify's sessions, read only: from 16 November to 15 December the three gift pages took 18 visits and no cart, and the whole store took 2 visits from social, so the landing pages have never met the visitors they were built for. The homepage's 88 visits and 19 carts in that window are mostly the store's own tests. From 19 October to 15 November, 541 visits from social made 1 cart; 414 of them came on 11 to 13 November with no cause on record ([record](evidence/2026-12-25-value-proposition.md)).
+- **Raise it.** The read is done and there was no traffic to judge by. When the store reopens, send the same visitors to two first screens, today's and one that shows a line in the dog's voice before it asks for a photo, and read carts per 250 US social visits on each. That test is a proposal, graded C and not ready to run: first find one customer who paid (the same record). Cut a hook only after it reads.
 - **Stop when.** A landing page beats the homepage on carts per visit. Cut a hook that brings none after 200 visits.
 
 ### The look of the pages
@@ -138,6 +138,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Last result.** 25 December: built on a branch and rendered locally at 1440 x 900 and 390 x 844. Krish has not seen a shop page in this look. It is on no theme, and nobody has seen it on a real phone.
 - **Raise it.** Show Krish the rendered pages. After his yes and the end of the pause, push to an unpublished theme copy and read every page on a mid-range Android and an iPhone at 320, 360 and 390 wide, with the real pictures loaded.
 - **Stop when.** He approves the pages on the unpublished copy and publishes it. After that, change the look only for something a shopper could not read or find.
+
+### The counts for the growth engine
+
+- **Bar.** Visits, cart additions, orders by payment status and survey answers, as whole numbers for a window that has finished. No customer detail. Something nobody read is never shown as zero.
+- **Good.** 26 December: the growth engine's own importer accepted the output with no change ([how to use it](../tools/readback/README.md)).
+- **Bad.** No reading has been wrong yet. The risk is a missing page of orders counted as if it were all of them; the check refuses it.
+- **Check.** Blocks the merge: `node --test tools/readback/*.test.mjs` feeds it made-up answers, including missing pages, refused questions and a customer's email address. It cannot say whether Shopify's own numbers are right.
+- **Judge.** Whoever takes a live reading compares it with Shopify's own report for the same days.
+- **Last result.** 26 December: every check passes on made-up data. No live reading has been taken.
+- **Raise it.** Take one reading for 16 November to 15 December and compare it with the reading of 25 December ([record](evidence/2026-12-25-value-proposition.md)). It reads the store and changes nothing.
+- **Stop when.** Two readings of the same finished window agree with Shopify's own report.
 
 ## The loop
 

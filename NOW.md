@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-24
-head: 2127bde
+as_of: 2026-12-26
+head: e022c03
 lifecycle: live
 production_url: https://heartside.io
 state_doc: NOW.md
@@ -37,7 +37,7 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-24)
+## Where it is right now (as of 2026-12-26)
 
 The range is built and the shop is shut. The mug ($45), the portrait ($59 unframed, $119 framed) and the word-free sherpa blanket ($129) are active in Shopify at those prices (read 21 December), and the storefront password is on. One paid order has come through since 19 October: #1013, $45, in the week of 2 November, delivered on 8 November (`docs/SELLING.md`). Fulfilment stays on manual review. A fee-free test order produced a print file, never a physical sample, so make no claim about physical quality until the real blanket sample is inspected; that order is Krish's to place.
 
@@ -49,6 +49,8 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- `tools/readback` turns saved Shopify answers into counts of visits, cart additions, orders by payment status and survey answers, for the growth engine. It holds no customer detail and says "unread" when a number was not read. It is proved on made-up data; no live reading was taken. The four steps of this plan are in `docs/BUILD-LIST.md`. (2026-12-26)
+- A strategy session read the store's own numbers and the market. No customer has bought yet: of the store's two real orders, #1001 (12 October) was refunded and #1013 (2 November) was Krish's own. From 19 October to 15 December, 543 visits from social made 1 add-to-cart and no checkout, and 414 of those visits have no cause on record. The proposed direction is to sell what the dog says and let the painting and the gift carry it. The test for it is graded C and is not ready to run. The record is docs/evidence/2026-12-25-value-proposition.md. Nothing shipped: no theme, store, order, workflow or price was changed. (2026-12-25)
 - docs/QUALITY_MANUAL.md now says, for each part of the shop, what good means, which check catches a bad one and what to improve next. Pull requests also prove a print-file check for the mug, portrait and blanket on seeded bad files, and hold the typed prices to the catalog. The print-file check is not on real orders yet: that is an order change, so it waits for the pause to lift. (2026-12-24)
 - Paused by Krish. This changes test tools only: nothing under `shopify/`, `n8n/` or the workflows, so nothing ships to the store. (2026-12-22)
 - The storefront password is on: Shopify itself reports password protection enabled on an active Basic plan (Admin API, read only, 21 December), so the lock is the store setting, not a lapsed plan. It appeared on 16 December between 06:36 and 18:00 UTC. Every guard run since then reports 13 of 13 checks broken (latest read: 21 December, 19:04 UTC), which is expected during the pause; issue #83 carries it. (2026-12-21)
@@ -58,17 +60,12 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What changed recently
 
-- 2026-12-24 2026-12-24 The records disagreed on who checks an order. The store, the sell sheet and two lines of this file (manual review, "The AI never has the last word") said a person checks every order before it prints. Since 31 October n8n has confirmed ordinary paid orders with nobody looking (n8n/NOTE-AND-CONFIRM.md). The sell sheet no longer makes the claim; the store pages still do. Krish decides before reopening: put a person before the confirm step, or change the words.
+- 2026-12-24 The records disagreed on who checks an order. The store, the sell sheet and two lines of this file (manual review, "The AI never has the last word") said a person checks every order before it prints. Since 31 October n8n has confirmed ordinary paid orders with nobody looking (n8n/NOTE-AND-CONFIRM.md). The sell sheet no longer makes the claim; the store pages still do. Krish decides before reopening: put a person before the confirm step, or change the words.
 - 2026-12-23 A pull request that adds a banned AI-default font now fails the offline checks (#193). Ruling (Krish, 2026-12-23): the commonplace AI fonts are banned in every repository unless used in a way that does not look cliched. The list lives in ai-harness; Fraunces and DM Sans stay until replacements are approved, so no look changes. Nothing ships to the store.
-- 2026-12-22 Two phone faults reported in November are proved gone and their issues can close. The help chat opens with no field focused, so no keyboard comes up, and the welcome, every question and the box are in view (#161). The photo credit line that touched the button is gone and the pause sits on its strip (#159). Both are now tested at phone sizes, offline; the live store is locked, so neither was seen on a real phone. The checkout picture test no longer depends on how fast the machine is.
-- 2026-12-22 The weekly real buyer with two dogs now answers the store's "More than one dog in this photo" question, which it never did, so that one of the four failures in #139 was the script's fault and not the store's. A locked store no longer reads as six broken buyers: no buyer starts, nothing is painted, the issue gets no comment, and the run is red because nothing was checked. Each FAIL line now says which page the buyer was on and what went wrong last, and errors the script causes itself are left out. The other three failures need an open store to diagnose; one of them did not reproduce offline.
-- 2026-12-21 The documents called the storefront password both off and unexplained, and said the 16 November and 15 December theme work was not live. The push logs show both went to the live theme, and Shopify shows the password setting is on. Corrected from those readings.
-- 2026-12-15 /llms.txt, which AI assistants quote, still offered a passed card offer and order date (Ruling, Krish, 2026-12-15).
-- 2026-11-24 the help chat's reply was hidden behind the phone keyboard (#160, fixed in #164), and the mobile sticky bar covered the footer text on the shop home page (#163, fixed in #165). Both came from issues and were fixed by internal-auditor's fix queue in `shopify/assets/hs-help.js` and `hs-journey.css`; both went live with the 15 December push.
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-24): Krish decides when the pause ends and, that day, turns off password protection in Shopify admin under Online Store > Preferences. Proof: the next storefront guard summary reads "Storefront guard: all clear". Nothing else moves the number while the shop is shut.
+- Next (2026-12-26): Krish looks at the two drawings and the three email drafts, and says yes or what to change (pull requests 200, 201 and 202).
 - **Before the site reopens,** a session prepares, and ships only after Krish lifts the pause: the cause of the four real-buyer failures (#139), the passed December 4 date out of the gift screen, the help chat, the homepage FAQ and the answer articles, the ended Christmas card off sale, and a payments readback. Draft #187 (cart guard evidence) waits for the same word.
 - **Waiting on Krish:**
   - **The 19 December ledger ask** (why the store is behind /password) is answered: the password setting is on, and Krish paused the site the next day. Who switched it on is not recorded. Krish can clear the ask.
@@ -87,7 +84,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
     - Ruling (Krish, 2026-11-05): he runs Facebook ads, so the blanket keeps its studio photo as its variant picture, and checkout's nested line keeps showing that example blanket. The dog-free tile CoWork attached that day was taken off the same day: the variant picture is the studio photo again and the tile is no longer on the product (it stays in Shopify Files). The mug and the portrait show an example dog there too, for the same reason;
     - the taste and trust calls in section 7 of the record, and whether to spend paints proving a mug brief that puts the dog's face on the front.
 - **Open finding:** three never-publish items have been in public repository files since early October. The Shopify store handle is in two workflow files, the n8n builder and the workflows and guards it generates, the order QC script with its test and setup guide in `tools/qc/`, archived prompts, handoffs and store notes in `docs/archive/` and `docs/history/`, and dated evidence prompts and a report in `docs/evidence/`. Teeinblue campaign ids are in `design/teeinblue/mug-v3/README.md` and dated evidence reports. The n8n instance address and the two chat webhook addresses are the setting defaults in `shopify/sections/hs3-chat.liquid`, and are also in one dated evidence record and three history files; the chat calls those webhooks from the buyer's browser, so any visitor can see them. None is a credential. Moving the handle to a repository variable, a private n8n origin list and placeholders in the order QC files, taking the webhook defaults out of the section in favor of the theme setting, and removing the handle, the ids and the addresses from the documents, is proposed as a separate task.
-- North Star check (2026-12-24): recalibration proposed. The ladder keeps climbing to $50,000 by 22 February 2027 while the site is paused and takes no orders; Krish sets the number to paused for as long as the site is, or gives it a new start date when it reopens.
+- North Star check (2026-12-26): holds.
 
 ## Read next
 

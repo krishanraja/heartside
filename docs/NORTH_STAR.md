@@ -8,6 +8,10 @@ Last verified: 2026-10-18
 
 Set by Krish on 18 October 2026. It is not reached yet. It is what every session in this repository works toward.
 
+Serves: the goal "He owns a group of companies built to last for generations", which is one of Krish's goals (they are kept in ai-harness `state/goals.yaml`). Heartside, a shop that sells gifts for dog owners, is one of Krish's four smaller products, which have to run by themselves. The goal comes from this line of his Ikigai, which is his written purpose, in his own words: "What the company is worth, sold or held."
+
+Job: sell gifts with words that sound like the buyer's own dog, and handle everything from the order to the printing, without asking Krish for anything.
+
 ## The number
 
 **Shopify net sales, trailing 4 weeks**: $50,000 by 22 February 2027, on a front-loaded weekly ladder. Checkpoints: 16 Nov 2026: $1,624; 14 Dec 2026: $5,612; 11 Jan 2027: $14,792; 8 Feb 2027: $34,080; 22 Feb 2027: $50,000. The deadline week holds February 2027, the month the North Star tests.
