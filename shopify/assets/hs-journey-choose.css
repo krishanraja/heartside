@@ -163,7 +163,8 @@ html.hs-jm-on .vm--container, html.hs-jm-on .vm--overlay { opacity: 0 !important
 @media (min-width: 560px) and (max-height: 480px) {
   .hs-jm { display: block; max-width: none; min-height: 0; padding: 0; }
   .hs-jm__frame.hsj__screen--step, .hs-jm__ask .hsj__screen--step { width: 100%; max-width: 960px; height: 100svh; margin: 0 auto; border-radius: 0; background: var(--bg); box-shadow: none; grid-template-rows: 44px 4px minmax(0, 1fr) auto; }
-  .hs-jm__ask .hsj-content { padding-top: 12px; }
+  .hs-jm__ask .hsj-content { padding-top: 16px; }
+  .hs-jm__ask .hsj-field__label { background: var(--bg); }
   .hs-jm__ask .hsj-dock { padding-top: 8px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
   .hs-jm .hsj-bar { padding: 0 max(4px, env(safe-area-inset-right)) 0 max(4px, env(safe-area-inset-left)); }
   .hs-jm .hsj-icon-btn, .hs-jm .hsj-paint { width: 44px; height: 44px; }
@@ -197,4 +198,16 @@ html.hs-jm-on .vm--container, html.hs-jm-on .vm--overlay { opacity: 0 !important
   .hs-jm__ask [data-hsj-screen="words"] .hsj-tones { grid-column: 2; grid-row: 4; align-self: start; margin: 10px var(--side) 0 0; }
   .hs-jm__frame .hs-jm__tick { justify-content: flex-start; }
   .hs-jm__frame .hs-jm__line { text-align: left; }
+}
+
+/* the smallest phones upright (320 by 568): the longest note was cut at its last line and scrolled inside its card. The
+   room comes from the gaps and the four tone rows, never the button, which stays where it is on every step. */
+@media (max-width: 559px) and (max-height: 600px) {
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-body { margin-top: 10px; gap: 8px; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-note { padding: 10px 14px 2px; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-letter { gap: 4px; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-letter p { line-height: 1.32; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-note__foot { margin-top: 0; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-tones { gap: 6px; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-tone { height: 44px; }
 }
