@@ -1,0 +1,49 @@
+{
+  "posts": [
+    {
+      "creative_id": "IG_EMO_REEL_C01_H01_V1_20300109",
+      "gift": "mug",
+      "hook": "file",
+      "line": "Your dog has been keeping a file on you.",
+      "picture": "https://cdn.shopify.com/made-up/hs-ex-flow-gift.webp",
+      "alt": "Example: a painting of a golden retriever on a black-handled mug held in a hand.",
+      "posted": "2030-01-09"
+    },
+    {
+      "creative_id": "FB_EMO_POST_C02_H01_V1_20300108",
+      "gift": "portrait",
+      "hook": "love",
+      "line": "I took your side of the bed to keep it warm.",
+      "picture": "https://cdn.shopify.com/made-up/hs-ex-tone-sentimental.webp",
+      "alt": "Example: a framed painting of a golden retriever asleep on a rug.",
+      "posted": "2030-01-08"
+    },
+    {
+      "creative_id": "TT_EMO_VIDEO_C03_H01_V1_20300107",
+      "gift": "blanket",
+      "hook": "love",
+      "line": "I'm your shadow, and I like it that way.",
+      "picture": "https://cdn.shopify.com/made-up/hs-ex-scene-blanket-hand.webp",
+      "alt": "Example: a sherpa blanket printed with small black Labradors.",
+      "posted": "2030-01-07"
+    },
+    {
+      "creative_id": "PIN_EMO_PIN_C04_H01_V1_20300106",
+      "gift": "portrait",
+      "hook": "love",
+      "line": "I hear your car long before anyone else.",
+      "picture": "https://cdn.shopify.com/made-up/hs-ex-scene-portrait-hand.webp",
+      "alt": "Example: a framed portrait of a black Labrador held in two hands.",
+      "posted": "2030-01-06"
+    },
+    {
+      "creative_id": "YT_ENT_SHORT_C05_H01_V1_20300105",
+      "gift": "blanket",
+      "hook": "roast",
+      "line": "Your dog has reviewed your performance.",
+      "picture": "https://cdn.shopify.com/made-up/hs-ex-tone-hilarious.webp",
+      "alt": "Example: a sherpa blanket printed with a golden retriever in silly poses.",
+      "posted": "2030-01-05"
+    }
+  ]
+}
