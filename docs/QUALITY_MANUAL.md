@@ -128,6 +128,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Raise it.** The read is done and there was no traffic to judge by. When the store reopens, send the same visitors to two first screens, today's and one that shows a line in the dog's voice before it asks for a photo, and read carts per 250 US social visits on each. That test is a proposal, graded C and not ready to run: first find one customer who paid (the same record). Cut a hook only after it reads.
 - **Stop when.** A landing page beats the homepage on carts per visit. Cut a hook that brings none after 200 visits.
 
+### The counts for the growth engine
+
+- **Bar.** Visits, cart additions, orders by payment status and survey answers, as whole numbers for a window that has finished. No customer detail. Something nobody read is never shown as zero.
+- **Good.** 26 December: the growth engine's own importer accepted the output with no change ([how to use it](../tools/readback/README.md)).
+- **Bad.** No reading has been wrong yet. The risk is a missing page of orders counted as if it were all of them; the check refuses it.
+- **Check.** Blocks the merge: `node --test tools/readback/*.test.mjs` feeds it made-up answers, including missing pages, refused questions and a customer's email address. It cannot say whether Shopify's own numbers are right.
+- **Judge.** Whoever takes a live reading compares it with Shopify's own report for the same days.
+- **Last result.** 26 December: every check passes on made-up data. No live reading has been taken.
+- **Raise it.** Take one reading for 16 November to 15 December and compare it with the reading of 25 December ([record](evidence/2026-12-25-value-proposition.md)). It reads the store and changes nothing.
+- **Stop when.** Two readings of the same finished window agree with Shopify's own report.
+
 ## The loop
 
 1. Say which part moves the [North Star](NORTH_STAR.md) and take its current reading.
