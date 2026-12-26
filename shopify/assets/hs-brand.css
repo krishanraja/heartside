@@ -134,7 +134,7 @@ header-component.header, cart-items-component, #cart-drawer .theme-drawer__dialo
 .theme-drawer__dialog :where(button, input, select, textarea),
 .hs-more-peek, .hs-more-open, .hs2-next { letter-spacing: var(--hs-sans-tight); }
 /* Brygada 1918 on a button, a price, or any line under 20px: no spacing at all */
-:is(.hs-btn, .hsj-btn, .hs2-btn, .hs3-btn, .hs-answer__btn, .hsl__btn, .hs-journey__go, .hs-menu__start, .hs-more__go, .hs-help__primary, .hs-photo-choice__use, .hs2-next__go):is(a, button, input, span),
+:is(.hs-btn, .hsj-btn, .hs2-btn, .hs3-btn, .hs-answer__btn, .hsl__btn, .hsb__btn, .hs-journey__go, .hs-menu__start, .hs-more__go, .hs-help__primary, .hs-photo-choice__use, .hs2-next__go):is(a, button, input, span),
 .hs-more__row button, .hs2-artist [data-hs2-artist-add],
 p:is(.hs-answer__price, .hsl__price, .hsl__dockline, .hsl__name, .hsj-price), .hs2-product__price,
 .hsj :is(.hsj-gift__price, .hsj-letter p), .hs-wait__fact-text, .hsr .hsr__head-quote,
@@ -142,7 +142,7 @@ p:is(.hs-answer__price, .hsl__price, .hsl__dockline, .hsl__name, .hsj-price), .h
 cart-items-component .cart-items__title { letter-spacing: 0; }
 /* and a filled button is bold, as every line on the two brand pictures is: at 600 its thin strokes went faint in cream on
    burgundy */
-:is(.hs-btn, .hsj-btn, .hs2-btn, .hs3-btn, .hs-answer__btn, .hsl__btn, .hs-journey__go, .hs-menu__start, .hs-more__go, .hs-help__primary, .hs-photo-choice__use, .hs2-next__go):is(a, button, input, span),
+:is(.hs-btn, .hsj-btn, .hs2-btn, .hs3-btn, .hs-answer__btn, .hsl__btn, .hsb__btn, .hs-journey__go, .hs-menu__start, .hs-more__go, .hs-help__primary, .hs-photo-choice__use, .hs2-next__go):is(a, button, input, span),
 .hsj .hsj-btn, .hs-more .hs-more__row button, #buy .tee-btn.tee-btn--atc { font-weight: 700; }
 
 /* ----------------------------------------------------------------- focus */
