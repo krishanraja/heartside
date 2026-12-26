@@ -101,8 +101,8 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Good.** 26 December: the review draft asks "yes, no or nearly", offers nothing in return and quotes a buyer only with their words "you can quote me" ([draft](../content/emails/review.md)).
 - **Bad.** None recorded yet: no email has been sent. The failure to watch for is a cheerful friend email reaching a buyer whose gift arrived wrong.
 - **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/email-drafts.test.mjs`. It fails if a draft is not marked off, holds a working link or address, or makes a claim the shop cannot keep. It cannot see Shopify's own email settings.
-- **Judge.** Krish reads each one on a phone, as someone who has just left a cart or opened a parcel.
-- **Last result.** 26 December: 5 of 5 checks passed on the three drafts. Nobody but the session that wrote them has read them.
+- **Judge.** Krish, who approved the words on 26 December, then reads each test email on a phone, as someone who has just left a cart or opened a parcel.
+- **Last result.** 26 December: 5 of 5 checks passed on the three drafts, and Krish approved the words.
 - **Raise it.** After the pause and with Krish's yes, set up the cart email first and send it to a test address ([steps](../content/emails/README.md)).
 - **Stop when.** One real person has received each email once, with every slot filled, and could stop them.
 

@@ -1,6 +1,6 @@
 # Three emails, drafted and switched off
 
-These are words waiting for Krish's yes. They are text files: no email tool reads this folder, no recipient is chosen, and nothing here can send. `tools/preview/email-drafts.test.mjs` fails if a draft is marked as anything but off, or loses a rule below.
+Krish approved these words on 26 December 2026. That is a yes to the words only, not to sending. They are text files: no email tool reads this folder, no recipient is chosen, and nothing here can send. `tools/preview/email-drafts.test.mjs` fails if a draft is marked as anything but off, or loses a rule below.
 
 | Draft | Who would get it | When | What it asks |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ A slot such as `[[checkout_link]]` is a gap, on purpose. Shopify's email editor 
 
 ## Before any of them is switched on
 
-1. The site is open again, and Krish has said yes to these words and to that email.
+1. The site is open again, and Krish has said yes to switching on that email. If its words have changed since 26 December, he has read them again.
 2. Read Shopify's own abandoned checkout email first. If it is on, this one replaces it, so nobody gets two.
 3. Send it only to people who may be emailed. The review and referral emails count as marketing, so they go only to buyers who agreed to marketing email.
 4. Someone is named to read the replies.
