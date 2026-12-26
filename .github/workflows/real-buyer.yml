@@ -7,7 +7,7 @@
 # taps and a repaint; a photo of two dogs; a 4 MB camera original on slow data; a typed breed and a reload mid-paint.
 #
 # A buyer who does not reach checkout opens one GitHub issue labelled real-buyer, or comments on the open one when
-# the findings change. The screenshots and each buyer's record are a run artifact for seven days. This repository
+# the findings change. The screenshots and each buyer's record are a run artifact for thirty days. This repository
 # is public: the photos are the repo's own dogs and copies made from them, and the personas are invented.
 # docs/RUNBOOK-cart.md says what a failure means.
 
@@ -74,7 +74,7 @@ jobs:
             tools/preview/out/real-buyer/**/run.json
             tools/preview/out/real-buyer/*.log
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 30
 
       - name: Tell Krish
         if: steps.run.outputs.code == '1'
@@ -94,7 +94,7 @@ jobs:
             cat findings.txt
             echo '```'
             echo ""
-            echo "The screenshots and each buyer's record are in the run's artifact (seven days). docs/RUNBOOK-cart.md says where to look."
+            echo "The screenshots and each buyer's record are in the run's artifact (thirty days). docs/RUNBOOK-cart.md says where to look."
             echo ""
             echo "Run: $RUN_URL"
             echo ""

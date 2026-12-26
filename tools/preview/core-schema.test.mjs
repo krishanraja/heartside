@@ -1,4 +1,4 @@
-import {test} from 'node:test';
+import {test,mock} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Liquid} from 'liquidjs';
@@ -32,9 +32,11 @@ test('product offers use actual variant prices, preserve the framed/unframed fam
 });
 
 test('the home graph answers the common questions from the live policies, and the Answers library lists every article',async()=>{
- const graph=await render({kind:'home',all_products:catalog});
- const faq=graph.find(x=>x['@type']==='FAQPage');
+ // the Christmas answer, on the last second of its last order day in the East and one second later
+ const at=async(when)=>{mock.timers.enable({apis:['Date'],now:Date.parse(when)});try{return (await render({kind:'home',all_products:catalog})).find(x=>x['@type']==='FAQPage');}finally{mock.timers.reset();}};
+ const faq=await at('2026-12-05T04:59:59Z'),after=await at('2026-12-05T05:00:00Z');
  const text=JSON.stringify(faq);
+ assert.equal(after.mainEntity.length,faq.mainEntity.length-1);assert.doesNotMatch(JSON.stringify(after),/December|Christmas/);
  for(const fact of ['$45','$129','$59','$119','December 4','30 days','free digital card']) assert.ok(text.includes(fact),fact);
  assert.doesNotMatch(text,/ornament/i);
  const html=await engine.parseAndRender(source,{kind:'answers',blog:{url:'/blogs/answers',articles:[{title:'A?',url:'/blogs/answers/a'},{title:'B?',url:'/blogs/answers/b'}]}});
