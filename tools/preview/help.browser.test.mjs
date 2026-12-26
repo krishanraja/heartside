@@ -22,9 +22,12 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(async () => { await browser?.close(); });
 
-async function open(viewport, extra, onPost) {
+// the Christmas chip is there only until the last order day ends (5 Dec 2026 05:00 UTC), so the clock is pinned
+const BEFORE = '2026-11-26T15:00:00Z', AFTER = '2026-12-05T05:00:00Z';
+async function open(viewport, extra, onPost, now = BEFORE) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: viewport.width < 600, hasTouch: viewport.width < 600 });
   const p = await ctx.newPage();
+  await p.clock.setFixedTime(new Date(now));
   const calls = [];
   await p.route(HOOK, async r => {
     const body = JSON.parse(r.request().postData() || '{}');
@@ -65,6 +68,19 @@ test('a chip answers at once, with no call to the workflow', async () => {
   assert.match(await p.textContent('.hs-help__log'), /order by December 4/i);
   assert.equal(calls.length, 0);
   assert.ok(await p.locator('.hs-help__chip[data-k="person"]').count(), 'a person stays one tap away');
+  await ctx.close();
+});
+
+test('once the last order day has passed, the Christmas promise and its chip are gone, a sent chip included', async () => {
+  const { ctx, p } = await open({ width: 390, height: 844 }, undefined, undefined, AFTER);
+  await p.click('.hs-help__launch');
+  const keys = () => p.locator('.hs-help__chip').evaluateAll(n => n.map(x => x.dataset.k));
+  assert.deepEqual(await keys(), ['how', 'prices', 'order', 'returns', 'person']);
+  await p.fill('#hs-help-input', 'Do you ship to Canada?');
+  await p.keyboard.press('Enter');
+  await p.waitForSelector('.hs-help__msg--buddy:has-text("US addresses only")');
+  assert.deepEqual(await keys(), ['ship', 'person'], 'the workflow still offers it');
+  assert.doesNotMatch(await p.innerText('body'), /December 4|Christmas/);
   await ctx.close();
 });
 

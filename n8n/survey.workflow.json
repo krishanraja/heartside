@@ -1,0 +1,310 @@
+{
+  "name": "Heartside: thank-you survey counter",
+  "active": false,
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "",
+        "authentication": "jwtAuth",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      }
+    },
+    {
+      "id": "accept",
+      "name": "Accept",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function accept(request, now) {\n  const body = request?.body;\n  const answers = ['instagram', 'tiktok', 'facebook', 'friend', 'search', 'other'];\n  const ok = body && typeof body === 'object' && !Array.isArray(body)\n    && Object.keys(body).length === 1 && answers.includes(body.answer);\n  if (!ok) return { httpStatus: 400 };\n  const day = new Date(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(now) + 'T00:00:00Z');\n  day.setUTCDate(day.getUTCDate() - (day.getUTCDay() + 6) % 7);\n  return { httpStatus: 0, week_start: day.toISOString().slice(0, 10), answer: body.answer };\n}\nreturn [{ json: accept($input.first().json, new Date()) }];"
+      }
+    },
+    {
+      "id": "on-the-list",
+      "name": "On the list",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ok",
+              "leftValue": "={{ $json.httpStatus === 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "count-so-far",
+      "name": "Count so far",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "week_start",
+              "condition": "eq",
+              "keyValue": "={{ $('Accept').first().json.week_start }}"
+            },
+            {
+              "keyName": "answer",
+              "condition": "eq",
+              "keyValue": "={{ $('Accept').first().json.answer }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "add-one",
+      "name": "Add one",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function addOne(accepted, rows) {\n  const before = rows.map((row) => row.count).filter((n) => Number.isInteger(n) && n > 0);\n  return { week_start: accepted.week_start, answer: accepted.answer, count: Math.max(0, ...before) + 1 };\n}\nreturn [{ json: addOne($('Accept').first().json, $input.all().map((item) => item.json)) }];"
+      }
+    },
+    {
+      "id": "keep-the-count",
+      "name": "Keep the count",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "week_start",
+              "condition": "eq",
+              "keyValue": "={{ $('Accept').first().json.week_start }}"
+            },
+            {
+              "keyName": "answer",
+              "condition": "eq",
+              "keyValue": "={{ $('Accept').first().json.answer }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "week_start": "={{ $json.week_start }}",
+            "answer": "={{ $json.answer }}",
+            "count": "={{ $json.count }}"
+          },
+          "schema": [
+            {
+              "id": "week_start",
+              "displayName": "week_start",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "answer",
+              "displayName": "answer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "count",
+              "displayName": "count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "counted",
+      "name": "Counted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 204
+        }
+      }
+    },
+    {
+      "id": "refused",
+      "name": "Refused",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Accept",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accept": {
+      "main": [
+        [
+          {
+            "node": "On the list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On the list": {
+      "main": [
+        [
+          {
+            "node": "Count so far",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count so far": {
+      "main": [
+        [
+          {
+            "node": "Add one",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add one": {
+      "main": [
+        [
+          {
+            "node": "Keep the count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the count": {
+      "main": [
+        [
+          {
+            "node": "Counted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 30,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}
