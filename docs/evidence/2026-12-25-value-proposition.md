@@ -10,9 +10,11 @@ The laid-out version, with the two first screens side by side, is a private page
 
 ## The call
 
-Sell what the dog says, and let the painting and the gift carry it. That is a direction with thin evidence, and the test for it is not ready to run: the strategist's gate grades it C, because nobody outside has yet acted or paid.
+Sell what the dog says, and let the painting and the gift carry it. That is a direction with thin evidence. On 25 December the strategist's gate graded its test C, not ready to run, because nobody outside was known to have acted or paid.
 
 **First, one fact only Krish has:** did any of the nine people quoted on the homepage pay for their gift? If at least one did, unprompted, the grade can rise and the test below can be prepared for reopening day. If none did, something smaller comes first: ten dog owners he knows read a line in their own dog's voice, and he counts who asks for theirs.
+
+**Answered on 26 December.** Krish: yes, at least one of the nine paid. How many, how much and whether they bought unprompted is not on record, and it was not through this store. The test's grade is now B, 12 of 18: fit to run once Krish approves the screen, the shop reopens and the reopening list below is closed. A working preview of the screen is a private page of Krish's: https://claude.ai/artifact/5cAobeMifrWnhmHwNSwyKH. It uses the store's own 16 lines for place and feel (`LINES` in `shopify/assets/hs-journey.js`), its styles, its picture and today's prices. Nothing is built into the theme.
 
 **Then the test:** a one-week split on reopening. Half of the visitors read a line in their dog's voice after three taps, before any photo is asked for, and half get today's homepage. Prices, gifts and every other idea stay frozen until it reads.
 
@@ -70,9 +72,9 @@ Each figure was read from the public page named. This session did not open the p
 - **A caution on AI-written words.** A University of Kent study (February 2026, about 4,000 UK participants) found that AI-written personal messages made senders seem less caring, even when they were open about it. About half of US adults say they would like a painting less on learning AI made it, and the young mind most (Pew, June 2025). The answer is to make the buyer's own answers and in-jokes the content, and to say plainly how it is made.
 - **Gifts for someone whose dog has died: not recommended.** This repository's rule is that grief is never used to sell. That market sells at about $10 to $35, one retailer says most buyers are the owners themselves, and AI-made memorial content draws the sharpest complaints on record.
 
-## The test (strategist gate: grade C, 10 of 18, not fit to run yet)
+## The test (strategist gate: grade B, 12 of 18, since 26 December)
 
-The card is `state/mvps/heartside/words-before-photo.json` in `krishanraja/strategist`. It is well formed, and its grade is C. Its weakest axis is shown pull, 0 of 3: "find one person who acted or paid without being pushed." It needs an A or a B before it can run.
+The card is `state/mvps/heartside/words-before-photo.json` in `krishanraja/strategist`. It was graded C, 10 of 18, on 25 December, and B, 12 of 18, on 26 December after Krish's answer. Its weakest axis is still shown pull, 1 of 3: "find one person who acted or paid without being pushed."
 
 - **Bet:** at least 5 add-to-carts and the store's first order from a customer, from 250 US social visitors on the words-first arm, against 1 add-to-cart from 543 on the photo-first store.
 - **Buyer:** one half of a couple with a dog, on a phone, buying for a partner who loves that dog, with a dated occasion close.
