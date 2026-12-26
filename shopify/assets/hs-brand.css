@@ -178,7 +178,7 @@ cart-items-component :is(a, button, summary, input, select, textarea, [tabindex]
 }
 /* The strip as the Christmas offer (Krish, 3 Nov: one offer, not two): two short centred lines, still. Since
    25 Dec 2026 it is the brand burgundy with cream type (7.1:1), where it was the logo heart's pink with ink. */
-.hs2 .hs2-memo.hs-strip.hs-strip--offer { background: var(--hs-stamp); color: var(--hs-on-stamp); font-family: var(--hs-sans); text-transform: none; letter-spacing: 0; --hs-focus: var(--hs-cream); }
+.hs2 .hs2-memo.hs-strip.hs-strip--offer { background: var(--hs-stamp); color: var(--hs-on-stamp); font-family: var(--hs-sans); text-transform: none; letter-spacing: var(--hs-sans-tight); --hs-focus: var(--hs-cream); }
 .hs2 .hs2-memo.hs-strip--offer .hs2-memo__viewport { padding: 7px 16px 8px; line-height: 1.25; text-align: center; }
 .hs2 .hs2-memo.hs-strip--offer p { margin: 0; }
 .hs2 .hs2-memo.hs-strip--offer .hs2-memo__top { font-size: 13px; font-weight: 500; }
@@ -358,7 +358,7 @@ html:has(#cart-drawer .theme-drawer__dialog[open]) body {
 #cart-drawer .theme-drawer__title { font-size: 26px; line-height: 1.1; }
 @media (min-width: 900px) { .cart-page .cart-title :is(h1, h2) { font-size: 44px; } }
 /* the count beside the title ("(1)") is a count, not part of the name: Karla, a size down */
-.cart-page .cart-title :is(h1, h2) > *, #cart-drawer .theme-drawer__title > * { font-family: var(--hs-sans); font-size: 0.6em; font-weight: 500; letter-spacing: 0; color: var(--hs-muted); vertical-align: 0.12em; }
+.cart-page .cart-title :is(h1, h2) > *, #cart-drawer .theme-drawer__title > * { font-family: var(--hs-sans); font-size: 0.6em; font-weight: 500; letter-spacing: var(--hs-sans-tight); color: var(--hs-muted); vertical-align: 0.12em; }
 :is(cart-items-component, #cart-drawer) :is(.cart-primary-typography, .cart-secondary-typography) { font-family: var(--hs-sans); }
 /* the empty cart's lines only: the #cart-drawer inside :is() outranks every rule for the small lines in a
    cart row (One per design, the redo offer, the Artist's touch), which kept turning them 16px */

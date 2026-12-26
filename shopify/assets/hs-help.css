@@ -31,7 +31,7 @@ html.hs-help-off .hs-help { display: none; }
 .hs-help__face--head img { width: 40px; height: 40px; }
 .hs-help__titles { flex: 1; min-width: 0; }
 .hs-help__title { margin: 0; font: 700 19px/1.15 var(--hs-serif); letter-spacing: -0.01em; color: var(--hs-ink); }
-.hs-help__sub { margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: var(--hs-muted); }
+.hs-help__sub { margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: var(--hs-muted); text-wrap: balance; }
 .hs-help__close { appearance: none; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--hs-ink); cursor: pointer; }
 .hs-help__close svg { width: 22px; height: 22px; }
 .hs-help__close:hover { background: rgba(var(--hs-ink-rgb) / 0.06); }
