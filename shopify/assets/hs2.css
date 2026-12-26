@@ -1506,7 +1506,7 @@ html.hs2-has-next #buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) 
 .hs-journey__line { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
 /* the same label as the fields under it (Color, Photo, Text) */
 .hs-art-choices label { font-size: 15px; font-weight: 700; }
-.hs-art-choices select { font-weight: 400; }
+.hs-art-choices select { margin-top: 6px; font-weight: 400; }
 .hs-art-choices select, #buy .tee-form-wrapper input:not([type="radio"]):not([type="checkbox"]), #buy .tee-form-wrapper select, #buy .tee-form-wrapper textarea { font-size: 16px; }
 
 /* journey mode (hs-journey-choose.css has the rest): the store header steps aside before it can paint (5 Nov) */
