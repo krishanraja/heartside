@@ -43,8 +43,8 @@ test('gift-page fields are 16 px and the gift page follows the face rule', () =>
 
 test('the two families have one home, and no shop page names a face the font rule is retiring', () => {
   const brand = read('assets/hs-brand.css');
-  assert.match(brand, /--hs-serif: "HS Brygada", Georgia, serif;/);
-  assert.match(brand, /--hs-sans: "HS Karla", system-ui, -apple-system, "Segoe UI", sans-serif;/);
+  assert.match(brand, /--hs-serif: "HS Brygada", "HS Fit Georgia", "HS Fit Noto Serif", "HS Fit Times", Georgia, serif;/);
+  assert.match(brand, /--hs-sans: "HS Karla", "HS Fit Arial", "HS Fit Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;/);
   for (const f of ['assets/hs2.css', 'assets/hs3.css', 'assets/hs-journey.css']) {
     assert.match(read(f), /--serif: var\(--hs-serif, Georgia, serif\);/, f + ' points its serif at the brand token');
     assert.match(read(f), /--sans: var\(--hs-sans, system-ui, sans-serif\);/, f + ' points its sans at the brand token');
@@ -91,4 +91,39 @@ test('a variant picture is a thumbnail only while its variant is chosen, and the
   const js = read('assets/hs2.js');
   assert.match(js, /querySelectorAll\('\[data-hs2-vmedia\]'\)\.forEach\(function \(b\) \{ b\.hidden = b !== th; \}\)/);
   assert.match(js, /shown\[ti\]\.getAttribute\('data-hs2-thumb'\) === onShow\.getAttribute\('src'\)\) pick = shown\[ti\]/);
+});
+
+// 26 Dec 2026, the independent review of the new look: what it found wrong, held where a rule can hold it.
+test('one buying colour: every button that moves the gift on is the burgundy, and a second choice is an outline', () => {
+  const css = (f) => read('assets/' + f).replace(/\/\*[\s\S]*?\*\//g, '');
+  const rule = (f, sel) => { const s = css(f); const i = s.indexOf('\n' + sel + ' {'); assert.ok(i > -1, f + ' has ' + sel); return s.slice(i, s.indexOf('}', i)); };
+  assert.match(css('hs-brand.css'), /--hs-buy: var\(--hs-stamp\);/);
+  for (const [f, sel] of [['hs-brand.css', '.hs-btn'], ['hs-brand.css', '.hs-menu__start'], ['hs-journey.css', '.hsj-btn'], ['hs2.css', '.hs2-btn'], ['hs2.css', '#buy .tee-btn.tee-btn--atc'], ['hs2.css', '.hs-journey .hs-journey__go, .hs-journey .hs-journey__go:visited'], ['hs3.css', '.hs3-btn'], ['hs-cart-more.css', '.hs-more__go'], ['hs-cart-more.css', '.hs-more__pay']]) {
+    assert.match(rule(f, sel), /background: var\(--hs-buy/, sel);
+  }
+  assert.match(css('hs-brand.css'), /\[name="checkout"\]\) \{[^}]*background: var\(--hs-buy\)/, 'Check out');
+  for (const [f, sel] of [['hs2.css', '#buy .tee-photo-action .tee-btn'], ['hs2.css', '#buy .tee-btn.tee-btn--upload'], ['hs-cart-more.css', '.hs-more__no']]) {
+    assert.match(rule(f, sel), /border: 1\.5px solid (var\(--ink\)|#121010)/, sel); assert.doesNotMatch(rule(f, sel), /--hs-buy/, sel);
+  }
+});
+
+test('focus rings are ink (cream on the dark surfaces): the old rose ring is nowhere', () => {
+  for (const f of readdirSync(new URL('../../shopify/assets/', import.meta.url)).filter((n) => /\.css$/.test(n))) {
+    assert.doesNotMatch(read('assets/' + f), /outline:[^;}]*(--rose|#e49cb4|#9e1a45)/i, f);
+  }
+});
+
+test('Karla keeps its one letter spacing, in controls too, and both faces have resized stand-ins while they load', () => {
+  const brand = read('assets/hs-brand.css');
+  assert.match(brand, /--hs-sans-tight: -0\.015em;/);
+  assert.match(brand, /:where\(button, input, select, textarea\)[^{]*\{ letter-spacing: var\(--hs-sans-tight\); \}/);
+  for (const family of ['HS Fit Georgia', 'HS Fit Noto Serif', 'HS Fit Times', 'HS Fit Arial', 'HS Fit Roboto']) {
+    const faces = [...brand.matchAll(new RegExp('@font-face \\{ font-family: "' + family + '";[^}]*\\}', 'g'))].map((m) => m[0]);
+    assert.equal(faces.length, 2, family + ' has a text and a bold cut');
+    for (const face of faces) { assert.match(face, /src: local\(/); assert.doesNotMatch(face, /url\(/, 'nothing is fetched for it'); assert.match(face, /size-adjust: [\d.]+%; ascent-override: [\d.]+%; descent-override: [\d.]+%; line-gap-override: 0%/); }
+  }
+});
+
+test("hiding Teeinblue's quantity box never hides Add to cart when both sit in one box", () => {
+  assert.match(read('assets/hs2.css'), /\.tee-form-action:has\(\.tee-quantity\):not\(:has\(\.tee-btn--atc\)\) \{ display: none !important; \}/);
 });

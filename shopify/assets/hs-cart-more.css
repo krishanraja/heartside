@@ -7,7 +7,7 @@
   border: 0; background: none; color: #8A4A2B; font: 600 14px/20px var(--hs-sans, system-ui, sans-serif); text-align: start; text-wrap: balance;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer;
 }
-.hs-more-open:focus-visible { outline: 2px solid #121010; outline-offset: 2px; border-radius: 4px; }
+.hs-more-open:focus-visible { outline: 3px solid #121010; outline-offset: 2px; border-radius: 4px; }
 .hs-more-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* The drawer: from the left edge, over the page, its width fixed per breakpoint. The panel bleeds 24px past
@@ -61,7 +61,7 @@
    behind is inert, so nothing there can change it */
 .hs-more__note { margin: 0; font-size: 13px; line-height: 17px; color: #5A4A44; }
 .hs-more__note:empty { display: none; }
-.hs-more__go { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: #9E1A45; color: #FAF3EB; font: 600 16px/1.2 var(--hs-serif, Georgia, serif); cursor: pointer; }
+.hs-more__go { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--hs-buy, #9E1A45); color: var(--hs-on-buy, #FAF3EB); font: 600 16px/1.2 var(--hs-serif, Georgia, serif); cursor: pointer; }
 .hs-more__go[disabled] { background: #CFC4BB; cursor: default; }
 
 /* two gifts: side by side, their rows lined up (Krish, 6 Nov: "offer both options"). The picture takes what height
@@ -85,7 +85,7 @@
 .hs-more__row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 8px; }
 .hs-more__row button { box-sizing: border-box; min-height: 48px; border-radius: 6px; font: 600 16px/1.2 var(--hs-serif, Georgia, serif); cursor: pointer; }
 .hs-more__no { border: 1.5px solid #121010; background: #FFFDF9; color: #121010; }
-.hs-more__pay { border: 0; background: #121010; color: #FBF6F1; }
+.hs-more__pay { border: 0; background: var(--hs-buy, #9E1A45); color: var(--hs-on-buy, #FAF3EB); }
 .hs-more__pay[disabled] { background: #CFC4BB; color: #121010; cursor: default; }
 
 /* The tab: the drawer's edge, on the left of the screen whenever it is closed, to bring it back (Krish, 6 Nov:
@@ -98,7 +98,7 @@
 .hs-more-peek[hidden] { display: none; }
 .hs-more-peek__say { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 .hs-more-peek__ico { flex: none; }
-.hs-more-peek:focus-visible { outline: 2px solid #121010; outline-offset: 2px; }
+.hs-more-peek:focus-visible { outline: 3px solid #121010; outline-offset: 2px; }
 .hs-more-peek.is-on { animation: hs-more-peek-in 320ms cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes hs-more-peek-in { from { transform: translate(-100%, -50%); } to { transform: translateY(-50%); } }
 @media (prefers-reduced-motion: reduce) { .hs-more-peek.is-on { animation: none; } }

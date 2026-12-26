@@ -16,7 +16,9 @@
 }
 .hs3 *, .hs3 *::before, .hs3 *::after { box-sizing: border-box; }
 .hs3 [hidden] { display: none !important; }
-.hs3 button { font-family: inherit; color: inherit; }
+/* one class only, so a button's own face and colour win: the main button is in the display face, and Back on the
+   dark share screen is cream */
+.hs3 :where(button) { font-family: inherit; color: inherit; }
 /* headings break into even lines and sentences never end on one lonely word (28 Oct); a name in a
    heading stays whole, hyphen and all (hs3.js wraps it in .hs3-nm) */
 .hs3 h1, .hs3 h2 { font-family: var(--serif); color: var(--ink); text-transform: none; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
@@ -29,7 +31,9 @@
 .hs3__frame { max-width: 480px; margin: 0 auto; min-height: calc(100svh - var(--hs2-clear, 98px) - 12px); display: flex; flex-direction: column; padding: 0 0 16px; scroll-margin-top: calc(var(--hs2-clear, 98px) + 12px); }
 .hs3--app .hs3__frame { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
 
-.hs3-eyebrow, .hs3-label { font-family: var(--mono); font-size: 13px; color: var(--chestnut); }
+/* the line under the headline, as on the home page: burgundy, in the display face */
+.hs3-subline { margin: -4px 0 0; font-family: var(--serif); font-size: clamp(20px, 5.6vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; color: var(--stamp); }
+.hs3-label { font-family: var(--mono); font-size: 13px; color: var(--chestnut); }
 .hs3-label { font-size: 11px; letter-spacing: 0.09em; }
 .hs3-small { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 0; }
 .hs3-center { text-align: center; }
@@ -38,7 +42,7 @@
 .hs3-privacy { font-size: 12px; line-height: 1.45; color: var(--muted); margin: 4px 0 0; }
 
 /* buttons, chips */
-.hs3-btn { appearance: none; border: 0; border-radius: 6px; background: var(--ink); color: var(--cream) !important; font-family: var(--serif); font-size: 18px; font-weight: 600; min-height: 54px; padding: 0 20px; cursor: pointer; width: 100%; }
+.hs3-btn { appearance: none; border: 0; border-radius: 6px; background: var(--hs-buy, #9E1A45); color: var(--hs-on-buy, #FAF3EB) !important; font-family: var(--serif); font-size: 18px; font-weight: 600; min-height: 54px; padding: 0 20px; cursor: pointer; width: 100%; }
 .hs3-btn:disabled { background: #CFC4BB; cursor: default; }
 .hs3-btn--small { width: auto; min-height: 48px; font-size: 16px; flex: none; }
 .hs3-ghost { appearance: none; border: 1.5px solid var(--ink); border-radius: 6px; background: transparent; font-size: 15px; font-weight: 600; min-height: 48px; padding: 0 14px; cursor: pointer; width: 100%; }

@@ -21,6 +21,8 @@
 .hsj p { margin: 0; text-wrap: pretty; }
 .hsj h1, .hsj h2, .hsj h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
 .hsj :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* the question takes focus as each step arrives, so a screen reader starts there; it is not a control, so no ring */
+.hsj :is(h1, h2)[tabindex="-1"]:focus-visible { outline: none; }
 .hsj-ico { display: block; width: 24px; height: 24px; flex: none; }
 html.hsj-routed .hsj-hook { display: none; }
 /* the steps run like an app: no store header or footer */
@@ -53,7 +55,7 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 .hsj-body { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; min-height: 0; flex: 1; }
 .hsj-dock { padding: 16px var(--m) calc(16px + env(safe-area-inset-bottom)); }
 .hsj .hsj-btn, .hsj .hsj-btn span { font-family: var(--serif); }
-.hsj-btn { appearance: none; width: 100%; height: 56px; border: 0; border-radius: 6px; background: var(--ink); color: #fff !important; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; }
+.hsj-btn { appearance: none; width: 100%; height: 56px; border: 0; border-radius: 6px; background: var(--hs-buy, #9E1A45); color: var(--hs-on-buy, #FAF3EB) !important; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; }
 .hsj-btn .hsj-ico { width: 20px; height: 20px; }
 .hsj-btn:disabled { background: var(--disabled); color: var(--on-disabled) !important; cursor: default; }
 .hsj-text-btn { appearance: none; height: 40px; border: 0; background: none; border-radius: 8px; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -63,9 +65,11 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 /* ------------------------------------------------------------------ components */
 .hsj-field { position: relative; display: block; }
 .hsj-field__label { position: absolute; top: -9px; left: 12px; padding: 0 4px; background: var(--bg); font-size: 13px; line-height: 16px; font-weight: 600; color: var(--muted); }
-.hsj-field:focus-within .hsj-field__label { color: var(--accent); }
+.hsj-field:focus-within .hsj-field__label { color: var(--ink); }
 .hsj-input { width: 100%; height: 56px; border: 1.5px solid var(--outline-strong); border-radius: 6px; background: var(--surface); padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); }
-.hsj-input:focus { outline: none; border: 2px solid var(--accent); padding: 0 15.5px; }
+/* one ring, 3px of ink like every other, drawn on the field's own edge so its label stays set into the line
+   (on the gift page hs-brand.css's ring for a field used to be added outside a burgundy one) */
+.hsj-input:focus, .hs2.hs2 .hsj .hsj-input:focus { outline: none; border: 2px solid var(--ink); box-shadow: 0 0 0 1px var(--ink); padding: 0 15.5px; }
 .hsj-hint { font-size: 14px; line-height: 20px; color: var(--accent); }
 .hsj-hint:empty { display: none; }
 .hsj-rows { display: grid; gap: 8px; }
@@ -75,7 +79,9 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 .hsj-row.is-on .hsj-radio { border: 6px solid var(--accent); }
 .hsj-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .hsj-chip { appearance: none; height: 44px; border: 1.5px solid var(--outline-strong); border-radius: 8px; background: var(--surface); display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; font-size: 14px; font-weight: 500; cursor: pointer; }
-.hsj-chip.is-on { background: var(--accent-tint); border-color: var(--accent); padding-left: 10px; }
+.hsj-chip.is-on { background: var(--accent-tint); border-color: var(--accent); }
+/* only a chip that shows a tick gives up room for it; the two view chips have none, and sat off centre */
+.hsj-chip.is-on:has(.hsj-ico) { padding-left: 10px; }
 .hsj-chip .hsj-ico { width: 18px; height: 18px; color: var(--accent); }
 .hsj-search { height: 48px; }
 
@@ -112,11 +118,11 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 .hsj-note__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .hsj-note__ask { font-size: 13px; line-height: 18px; color: var(--muted); }
 .hsj-tones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
-.hsj-tone { appearance: none; height: 56px; border: 1.5px solid var(--outline); border-radius: 6px; background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 14px; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; }
+/* the four tones share the one burgundy: the icon and the word tell them apart, as on every other choice */
+.hsj-tone { --c: var(--accent); appearance: none; height: 56px; border: 1.5px solid var(--outline); border-radius: 6px; background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 14px; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; }
 .hsj-tone__ico { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
 .hsj-tone.is-on { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, #fff); box-shadow: inset 0 0 0 1px var(--c); }
 .hsj-tone.is-on .hsj-tone__ico { background: var(--c); color: #fff; }
-.hsj-tone--sentimental { --c: #C2416B; } .hsj-tone--warm { --c: #D9771F; } .hsj-tone--hilarious { --c: #6B45E0; } .hsj-tone--over_the_top { --c: #C0391B; }
 
 /* the look: six equal style cards */
 .hsj-styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -135,7 +141,9 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 .hsj-drop { position: relative; flex: 1; min-height: 168px; max-height: 280px; border: 2px dashed var(--outline-strong); border-radius: 6px; background: var(--surface); display: grid; place-items: center; align-content: center; gap: 8px; padding: 16px; text-align: center; cursor: pointer; }
 .hsj-drop:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
 .hsj-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.hsj-drop__img { width: 64px; height: 64px; border-radius: 8px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; overflow: hidden; }
+/* the camera stands by itself until a photo is in the box; only the photo gets a frame */
+.hsj-drop__img { width: 64px; height: 56px; color: var(--accent); display: grid; place-items: center; overflow: hidden; }
+.hsj-drop__img .hsj-ico { width: 52px; height: 52px; stroke-width: 1.4; }
 .hsj-drop__img img { width: 100%; height: 100%; object-fit: cover; }
 /* "Take or choose a photo" names the step's one job, so it is set as a heading */
 .hsj .hsj-drop__text { font-family: var(--serif); }
@@ -154,7 +162,7 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 .hsj-drop.has-photo .hsj-drop__img::before { content: ""; position: absolute; inset: -24px; background: var(--hsj-photo) center / cover no-repeat; filter: blur(18px) saturate(.9); opacity: .6; }
 .hsj-drop.has-photo .hsj-drop__img img { position: relative; object-fit: contain; }
 .hsj-drop.has-photo .hsj-drop__text, .hsj-drop.has-photo .hsj-drop__sub { display: none; }
-.hsj-btn.is-busy, .hsj-btn.is-busy:disabled { background: var(--ink); color: #fff !important; cursor: progress; }
+.hsj-btn.is-busy, .hsj-btn.is-busy:disabled { background: var(--hs-buy, #9E1A45); color: var(--hs-on-buy, #FAF3EB) !important; cursor: progress; }
 .hsj-btn__dots { display: inline-block; width: 16px; text-align: left; }
 .hsj-btn__dots::after { content: ""; animation: hsj-dots 1.2s steps(4) infinite; }
 .hsj-photo-note.is-good { color: #2E7D4F; font-weight: 600; }
@@ -199,7 +207,6 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
    where 15 would not fit the one line) */
 .hsj .hsj-price { font-family: var(--serif); }
 .hsj-hook .hsj-price { margin: 0 0 8px !important; font-size: clamp(13px, 4vw, 15px); line-height: 20px; font-weight: 700; letter-spacing: 0; color: var(--ink); text-align: center; white-space: nowrap; }
-.hsj .hsj-btn.hs-btn-heart { background: var(--hs-stamp, #9E1A45); color: var(--hs-on-stamp, #FAF3EB) !important; }
 /* the photo-to-gift slider: after the first screen on a phone, under the button on desktop */
 .hsj-hook .hss--flow { padding: 20px var(--m) 4px; border-top: 0; background: none; }
 .hsj-hook .hss--flow .hss-block { margin: 0; }
@@ -237,7 +244,7 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 .hsj-note__ask { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 359px) {
   .hsj-tone { gap: 8px; padding: 0 8px; font-size: 14px; line-height: 18px; }
-  .hsj-tone__ico { width: 30px; height: 30px; border-radius: 9px; }
+  .hsj-tone__ico { width: 30px; height: 30px; border-radius: 6px; }
   .hsj-tone__ico svg { width: 18px; height: 18px; }
   /* the tagline under the dog's name stays on one line beside the pause button on the smallest phone */
   .hsj-hook .hss--hero .hss-fig figcaption { gap: 6px; }
@@ -266,7 +273,7 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
   .hsj-drop { max-height: 240px; }
   .hsj-row, .hsj-chip, .hsj-tone, .hsj-style { transition: border-color .15s, background .15s; }
   .hsj-row:hover, .hsj-chip:hover, .hsj-tone:hover, .hsj-style:hover { border-color: var(--ink); }
-  .hsj-btn:hover:not(:disabled) { background: #2E2725; }
+  .hsj-btn:hover:not(:disabled) { background: var(--hs-buy-hover, #86153A); }
   /* the hook: the words, prices and button on the left with the photo-to-gift slider under them, the six sets on
      the right (Krish, 3 Nov) */
   .hsj-hook { max-width: 1160px; min-height: calc(100vh - 140px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: min-content; column-gap: 64px; align-content: center; padding: 40px 40px 48px; }
@@ -283,8 +290,10 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
   .hsj-hook .hsj-price { text-align: left; font-size: 18px; line-height: 24px; margin-bottom: 12px !important; }
   .hsj-hook .hss--flow { padding: 28px 0 0; }
   .hsj-hook .hss--flow .hss-flow.is-live .hss-flow__stage { height: clamp(200px, 30vh, 300px); margin: 0; }
-  .hsj-hook .hss--flow .hss-flow__ctl { margin: 4px 0 0; max-width: 300px; }
-  .hsj .hsj-btn.hs-btn-heart:hover { background: #86153A; }
+  /* the slider is as wide as the picture it moves (4 by 5, the stage's height above), and its end labels sit on its ends */
+  .hsj-hook .hss--flow .hss-flow__ctl { margin: 6px 0 0; max-width: max(200px, calc(clamp(200px, 30vh, 300px) * 0.8)); }
+  .hsj-hook .hss--flow .hss-flow__steps button { min-width: 0; padding: 0; }
+  .hsj .hsj-btn.hs-btn-heart:hover { background: var(--hs-buy-hover, #86153A) !important; }
   .hsj-style__art { aspect-ratio: 1 / 1; }
   .hsj-hook .hsj-small { text-align: left; }
 }
@@ -334,6 +343,9 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 /* the tone, before the painting: four example paintings of one dog, two by two */
 .hsj-styles--tones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hsj-styles--tones .hsj-style__art { aspect-ratio: 5 / 4; }
+/* no example painting yet, so no picture frame: the icon stands on the card itself */
+.hsj-styles--tones .hsj-style__art:has(> svg) { aspect-ratio: 8 / 5; background: none; }
+@media (min-width: 900px) { .hsj-styles--tones .hsj-style__art:has(> svg) { aspect-ratio: 2 / 1; } }
 .hsj-style__sub { font-size: 13px; line-height: 18px; color: var(--body); margin-top: -4px; }
 @media (max-height: 700px) { .hsj-styles--tones .hsj-style__art { aspect-ratio: 16 / 10; } .hsj-style__sub { display: none; } }
 /* the painting badge in the header on the gift page: the buyer's photo in a ring that turns while it paints */
@@ -377,7 +389,7 @@ html[data-hsj-vt="back"]::view-transition-new(hsj-content) { animation-name: hsj
 .hsj-chip--quiet { background: transparent; border-style: dashed; }
 
 /* a tone card without an example painting shows its icon, sized for the card (5 Nov review) */
-.hsj-styles--tones .hsj-style__art > svg { width: 40px; height: 40px; color: #9E1A45; }
+.hsj-styles--tones .hsj-style__art > svg { width: 52px; height: 52px; stroke-width: 1.4; color: #9E1A45; }
 
 /* one question before painting, as a sheet over the screen (hs-journey.js dogsSheet): more than one dog in the
    photo. The same sheet as the gift page's free repaint (hs-journey-choose.css), so nothing on the screen moves */

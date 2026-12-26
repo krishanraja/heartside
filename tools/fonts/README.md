@@ -14,6 +14,8 @@ The look comes from the two brand pictures Krish approved, the social card and t
 
 Brygada 1918 and Karla are both under the SIL Open Font License 1.1: `OFL-Brygada1918.txt` and `OFL-Karla.txt` beside this file. The three files are the packages' own Latin subsets, copied unchanged; `tools/build_shopify_assets.py` does not build them, because their source TTFs are not in this folder. Brygada 1918 has no star glyph, so the shop's stars keep their own symbol fonts.
 
+While they load, a page is drawn in a face the phone or computer already has, resized to take the same room, so nothing moves when ours arrives. These are the "HS Fit" families at the top of `shopify/assets/hs-brand.css`: Georgia, Noto Serif (Android) or Times for Brygada 1918, and Arial or Roboto for Karla, each in a text and a bold cut. Nothing is downloaded for them. `size-adjust` is our face's width over the stand-in's. The bold cuts of Times and both cuts of Arial were measured on the shop's own lines (their metric twins, Liberation Serif and Sans, are free); Georgia, Noto Serif and Roboto are scaled from those by the published widths in `@capsizecss/metrics`, and have not been checked on a device. The ascent and descent are our own, divided by the same number. Change them only if a font file above changes.
+
 Courier Prime stays for paperwork (`hs-courierprime-400.woff2`, `hs-courierprime-700.woff2`).
 
 `hs-fraunces.woff2`, `hs-fraunces-italic.woff2` and `hs-dmsans.woff2` stay in `shopify/assets/` for one page only: the free card (`sections/hs-card.liquid`, `assets/hs-card.css`), which PDF.co prints. No other page declares or uses them.

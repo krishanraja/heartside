@@ -6,13 +6,14 @@
 .hsr [hidden] { display: none !important; }
 .hsr :focus-visible { outline: 3px solid var(--hs-ink); outline-offset: 2px; }
 .hsr__wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 900px) { .hsr__wrap { max-width: 1160px; padding: 0 40px; } }
 .hsr__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 /* phones: swipe moves the cards, so only Pause stays beside the heading */
 @media (max-width: 599px) { .hsr__head { align-items: flex-start; } .hsr [data-hsr-prev], .hsr [data-hsr-next] { display: none; } }
 .hsr__title { font: 700 clamp(26px, 4vw, 34px)/1.15 var(--hs-serif); letter-spacing: -0.01em; }
-.hsr__lead { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--hs-muted); }
+.hsr__lead { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--hs-muted); text-wrap: balance; }
 .hsr__ctl { flex: none; display: flex; gap: 8px; }
-.hsr__btn { appearance: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--hs-line); border-radius: 50%; background: var(--hs-paper); color: var(--hs-ink); cursor: pointer; }
+.hsr__btn { appearance: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--hs-line); border-radius: var(--hs-radius-control); background: var(--hs-paper); color: var(--hs-ink); cursor: pointer; }
 .hsr__btn svg { width: 18px; height: 18px; }
 .hsr__btn:hover { border-color: var(--hs-ink); }
 .hsr__play { display: none; }
@@ -26,7 +27,8 @@
 /* phones: one card in the middle, its neighbours peeking evenly on both sides */
 @media (max-width: 719px) { .hsr .hsr__track { grid-auto-columns: 88%; padding-inline: 6%; margin-inline: -16px; scroll-padding-inline: 6%; } .hsr__card { scroll-snap-align: center; } }
 .hsr__track::-webkit-scrollbar { display: none; }
-@media (min-width: 720px) { .hsr .hsr__track { grid-auto-columns: calc((100% - 28px) / 3); } }
+/* the 4px the track gives its shadows is scrolled past, so the first card starts under the heading */
+@media (min-width: 720px) { .hsr .hsr__track { grid-auto-columns: calc((100% - 28px) / 3); scroll-padding-inline: 4px; } }
 .hsr__card { scroll-snap-align: start; display: flex; }
 .hsr .hsr__fig { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; width: 100%; padding: 22px 20px 18px; border-radius: var(--hs-radius-card); background: var(--hs-paper); box-shadow: var(--hs-shadow-bubble), 0 0 0 1px #efe6dd; }
 .hsr__quote { display: flex; flex-direction: column; gap: 10px; }

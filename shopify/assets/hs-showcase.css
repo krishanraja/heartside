@@ -16,13 +16,19 @@
 .hss :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 html.hsj-routed .hss, html.hsj-focus .hss { display: none; }
 .hss__wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+/* on a desktop the headline, this heading and the reviews start on one line down the page: the hero's own width and
+   gutter (hs-journey.css .hsj-hook) */
+@media (min-width: 900px) { .hss__wrap { max-width: 1160px; padding: 0 40px; } }
 .hss-eyebrow { font-size: 13px; line-height: 16px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
 /* headings and a dog's name are in the display face (hs-brand.css, the face rule); captions and tags are read, so Karla */
 .hss .hss-h, .hss .hss-h3, .hss--hero .hss-fig figcaption strong { font-family: var(--hs-serif, Georgia, serif); }
 .hss-h { font-size: clamp(30px, 7vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; margin-bottom: 8px; }
 .hss-lead { color: var(--body); max-width: 560px; margin-bottom: 40px; text-wrap: pretty; }
 .hss-block { margin-bottom: 20px; }
-.hss-h3 { font-size: 22px; line-height: 26px; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 8px; text-wrap: balance; }
+.hss-h3 { font-size: 22px; line-height: 26px; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+/* clear of the picture under it: said with two classes, because ".hss h3" above and ".hsj h3" in hs-journey.css
+   both set the margin to 0 and beat one */
+.hss .hss-h3 { margin: 0 0 10px; }
 .hss-small { font-size: 14px; line-height: 20px; color: var(--muted); margin-bottom: 16px; text-wrap: pretty; }
 
 /* one picture */
@@ -98,6 +104,8 @@ html.hsj-routed .hss, html.hsj-focus .hss { display: none; }
 @media (min-width: 720px) { .hss-strip > li { width: 168px; } .hss-strip__view { margin: 0; } .hss-strip { padding: 0 0 8px; } }
 .hss-strip .hss-fig img { aspect-ratio: 4 / 5; width: 100%; height: auto; flex: none; }
 .hss-strip .hss-fig figcaption { display: block; padding: 6px 8px 8px; font-size: 13px; line-height: 17px; min-height: 50px; text-wrap: balance; overflow-wrap: anywhere; }
+/* a wider card holds every label on one line, so no empty line is kept under it */
+@media (min-width: 720px) { .hss-strip .hss-fig figcaption { min-height: 0; } }
 .hss-strip .hss-fig figcaption strong { font-weight: 600; }
 .hss-strip .hss-fig figcaption span { display: none; }
 .hss-strip .hss-tag { font-size: 13px; padding: 1px 6px; }
@@ -110,7 +118,7 @@ html.hsj-routed .hss, html.hsj-focus .hss { display: none; }
 
 /* the strip's pause sits on its right end, over the row */
 [data-hss-strip] { position: relative; }
-.hss-ctl--strip { position: absolute; right: 0; top: 30px; margin: 0; z-index: 3; }
+.hss-ctl--strip { position: absolute; right: 0; top: 38px; margin: 0; z-index: 3; }
 
 /* photo to painting to gift, shorter (3 Nov): the stage and its slider side by side in one screen */
 .hss-flow.is-live .hss-flow__stage { height: clamp(220px, 34svh, 340px); width: auto; aspect-ratio: 4 / 5; max-width: 100%; margin: 0 auto; }
