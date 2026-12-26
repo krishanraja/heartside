@@ -95,6 +95,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Raise it.** After the pause and with Krish's yes, install the app that adds the painting to the order status page ([steps](review/COWORK-ORDER-PAINTING.md)). No result of that run is recorded. Then read the shipping emails of the next real order.
 - **Stop when.** One real order shows the buyer's dog in all five emails and on the status page.
 
+### The cart, review and friend emails
+
+- **Bar.** Each email reads as the dog, goes to a person once, and offers nothing the shop does not have. None is sent until Krish has said yes to it.
+- **Good.** 26 December: the review draft asks "yes, no or nearly", offers nothing in return and quotes a buyer only with their words "you can quote me" ([draft](../content/emails/review.md)).
+- **Bad.** None recorded yet: no email has been sent. The failure to watch for is a cheerful friend email reaching a buyer whose gift arrived wrong.
+- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/email-drafts.test.mjs`. It fails if a draft is not marked off, holds a working link or address, or makes a claim the shop cannot keep. It cannot see Shopify's own email settings.
+- **Judge.** Krish reads each one on a phone, as someone who has just left a cart or opened a parcel.
+- **Last result.** 26 December: 5 of 5 checks passed on the three drafts. Nobody but the session that wrote them has read them.
+- **Raise it.** After the pause and with Krish's yes, set up the cart email first and send it to a test address ([steps](../content/emails/README.md)).
+- **Stop when.** One real person has received each email once, with every slot filled, and could stop them.
+
 ### The help chat
 
 - **Bar.** Common questions are answered at once from fixed words. Anything else gets a short, true answer about Heartside. Anyone can reach a person. The keyboard never hides the reply.
