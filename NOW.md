@@ -49,6 +49,7 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- The homepage can open on a line in the dog's voice before it asks for a photo. It is built and switched off, and it is not on the live theme. With the switch off, every rendered page is the same as before. shopify/README.md says how to switch it on, read the test and stop it. (2026-12-26)
 - Krish approved the homepage's words-first screen on 26 December, and it is built, switched off, in its own pull request that waits for the shop to reopen. The test it is for is graded B, 14 of 18, one point short of an A. All nine people quoted on the homepage paid for their gift, and Krish had asked each of them; nobody has bought unasked, and nobody has bought through the shop. Of November's 543 visits from social, 392 carry a tag that looks like a Meta ad's number and stayed 3 seconds on average, so they say little about the homepage. The record is docs/evidence/2026-12-25-value-proposition.md. (2026-12-26)
 - Krish approved the drawing of the question "How did you first hear about Heartside?" for the page after paying. It is built as drawn and switched off, in `shopify/apps/thank-you-survey`. It sends one word and nothing about the buyer. On made-up answers the counts reach `tools/readback`. It has not run in a real checkout. (2026-12-26)
 - the page for the one link in Heartside's social profiles is built from the drawing Krish approved, and works on a preview at `/?view=bio`. It ships with no posts. Its tracked links carry their tags to every gift's page and the cart. It is not live, and no profile has been changed. (2026-12-26)
@@ -72,7 +73,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Krish finds out whether anyone who saw one of the nine gifts has asked about it. The first person who comes unasked takes the test to an A.
+- Next (2026-12-26): On the day Krish reopens the shop, and with his yes to the test, a session pushes the theme, sets the switch to "Only for ?first=words" and gives each version its own link.
 - **Before the site reopens,** a session prepares, and ships only after Krish lifts the pause: the cause of the four real-buyer failures (#139), the passed December 4 date out of the gift screen, the help chat, the homepage FAQ and the answer articles, the ended Christmas card off sale, and a payments readback. Draft #187 (cart guard evidence) waits for the same word.
 - **Waiting on Krish:**
   - **The 19 December ledger ask** (why the store is behind /password) is answered: the password setting is on, and Krish paused the site the next day. Who switched it on is not recorded. Krish can clear the ask.
