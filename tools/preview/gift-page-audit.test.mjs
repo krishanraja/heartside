@@ -44,7 +44,7 @@ test('every gift price shows on the first screen, from Shopify, and on the gifts
   assert.match(s, /"variants": \[\{%- for v in p\.variants -%\}\{ "id": \{\{ v\.id \| json \}\}, "options": \{\{ v\.options \| json \}\}, "price": \{\{ v\.price \| divided_by: 100\.0 \| json \}\}/);
   const js = read('assets/hs-journey.js');
   assert.match(js, /var price = Number\(x\.priceMax\) > Number\(x\.price\) \? 'from ' \+ money\(x\.price\) : money\(x\.price\);/);
-  assert.match(js, /<b>' \+ esc\(CHRISTMAS\) \+ '<\/b> Free US shipping\./);
+  assert.match(js, /\(CHRISTMAS \? '<b>' \+ esc\(CHRISTMAS\) \+ '<\/b> ' : ''\) \+ 'Free US shipping\./);
 });
 
 test('the gift page clears the header before the first paint, the way clearHeader does', () => {

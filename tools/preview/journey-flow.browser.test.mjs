@@ -82,9 +82,13 @@ before(async () => {
 });
 after(async () => { await browser.close(); server.close(); });
 
-async function open({width = 390, height = 844} = {}) {
+// the gift screen names the last order day for Christmas until it ends (5 Dec 2026 05:00 UTC). The clock starts
+// there and keeps running, so the journey's own timers and the wait for a painting are as they were
+const BEFORE = '2026-11-26T15:00:00Z', AFTER = '2026-12-05T05:00:00Z';
+async function open({width = 390, height = 844, now = BEFORE} = {}) {
   const ctx = await browser.newContext({viewport: {width, height}, hasTouch: true, isMobile: width < 900});
   const page = await ctx.newPage();
+  await page.clock.install({time: new Date(now)});
   const calls = [], errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.route((url) => !url.href.startsWith(base) && !/n8n/i.test(url.href) && !/^(data|blob):/.test(url.href), (r) => r.abort());
@@ -401,6 +405,20 @@ test('a double tap on a gift card chooses it once, never takes it back', async (
     assert.equal(await page.locator('[data-hsj-start]').isDisabled(), false);
     await page.locator('[data-hsj-gift="mug"]').click();
     assert.equal(await page.locator('[data-hsj-gift="mug"]').getAttribute('aria-pressed'), 'false', 'a single tap still takes it back');
+  } finally { await ctx.close(); }
+});
+
+test('the gift screen: once the last order day has passed, the Christmas line is gone and the timing stays', async () => {
+  const {ctx, page} = await open({now: AFTER});
+  try {
+    await page.goto(`${base}/?step=photo&gift=mug`);
+    await page.evaluate(() => { window.HSPhotoQuality = {check: () => Promise.resolve({verdict: 'ok', reasons: []})}; });
+    await page.locator('[data-hsj-file]').setInputFiles(PHOTO);
+    await page.waitForURL(/step=look/); await page.locator('[data-hsj-next]').click();
+    await page.waitForURL(/step=tone/); await page.locator('[data-hsj-next]').click();
+    await toSpot(page);
+    await page.waitForSelector('[data-hsj-screen="gifts"]');
+    assert.equal(await page.locator('.hsj-when').textContent(), 'Made after you order: printing takes 2 to 5 business days, then 3 to 7 to arrive in the US.Free US shipping.');
   } finally { await ctx.close(); }
 });
 
