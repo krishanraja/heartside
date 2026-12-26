@@ -128,6 +128,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Raise it.** The read is done and there was no traffic to judge by. When the store reopens, send the same visitors to two first screens, today's and one that shows a line in the dog's voice before it asks for a photo, and read carts per 250 US social visits on each. That test is a proposal, graded C and not ready to run: first find one customer who paid (the same record). Cut a hook only after it reads.
 - **Stop when.** A landing page beats the homepage on carts per visit. Cut a hook that brings none after 200 visits.
 
+### The link in the social profiles
+
+- **Bar.** One link in each profile opens a page of the posts that are really live, and every tap ends on the right gift with its tags intact. No badge, no made-up proof, and prices only from Shopify.
+- **Good.** 26 December: links from all five profiles kept their four tags to every gift's page, its button and the cart ([how it works](../tools/bio/README.md)).
+- **Bad.** 26 December: the first version of these links gave video posts the wrong label, so the growth engine would have counted them in the wrong group. Comparing them with its own links showed it.
+- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/bio-links.test.mjs` and `tools/preview/bio-links.browser.test.mjs`. They cannot see whether a listed post is really live.
+- **Judge.** Krish, from the drawing, then by tapping the link in one profile on a phone.
+- **Last result.** 26 December: 9 of 9 checks passed on a preview. The page is drawn and not built.
+- **Raise it.** Build the page once Krish has said yes to the drawing. Set the first profile's link only after the shop reopens.
+- **Stop when.** A real tap from each profile shows in the growth engine's count for that profile.
+
 ## The loop
 
 1. Say which part moves the [North Star](NORTH_STAR.md) and take its current reading.
