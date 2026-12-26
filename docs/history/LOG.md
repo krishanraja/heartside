@@ -4,6 +4,16 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-26
+
+- reconciled at `e022c03`: NOW.md cut to meet the audit (16518 to under 16000 characters). Head and as_of re-stamped; the North Star check line (2026-12-25, recalibration proposed) is carried forward unchanged.
+- rolled from NOW.md: The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
+- rolled from NOW.md: The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
+- rolled from NOW.md: 2026-12-22 Two phone faults reported in November are proved gone and their issues can close. The help chat opens with no field focused, so no keyboard comes up, and the welcome, every question and the box are in view (#161). The photo credit line that touched the button is gone and the pause sits on its strip (#159). Both are now tested at phone sizes, offline; the live store is locked, so neither was seen on a real phone. The checkout picture test no longer depends on how fast the machine is.
+- rolled from NOW.md: 2026-12-22 The weekly real buyer with two dogs now answers the store's "More than one dog in this photo" question, which it never did, so that one of the four failures in #139 was the script's fault and not the store's. A locked store no longer reads as six broken buyers: no buyer starts, nothing is painted, the issue gets no comment, and the run is red because nothing was checked. Each FAIL line now says which page the buyer was on and what went wrong last, and errors the script causes itself are left out. The other three failures need an open store to diagnose; one of them did not reproduce offline.
+- rolled from NOW.md: 2026-12-21 The documents called the storefront password both off and unexplained, and said the 16 November and 15 December theme work was not live. The push logs show both went to the live theme, and Shopify shows the password setting is on. Corrected from those readings.
+- rolled from NOW.md: 2026-12-15 /llms.txt, which AI assistants quote, still offered a passed card offer and order date (Ruling, Krish, 2026-12-15).
+
 ## 2026-12-25
 
 - reconciled at `4df8b95`: head and as_of re-stamped after the quality manual (#194); the North Star check line (2026-12-24, recalibration proposed) is carried forward unchanged. A doubled date in the 2026-12-24 bullet was fixed.
