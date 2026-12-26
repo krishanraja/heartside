@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "bio": {
+      "type": "hs-bio",
+      "blocks": {},
+      "block_order": [],
+      "settings": {}
+    }
+  },
+  "order": [
+    "bio"
+  ]
+}

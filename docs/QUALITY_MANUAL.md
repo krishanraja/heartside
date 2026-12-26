@@ -134,9 +134,9 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Good.** 26 December: links from all five profiles kept their four tags to every gift's page, its button and the cart ([how it works](../tools/bio/README.md)).
 - **Bad.** 26 December: the first version of these links gave video posts the wrong label, so the growth engine would have counted them in the wrong group. Comparing them with its own links showed it.
 - **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/bio-links.test.mjs` and `tools/preview/bio-links.browser.test.mjs`. They cannot see whether a listed post is really live.
-- **Judge.** Krish, from the drawing, then by tapping the link in one profile on a phone.
-- **Last result.** 26 December: 9 of 9 checks passed on a preview. The page is drawn and not built.
-- **Raise it.** Build the page once Krish has said yes to the drawing. Set the first profile's link only after the shop reopens.
+- **Judge.** Krish, from the preview, then by tapping the link in one profile on a phone.
+- **Last result.** 26 December: 12 of 12 checks passed on a preview, on a small phone, a phone and a desktop. Krish approved the drawing. The page is built and not live.
+- **Raise it.** Fill it with the posts that are really live, once Krish says the shop reopens. Set the first profile's link after that.
 - **Stop when.** A real tap from each profile shows in the growth engine's count for that profile.
 
 ## The loop

@@ -2,6 +2,7 @@
 // No network, no store. How it is used: README.md beside this file.
 //   node tools/bio/links.mjs profiles          the link each profile would carry
 //   node tools/bio/links.mjs check posts.json  whether a list of posts can be shown
+//   node tools/bio/links.mjs template posts.json > shopify/templates/index.bio.json   the page, with those posts
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -61,9 +62,18 @@ export function posts(list) {
   });
 }
 
+/** shopify/templates/index.bio.json for a list of posts. An empty list gives the three gifts alone. */
+export function template(list) {
+  const blocks = Object.fromEntries(posts(list).map((post) => [`post_${post.creative_id.toLowerCase()}`, {
+    type: 'post', settings: { line: post.line.trim(), gift: post.gift, link: post.href.slice(SHOP.length), picture: post.picture, alt: post.alt.trim() },
+  }]));
+  return { sections: { bio: { type: 'hs-bio', blocks, block_order: Object.keys(blocks), settings: {} } }, order: ['bio'] };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [command, file] = process.argv.slice(2);
   if (command === 'profiles') for (const p of Object.keys(PROFILES)) console.log(`${p}: ${profileLink(p)}`);
   else if (command === 'check' && file) console.log(`${posts(JSON.parse(readFileSync(file, 'utf8'))).length} post(s) can be shown`);
-  else { console.error('Usage: node tools/bio/links.mjs profiles | check posts.json'); process.exitCode = 1; }
+  else if (command === 'template' && file) console.log(JSON.stringify(template(JSON.parse(readFileSync(file, 'utf8'))), null, 2));
+  else { console.error('Usage: node tools/bio/links.mjs profiles | check posts.json | template posts.json'); process.exitCode = 1; }
 }
