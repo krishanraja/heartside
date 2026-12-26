@@ -1,0 +1,22 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "How did you hear about us"
+handle = "thank-you-survey"
+type = "ui_extension"
+
+# One question on the thank-you page. It shows only where someone places it in the checkout editor.
+[[extensions.targeting]]
+module = "./src/Survey.jsx"
+target = "purchase.thank-you.block.render"
+
+[extensions.capabilities]
+network_access = true
+
+# Until this is filled in, the block shows nothing and sends nothing.
+[extensions.settings]
+[[extensions.settings.fields]]
+key = "answer_address"
+type = "single_line_text_field"
+name = "Where answers go"
+description = "The https address of the survey counter. Leave it empty to keep the question hidden."

@@ -72,8 +72,9 @@
   // day to order), quoted, never improved on (Krish, 5 Nov: we never told buyers when it arrives)
   var MAKE_TIME = 'Made after you order: printing takes 2 to 5 business days, then 3 to 7 to arrive in the US.';
   // Krish, 5 Nov ("earlier date, both true"): the policy's longest times, 5 business days to print and 7 to arrive,
-  // plus its own "December can add a few days", make Friday 4 December the last date both statements hold
-  var CHRISTMAS = 'Order by December 4 for Christmas delivery to a US address.';
+  // plus its own "December can add a few days", make Friday 4 December the last date both statements hold.
+  // Said only until that day ends, Eastern (1796446800 is 5 Dec 2026 05:00 UTC; stale-dates.test.mjs)
+  var CHRISTMAS = Date.now() < 1796446800000 ? 'Order by December 4 for Christmas delivery to a US address.' : '';
   var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------------------------------------------------------------- the questions
@@ -603,7 +604,7 @@
     return screen('gifts', 'Which gifts should we paint?', 'Pick one or more. Each is painted from your photo.',
       '<div class="hsj-gifts" role="group" aria-labelledby="hsj-q">' + list.map(giftCard).join('') + '</div>' +
       '<p class="hsj-offer" data-hsj-offer>' + offerText(n) + '</p>' +
-      '<div class="hsj-when"><p>' + esc(MAKE_TIME) + '</p><p><b>' + esc(CHRISTMAS) + '</b> Free US shipping.</p></div>',
+      '<div class="hsj-when"><p>' + esc(MAKE_TIME) + '</p><p>' + (CHRISTMAS ? '<b>' + esc(CHRISTMAS) + '</b> ' : '') + 'Free US shipping.</p></div>',
       '<button type="button" class="hsj-btn" data-hsj-start' + (n ? '' : ' disabled') + '><span>Start painting</span>' + ICON.brush + '</button>');
   }
   // a tap on a gift or a colour changes only that card, the offer and the button, so the list never jumps

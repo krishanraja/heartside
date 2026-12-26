@@ -95,6 +95,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Raise it.** After the pause and with Krish's yes, install the app that adds the painting to the order status page ([steps](review/COWORK-ORDER-PAINTING.md)). No result of that run is recorded. Then read the shipping emails of the next real order.
 - **Stop when.** One real order shows the buyer's dog in all five emails and on the status page.
 
+### The cart, review and friend emails
+
+- **Bar.** Each email reads as the dog, goes to a person once, and offers nothing the shop does not have. None is sent until Krish has said yes to it.
+- **Good.** 26 December: the review draft asks "yes, no or nearly", offers nothing in return and quotes a buyer only with their words "you can quote me" ([draft](../content/emails/review.md)).
+- **Bad.** None recorded yet: no email has been sent. The failure to watch for is a cheerful friend email reaching a buyer whose gift arrived wrong.
+- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/email-drafts.test.mjs`. It fails if a draft is not marked off, holds a working link or address, or makes a claim the shop cannot keep. It cannot see Shopify's own email settings.
+- **Judge.** Krish, who approved the words on 26 December, then reads each test email on a phone, as someone who has just left a cart or opened a parcel.
+- **Last result.** 26 December: 5 of 5 checks passed on the three drafts, and Krish approved the words.
+- **Raise it.** After the pause and with Krish's yes, set up the cart email first and send it to a test address ([steps](../content/emails/README.md)).
+- **Stop when.** One real person has received each email once, with every slot filled, and could stop them.
+
 ### The help chat
 
 - **Bar.** Common questions are answered at once from fixed words. Anything else gets a short, true answer about Heartside. Anyone can reach a person. The keyboard never hides the reply.
@@ -128,6 +139,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Raise it.** The read is done and there was no traffic to judge by. When the store reopens, send the same visitors to two first screens, today's and one that shows a line in the dog's voice before it asks for a photo, and read carts per 250 US social visits on each. That test is a proposal, graded C and not ready to run: first find one customer who paid (the same record). Cut a hook only after it reads.
 - **Stop when.** A landing page beats the homepage on carts per visit. Cut a hook that brings none after 200 visits.
 
+### The link in the social profiles
+
+- **Bar.** One link in each profile opens a page of the posts that are really live, and every tap ends on the right gift with its tags intact. No badge, no made-up proof, and prices only from Shopify.
+- **Good.** 26 December: links from all five profiles kept their four tags to every gift's page, its button and the cart ([how it works](../tools/bio/README.md)).
+- **Bad.** 26 December: the first version of these links gave video posts the wrong label, so the growth engine would have counted them in the wrong group. Comparing them with its own links showed it.
+- **Check.** Blocks the merge: `node --test tools/preview/*.test.mjs` includes `tools/preview/bio-links.test.mjs` and `tools/preview/bio-links.browser.test.mjs`. They cannot see whether a listed post is really live.
+- **Judge.** Krish, from the preview, then by tapping the link in one profile on a phone.
+- **Last result.** 26 December: 12 of 12 checks passed on a preview, on a small phone, a phone and a desktop. Krish approved the drawing. The page is built and not live.
+- **Raise it.** Fill it with the posts that are really live, once Krish says the shop reopens. Set the first profile's link after that.
+- **Stop when.** A real tap from each profile shows in the growth engine's count for that profile.
+
 ### The counts for the growth engine
 
 - **Bar.** Visits, cart additions, orders by payment status and survey answers, as whole numbers for a window that has finished. No customer detail. Something nobody read is never shown as zero.
@@ -138,6 +160,17 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Last result.** 26 December: every check passes on made-up data. No live reading has been taken.
 - **Raise it.** Take one reading for 16 November to 15 December and compare it with the reading of 25 December ([record](evidence/2026-12-25-value-proposition.md)). It reads the store and changes nothing.
 - **Stop when.** Two readings of the same finished window agree with Shopify's own report.
+
+### The question on the thank-you page
+
+- **Bar.** One question and six answers, over in one tap. It sends one word and nothing about the order or the buyer, and the answers arrive as weekly counts.
+- **Good.** 26 December: made-up answers went from the tap, through the counter, into the counts for the growth engine ([how it works](../shopify/apps/thank-you-survey/README.md)).
+- **Bad.** None recorded yet: it has never run in a real checkout.
+- **Check.** Blocks the merge: `node --test tools/readback/*.test.mjs` includes `tools/readback/thank-you-survey.test.mjs`. It cannot see how Shopify draws the question.
+- **Judge.** Krish, who approved the drawing on 26 December, then from one test order on a phone.
+- **Last result.** 26 December: 7 of 7 checks passed on made-up answers, and the code matched Shopify's published types. Not deployed.
+- **Raise it.** After the pause and with Krish's yes, install it and answer once on a test order.
+- **Stop when.** One test answer shows as one count, and four weeks of answers never outnumber the paid orders.
 
 ## The loop
 

@@ -15,6 +15,14 @@ Before a theme change, inspect the current source and guarded workflow, identify
 - `tools/preview/preview-acceptance.mjs` checks the real store, live or an unpublished theme (`--theme`), the way a buyer meets it, without calling the paid AI or writing to a cart. Run it after every theme push; `live-gate.mjs` adds the layout checks.
 - The chat offers one Christmas reminder by email on the choose screen (Shopify's customer form, tags `newsletter` and `buddy-reminder`). Someone must send that reminder before the delivery cut-off.
 
+## Prepared 22 December, not live: the December 4 promise ends by itself
+
+Waits for the reopening and the next guarded push.
+
+- The gift screen (`assets/hs-journey.js`), the help chat's Christmas answer with its chip (`assets/hs-help.js`) and the homepage FAQ (`snippets/hs-schema.liquid`) say "Order by December 4" only until that day ends, Eastern. `tools/preview/stale-dates.test.mjs` fails on any script or schema line that promises by a date without its own check.
+- `n8n/help-chat.workflow.js` no longer tells the assistant to promise it. The live workflow in n8n changes only when someone updates it there.
+- Still in Shopify, not in this repo: the date in the Christmas gift article, and the ended $12 card, which is still an active product.
+
 ## 15 December: Markdown copies of the answers, and no stale dates in /llms.txt
 
 Ruling (Krish, 2026-12-15): Markdown copies and llms.txt carrying the same words as the live page. On the live theme since the guarded push of 15 December.

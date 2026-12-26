@@ -49,6 +49,10 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- Krish approved the drawing of the question "How did you first hear about Heartside?" for the page after paying. It is built as drawn and switched off, in `shopify/apps/thank-you-survey`. It sends one word and nothing about the buyer. On made-up answers the counts reach `tools/readback`. It has not run in a real checkout. (2026-12-26)
+- the page for the one link in Heartside's social profiles is built from the drawing Krish approved, and works on a preview at `/?view=bio`. It ships with no posts. Its tracked links carry their tags to every gift's page and the cart. It is not live, and no profile has been changed. (2026-12-26)
+- Krish approved the words of three emails, in `content/emails/`: one for a cart left behind, one asking whether the painting looks like the dog, and one a happy buyer can pass to a friend. They are switched off: text files that no email tool reads, and a test keeps them that way. (2026-12-26)
+- The December 4 order date no longer shows once it has passed, in the gift screen, the help chat and the homepage FAQ. In the repository only: the live theme changes at the next guarded push. (2026-12-22)
 - on 26 December Krish approved the drawing of the page the social profiles link to, the drawing of the thank-you page question, and the words of three emails. All are built or drafted, switched off, and held in pull requests 200, 202 and 201. Nothing is live. (2026-12-26)
 - `tools/readback` turns saved Shopify answers into counts of visits, cart additions, orders by payment status and survey answers, for the growth engine. It holds no customer detail and says "unread" when a number was not read. It is proved on made-up data; no live reading was taken. The four steps of this plan are in `docs/BUILD-LIST.md`. (2026-12-26)
 - A strategy session read the store's own numbers and the market. No customer has bought yet: of the store's two real orders, #1001 (12 October) was refunded and #1013 (2 November) was Krish's own. From 19 October to 15 December, 543 visits from social made 1 add-to-cart and no checkout, and 414 of those visits have no cause on record. The proposed direction is to sell what the dog says and let the painting and the gift carry it. The test for it is graded C and is not ready to run. The record is docs/evidence/2026-12-25-value-proposition.md. Nothing shipped: no theme, store, order, workflow or price was changed. (2026-12-25)
@@ -61,12 +65,13 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What changed recently
 
+- 2026-12-22 Each of the three carries its own check against the clock, and a test refuses any new promise by a date without one. The help assistant's source in `n8n/` no longer promises Christmas delivery; the live workflow still does until it is updated in n8n. The weekly real buyer's screenshots are kept thirty days instead of seven.
 - 2026-12-24 The records disagreed on who checks an order. The store, the sell sheet and two lines of this file (manual review, "The AI never has the last word") said a person checks every order before it prints. Since 31 October n8n has confirmed ordinary paid orders with nobody looking (n8n/NOTE-AND-CONFIRM.md). The sell sheet no longer makes the claim; the store pages still do. Krish decides before reopening: put a person before the confirm step, or change the words.
 - 2026-12-23 A pull request that adds a banned AI-default font now fails the offline checks (#193). Ruling (Krish, 2026-12-23): the commonplace AI fonts are banned in every repository unless used in a way that does not look cliched. The list lives in ai-harness; Fraunces and DM Sans stay until replacements are approved, so no look changes. Nothing ships to the store.
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): when Krish says the shop reopens, ask him which of the three to switch on first.
+- Next (2026-12-26): when Krish says the shop reopens, ask for his yes to install the question and switch on its counter, then answer it once on a test order.
 - **Before the site reopens,** a session prepares, and ships only after Krish lifts the pause: the cause of the four real-buyer failures (#139), the passed December 4 date out of the gift screen, the help chat, the homepage FAQ and the answer articles, the ended Christmas card off sale, and a payments readback.
 - **Waiting on Krish:**
   - **The 19 December ledger ask** (why the store is behind /password) is answered: the password setting is on, and Krish paused the site the next day. Who switched it on is not recorded. Krish can clear the ask.

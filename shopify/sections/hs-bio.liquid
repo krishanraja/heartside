@@ -1,0 +1,144 @@
+{%- comment -%}
+  The page Heartside's one link in its social profiles opens (Krish's yes to the drawing, 26 Dec 2026):
+    /?view=bio (templates/index.bio.json), so no page is created in Shopify and the homepage is untouched.
+  Each post block is a post that is really live, newest first, and opens the gift it shows on ?view=social.
+  The blocks are written by `node tools/bio/links.mjs template posts.json`, which checks every post and builds
+  its tracked link; tools/bio/README.md has the rules. With no posts, the page is the three gifts.
+  A post is credited to that post. Everything else keeps the tags of the profile the visitor came from
+  (data-hsb-carry), and assets/hs-attribution.js writes them to the cart.
+  Titles and prices come from Shopify. No review, rating, count or Example badge.
+{%- endcomment -%}
+{%- render 'hs2-head' -%}
+<script src="{{ 'hs-attribution.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign s = section.settings
+  assign posts = section.blocks | where: 'type', 'post'
+  assign hs_mug = all_products['your-dogs-illustrated-mug']
+  assign hs_portrait = all_products['your-dogs-portrait']
+  assign hs_blanket = all_products['your-dogs-personality-blanket']
+-%}
+{%- capture arrow -%}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>{%- endcapture -%}
+<style>
+  .hsb { background: var(--hs-cream, #fbf6f1); color: var(--hs-ink, #121010); padding: 16px 16px 32px; font-family: "HS DM Sans", system-ui, sans-serif; }
+  .hsb *, .hsb *::before, .hsb *::after { box-sizing: border-box; }
+  .hsb__in { max-width: 1088px; margin: 0 auto; }
+  .hsb a { color: inherit; text-decoration: none; }
+  .hsb h1 { font-family: "HS Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(33px, 9.4vw, 52px); line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+  .hsb h1 em { font-style: italic; color: var(--hs-stamp, #a8284e); }
+  .hsb__lead { margin: 0 0 20px; max-width: 40em; font-size: 17px; line-height: 1.45; color: var(--hs-body, #3e322d); text-wrap: balance; }
+  .hsb__posts, .hsb__gifts { list-style: none; margin: 0; padding: 0; }
+  .hsb__posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .hsb__posts li:first-child { grid-column: 1 / -1; }
+  .hsb__post { display: block; }
+  .hsb__pic { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: #f3ece5; }
+  .hsb__posts li:first-child .hsb__pic { aspect-ratio: 1 / 1; }
+  .hsb__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hsb__go { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--hs-paper, #fffdf9); box-shadow: 0 6px 14px -8px rgb(30 23 20 / 0.6); }
+  .hsb__say { display: block; margin: 10px 0 5px; font-family: "HS Fraunces", Georgia, serif; font-style: italic; font-weight: 500; font-size: 18px; line-height: 1.25; text-wrap: balance; }
+  .hsb__posts li:first-child .hsb__say { margin-top: 12px; font-size: 25px; }
+  .hsb__gift { display: block; font-size: 14px; line-height: 1.35; color: var(--hs-muted, #5a4a44); }
+  .hsb__gift b { font-weight: 700; color: var(--hs-ink, #121010); }
+  .hsb h2 { margin: 44px 0 6px; font-family: "HS Fraunces", Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.15; }
+  .hsb__gifts a { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--hs-line, #e2d4c8); }
+  .hsb__gifts img { flex: none; width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
+  .hsb__gifts span { flex: 1; font-size: 17px; line-height: 1.3; font-weight: 700; }
+  .hsb__gifts small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--hs-muted, #5a4a44); }
+  .hsb__gifts b { font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .hsb__dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px 16px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(rgb(251 246 241 / 0.8), var(--hs-cream, #fbf6f1) 35%); }
+  .hsb .hsb__btn { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 520px; height: 56px; margin: 0 auto; border-radius: 16px; font-size: 16px; font-weight: 700; }
+  body:has(.hsb__dock) { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .hsb :focus-visible { outline: 3px solid var(--hs-ink, #121010); outline-offset: 3px; border-radius: 18px; }
+  @media (min-width: 800px) {
+    .hsb { padding: 28px 24px 48px; }
+    .hsb__posts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
+    .hsb__posts li:first-child { grid-column: span 2; grid-row: span 2; }
+    .hsb__posts li:first-child .hsb__post { display: flex; flex-direction: column; height: 100%; }
+    .hsb__posts li:first-child .hsb__pic { flex: 1; aspect-ratio: auto; min-height: 440px; }
+    .hsb__gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+</style>
+<div class="hsb" data-hsb>
+  <div class="hsb__in">
+    <h1>{{ s.headline | escape }}{% if s.headline_em != blank %} <em>{{ s.headline_em | escape }}</em>{% endif %}</h1>
+    <p class="hsb__lead">{{ s.lead | escape }}</p>
+    {%- if posts.size > 0 -%}
+      <ul class="hsb__posts">
+        {%- for block in posts -%}
+          {%- liquid
+            assign b = block.settings
+            assign gift = hs_mug
+            assign gift_name = 'Mug'
+            if b.gift == 'portrait'
+              assign gift = hs_portrait
+              assign gift_name = 'Portrait'
+            elsif b.gift == 'blanket'
+              assign gift = hs_blanket
+              assign gift_name = 'Blanket'
+            endif
+            assign link_start = b.link | slice: 0, 10
+          -%}
+          {%- if gift.id and link_start == '/products/' and b.picture != blank -%}
+            <li {{ block.shopify_attributes }}>
+              <a class="hsb__post" href="{{ b.link | escape }}">
+                <span class="hsb__pic"><img src="{{ b.picture | escape }}" alt="{{ b.alt | escape }}" width="720" height="900" decoding="async" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}><span class="hsb__go">{{ arrow }}</span></span>
+                <span class="hsb__say">{{ b.line | escape }}</span>
+                <span class="hsb__gift"><b>{{ gift_name }}</b> {% if gift.price_max > gift.price_min %}from {% endif %}{{ gift.price_min | money_without_trailing_zeros }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      <h2>{{ s.gifts_heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="hsb__gifts">
+      {%- if hs_mug.id -%}<li><a href="{{ hs_mug.url }}?view=social" data-hsb-carry><img src="{{ 'hs-ex-scene-mug-studio.webp' | asset_url }}" alt="" width="540" height="675" decoding="async"><span>The mug<small>{{ s.mug_line | escape }}</small></span><b>{{ hs_mug.price_min | money_without_trailing_zeros }}</b></a></li>{%- endif -%}
+      {%- if hs_portrait.id -%}<li><a href="{{ hs_portrait.url }}?view=social" data-hsb-carry><img src="{{ 'hs-ex-scene-portrait-studio.webp' | asset_url }}" alt="" width="540" height="675" decoding="async"><span>The portrait<small>{{ s.portrait_line | escape }}</small></span><b>{% if hs_portrait.price_max > hs_portrait.price_min %}from {% endif %}{{ hs_portrait.price_min | money_without_trailing_zeros }}</b></a></li>{%- endif -%}
+      {%- if hs_blanket.id -%}<li><a href="{{ hs_blanket.url }}?view=social" data-hsb-carry><img src="{{ 'hs-ex-scene-blanket-studio.webp' | asset_url }}" alt="" width="540" height="675" decoding="async"><span>The blanket<small>{{ s.blanket_line | escape }}</small></span><b>{{ hs_blanket.price_min | money_without_trailing_zeros }}</b></a></li>{%- endif -%}
+    </ul>
+  </div>
+  <div class="hsb__dock"><a class="hsb__btn hs-btn-heart" href="{{ routes.root_url }}" data-hsb-carry data-hsb-go>{{ s.cta | escape }}{{ arrow }}</a></div>
+  <script>
+    /* the profile's utm_* ride along on every link that is not a post's own */
+    (function (root) {
+      try {
+        var q = new URLSearchParams(location.search);
+        root.querySelectorAll('[data-hsb-carry]').forEach(function (a) {
+          var u = new URL(a.getAttribute('href'), location.href);
+          q.forEach(function (v, k) { if (/^utm_(source|medium|campaign|content|term)$/.test(k)) u.searchParams.set(k, v); });
+          a.setAttribute('href', u.pathname + u.search);
+        });
+      } catch (e) { /* the plain links still work */ }
+    })(document.currentScript.closest('[data-hsb]'));
+  </script>
+</div>
+{% schema %}
+{
+  "name": "HS profile link page",
+  "settings": [
+    { "type": "paragraph", "content": "The page the link in our social profiles opens: /?view=bio. Posts are written by tools/bio/links.mjs, which checks them. Prices come from Shopify." },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "Tap the one" },
+    { "type": "text", "id": "headline_em", "label": "Headline, italic part", "default": "you came for." },
+    { "type": "text", "id": "lead", "label": "Under the headline", "default": "It opens that gift. Add a photo of your own dog and see the painting, free, before you buy." },
+    { "type": "text", "id": "gifts_heading", "label": "Above the three gifts", "info": "Shows only when there are posts.", "default": "Or start with a gift" },
+    { "type": "text", "id": "mug_line", "label": "Under the mug", "default": "Painted all the way around" },
+    { "type": "text", "id": "portrait_line", "label": "Under the portrait", "default": "Framed or unframed" },
+    { "type": "text", "id": "blanket_line", "label": "Under the blanket", "default": "50 x 60 in sherpa" },
+    { "type": "text", "id": "cta", "label": "Button", "default": "See my dog painted" }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "limit": 9,
+      "settings": [
+        { "type": "text", "id": "line", "label": "The post's line" },
+        { "type": "select", "id": "gift", "label": "Gift", "options": [{ "value": "mug", "label": "Mug" }, { "value": "portrait", "label": "Portrait" }, { "value": "blanket", "label": "Blanket" }], "default": "mug" },
+        { "type": "text", "id": "link", "label": "Tracked link", "info": "Written by tools/bio/links.mjs. It must start with /products/." },
+        { "type": "text", "id": "picture", "label": "Picture address" },
+        { "type": "text", "id": "alt", "label": "The picture in words" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "HS profile link page" }]
+}
+{% endschema %}

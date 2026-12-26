@@ -22,6 +22,9 @@
   var MAX_LEN = 600;       // characters in one message
   var PERSON = /\b(human|person|someone|somebody|real|agent|support|staff|team|owner|talk to|speak to|speak with|call me|phone|contact|get in touch|reach (you|out)|email me)\b/i;
 
+  // The Christmas answer, and its chip with it, only until the last order day ends, Eastern
+  // (1796446800 is 5 Dec 2026 05:00 UTC; tools/preview/stale-dates.test.mjs).
+  var XMAS = Date.now() < 1796446800000 ? "Good news: order by December 4 for Christmas delivery to a US address. Even at the slowest times, an order placed on December 4 arrives by December 22. Orders placed later may arrive after December 25." : '';
   // Answers for the chips, from the live shipping and refund policies and llms.txt (10 Nov 2026).
   var A = {
     how: {
@@ -36,7 +39,7 @@
     },
     xmas: {
       q: 'Will it arrive by Christmas?',
-      a: "Good news: order by December 4 for Christmas delivery to a US address. Even at the slowest times, an order placed on December 4 arrives by December 22. Orders placed later may arrive after December 25.",
+      a: XMAS,
       chips: ['ship', 'prices', 'start']
     },
     ship: {
@@ -61,6 +64,7 @@
     }
   };
   var CHIP_LABEL = { how: 'How it works', prices: 'Prices', xmas: 'Christmas delivery', ship: 'Shipping', returns: 'Returns and refunds', order: 'Where is my order?', photo: 'Best photo', person: 'Talk to a person', start: 'Start a gift' };
+  if (!XMAS) delete CHIP_LABEL.xmas; // a chip with no label is never drawn, a saved or a sent one included
   var FIRST = ['how', 'prices', 'xmas', 'order', 'returns', 'person'];
 
   // ---- state, kept for this visit across pages (never relied on)
