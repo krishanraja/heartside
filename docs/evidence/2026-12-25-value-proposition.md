@@ -14,11 +14,15 @@ Sell what the dog says, and let the painting and the gift carry it. That is a di
 
 **First, one fact only Krish has:** did any of the nine people quoted on the homepage pay for their gift? If at least one did, unprompted, the grade can rise and the test below can be prepared for reopening day. If none did, something smaller comes first: ten dog owners he knows read a line in their own dog's voice, and he counts who asks for theirs.
 
-**Answered on 26 December.** Krish: yes, at least one of the nine paid. How many, how much and whether they bought unprompted is not on record, and it was not through this store. The test's grade is now B, 12 of 18: fit to run once Krish approves the screen, the shop reopens and the reopening list below is closed. A working preview of the screen is a private page of Krish's: https://claude.ai/artifact/5cAobeMifrWnhmHwNSwyKH. It uses the store's own 16 lines for place and feel (`LINES` in `shopify/assets/hs-journey.js`), its styles, its picture and today's prices. Nothing is built into the theme.
+**Answered on 26 December.** Krish: yes, at least one of the nine paid. How many, how much and whether they bought unprompted is not on record, and it was not through this store. The test's grade rose to B.
+
+**The screen is approved and built, switched off.** Krish, 26 December, on the working preview (https://claude.ai/artifact/5cAobeMifrWnhmHwNSwyKH, a private page of his): "yes, build it switched off and open the pull requests, and move it to an A". The build is its own pull request, with the `keep` label, so it waits for the shop to reopen. It uses the store's own 16 lines for place and feel (`LINES` in `shopify/assets/hs-journey.js`). With the switch off, every rendered page is the same as before. How to switch it on, read it and stop it is in `shopify/README.md` on that branch.
+
+**The grade is B, 13 of 18, and not yet an A.** Building it moved the seven-day test from 2 to 3. An A needs 15, and the missing points are facts about people, not work: which of the nine paid and how much (buyer pays now, 2 to 3), and whether one of them came without being asked (shown pull, 1 to 2 or 3).
 
 **Then the test:** a one-week split on reopening. Half of the visitors read a line in their dog's voice after three taps, before any photo is asked for, and half get today's homepage. Prices, gifts and every other idea stay frozen until it reads.
 
-> **Corrected the same day, before this record merged.** The first draft said a stranger had bought once, on 2 November. That order, #1013, was Krish's own (`n8n/MARK-FULFILLED.md`, `docs/review/COWORK-FULFILLMENT-AND-THUMBNAILS.md`). It also called the visits of 11 to 13 November a Facebook boost; no boost is on record for them. And it described words on the first screen that the theme does not show. The grade fell from B to C when the first of these was put right.
+> **Corrected the same day, before this record merged.** The first draft said a stranger had bought once, on 2 November. That order, #1013, was Krish's own (`n8n/MARK-FULFILLED.md`, `docs/review/COWORK-FULFILLMENT-AND-THUMBNAILS.md`). It also called the visits of 11 to 13 November a Facebook boost; no boost is on record for them (the 26 December reading below found the likely ad). And it described words on the first screen that the theme does not show. The grade fell from B to C when the first of these was put right.
 
 ## Readings taken on 25 December (Shopify Admin API, read only)
 
@@ -27,7 +31,9 @@ Sell what the dog says, and let the painting and the gift carry it. That is a di
 | Orders from customers, ever | 0. The store has two real orders: #1001 of 12 October, refunded, and #1013 of 2 November, $45, Krish's own. Orders #1002 to #1012 are marked as tests |
 | Sessions, 19 October to 15 December | 1,121 |
 | Sessions from social | 543, with 1 add-to-cart and 0 checkouts |
-| When they came | Two bursts: 116 on 6 and 7 November, while a $25 ad ran, and 414 on 11 to 13 November, with no cause on record |
+| When they came | Two bursts: 116 on 6 and 7 November, while a $25 ad ran, and 414 on 11 to 13 November |
+| What sent the second burst | 392 of its visits carry the profile link's campaign tag (`bio`) with a long number in place of `link_in_bio`, in the form Meta gives an ad. So an ad that used the profile link very probably sent them. No such ad is on record here or in the growth repository (read 26 December) |
+| How long they stayed | Those 392: 3 seconds on average, and 88% left from the page they landed on. The $25 ad's 115 US visits: 10 seconds and 73% |
 | Of those, Facebook | 472 sessions and 0 add-to-carts; 379 of them on 11 to 13 November |
 | Instagram, TikTok | 47 sessions and 1 add-to-cart; 23 and 0 |
 | Where social visitors landed | 423 on the homepage, 118 on the mug page |
@@ -37,7 +43,7 @@ Sell what the dog says, and let the painting and the gift carry it. That is a di
 
 Most "direct" sessions and their carts are the store's own: Krish's tests and the weekly test buyers. Shopify counts seven completed checkouts in the window; six fall in the week of 26 October, when the mock orders ran, and the seventh is Krish's order.
 
-The growth engine's record is the source for the two bursts (`krishanraja/growth-heartside`, `docs/plans/2026-11-16-velocity-sprint.md` and `docs/audits/2026-11-16-buffer-all-posts.md`). It says the second looks paid and has no boost on record. Until Ads Manager is read, nobody knows who those 414 visitors were. So "1 cart from 543" shows that these visitors did not act, and does not show why.
+The growth engine's record is the source for the two bursts (`krishanraja/growth-heartside`, `docs/plans/2026-11-16-velocity-sprint.md` and `docs/audits/2026-11-16-buffer-all-posts.md`). It says the second looks paid and has no boost on record; the tags read on 26 December support that. Ads Manager would settle it. Most of these visitors left within seconds, before any first screen could persuade them. So "1 cart from 543" is weak evidence against the photo-first screen, and the test has to compare both screens on the same visitors in the same week.
 
 ## What the repository's own record adds
 
@@ -47,7 +53,7 @@ The growth engine's record is the source for the two bursts (`krishanraja/growth
 - **The store's research of 4 October already said it:** "A photo of your dog on a thing is a commodity." and "Nobody owns the dog's side of the relationship." (`docs/history/V2-FROM-THE-DOG-2026-10-04.md`).
 - **Today's first screen** shows the line "Your dog loves you too.", six example dogs on real gifts, the prices and one button (`shopify/sections/hs-journey.liquid`). The button asks for a photo. The visitor then picks a look, a feel, where the dog rules the house and the gifts, and only after that reads anything in the dog's voice. The untrue claim that a person checks every design is not on this screen; it is on the landing page for social visitors and other store pages (`docs/SELLING.md`).
 - **Reach was never there.** The growth engine's 55 live posts averaged 56 views (13 November), and 14 of 105 scheduled posts had a counted way to an order (24 December).
-- **An earlier chat that asks about the dog before the photo is still in the theme** (`shopify/templates/index.chat.json`). It asks seven questions, so the three-tap version in the test is a small build, not a switch.
+- **An earlier chat that asks about the dog before the photo is still in the theme** (`shopify/templates/index.chat.json`). It asks seven questions, so the three-tap version was built fresh on 26 December.
 
 ## Diagnosis (strategist method, stall diagnosis)
 
@@ -72,17 +78,17 @@ Each figure was read from the public page named. This session did not open the p
 - **A caution on AI-written words.** A University of Kent study (February 2026, about 4,000 UK participants) found that AI-written personal messages made senders seem less caring, even when they were open about it. About half of US adults say they would like a painting less on learning AI made it, and the young mind most (Pew, June 2025). The answer is to make the buyer's own answers and in-jokes the content, and to say plainly how it is made.
 - **Gifts for someone whose dog has died: not recommended.** This repository's rule is that grief is never used to sell. That market sells at about $10 to $35, one retailer says most buyers are the owners themselves, and AI-made memorial content draws the sharpest complaints on record.
 
-## The test (strategist gate: grade B, 12 of 18, since 26 December)
+## The test (strategist gate: grade B, 13 of 18, since 26 December)
 
-The card is `state/mvps/heartside/words-before-photo.json` in `krishanraja/strategist`. It was graded C, 10 of 18, on 25 December, and B, 12 of 18, on 26 December after Krish's answer. Its weakest axis is still shown pull, 1 of 3: "find one person who acted or paid without being pushed."
+The card is `state/mvps/heartside/words-before-photo.json` in `krishanraja/strategist`. It was graded C, 10 of 18, on 25 December, and B, 13 of 18, on 26 December after Krish's answer and the build. Its weakest axis is still shown pull, 1 of 3: "find one person who acted or paid without being pushed."
 
 - **Bet:** at least 5 add-to-carts and the store's first order from a customer, from 250 US social visitors on the words-first arm, against 1 add-to-cart from 543 on the photo-first store.
 - **Buyer:** one half of a couple with a dog, on a phone, buying for a partner who loves that dog, with a dated occasion close.
-- **What people see:** visitors from one post are split evenly between today's homepage and a words-first view: who it is for, where the dog rules the house and the feel, then one line in the dog's voice signed by the dog, then the photo. Same gifts, prices and checkout. "Me" is one of the choices for who it is for, so the test also counts who the visitors are.
+- **What people see:** two links, one for each version, each with its own ad to the same kind of US audience in the same week. The words-first link shows a line in the dog's voice from the first moment, which changes as the visitor taps who it is for, where the dog rules the house and how it should feel; then the photo. Same headline, prices, gifts and checkout. The picture stands still and the button says "See my dog painted", so those two small things differ too.
 - **The first line needs no model call.** It comes from the breed and the taps, because the n8n monthly cap also carries the orders.
-- **Signal:** Shopify sessions with an add-to-cart, by landing address, for US social sessions on each arm.
+- **Signal:** Shopify sessions with an add-to-cart, by `utm_campaign` (`first_words` and `first_photo`), for US sessions. The same query on November's tags returned the readings above, so the count is known to work. Time on the page is read beside it.
 - **Pass 5, kill 1,** out of the first 250 US social sessions on the words-first arm.
-- **Cost:** one boost capped at $100 in all, at most $20 a day, and about two days of a build session. At the November pilot's rate ($25, and 116 social visits on its two days) $100 buys about 460 visits, a little short of the 500 both arms need. The ad's own click report has not been read.
+- **Cost:** $100 in all across the two ads, at most $20 a day. At the November pilot's rate ($25, and 116 social visits on its two days) $100 buys about 460 visits, a little short of the 500 both arms need. The ad's own click report has not been read.
 - **Window:** provisional, 11 to 17 January 2027. It moves with the day Krish reopens.
 - **Must be true, and assumed:** somebody who is not Krish will pay for a gift from this store; a visitor who reads the dog's line early carries on at least ten times as often; a line built from the breed and two taps is good enough to feel like their dog.
 - **Not doing:** any price or bundle change until this reads; words on any gift; a letter in the "Dear Linda" form; a model call for the first line; new gifts; anything for someone whose dog has died.
