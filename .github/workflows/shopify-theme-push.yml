@@ -191,6 +191,12 @@ jobs:
             echo "::error::The target theme is named \"$name\", not \"$THEME_NAME\". Nothing was pushed."
             exit 1
           fi
+          # only the roles this workflow was written for go on, whether or not the store is locked. Spelled exactly:
+          # "LIVE" is not one of them, so a change of spelling at Shopify can never read as "not live"
+          case "$role" in
+            unpublished|development|live|main) ;;
+            *) echo "::error::Unknown theme role. Nothing was pushed."; exit 1 ;;
+          esac
           # the role as Shopify gives it, for the two store checks below
           echo "THEME_ROLE=$role" >> "$GITHUB_ENV"
 
@@ -204,7 +210,7 @@ jobs:
         if: ${{ !inputs.pull_only }}
         run: |
           # behind the store's password page nothing can be read. That is a warning when the target is a theme shoppers
-          # cannot see, and a stop, as before, for the live one or for a role this does not know
+          # cannot see, and a stop, as before, for the live one
           allow=""
           case "$THEME_ROLE" in unpublished|development) allow="--warn-locked" ;; esac
           set +e
@@ -384,7 +390,7 @@ jobs:
         run: |
           sleep 10
           # behind the store's password page nothing can be read. That is a warning when the target is a theme shoppers
-          # cannot see, and a stop, as before, for the live one or for a role this does not know
+          # cannot see, and a stop, as before, for the live one
           allow=""
           case "$THEME_ROLE" in unpublished|development) allow="--warn-locked" ;; esac
           set +e

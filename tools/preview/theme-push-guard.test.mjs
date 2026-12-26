@@ -65,7 +65,7 @@ async function steps({role, allowLive = false, answer = {status: 302, headers: {
   const server = http.createServer((req, res) => { res.writeHead(answer.status, answer.headers || {}); res.end(''); });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const bin = (name, body) => fs.writeFileSync(path.join(dir, name), '#!/bin/bash\n' + body + '\n', {mode: 0o755});
-  bin('shopify', `[ "$1 $2" = "theme list" ] && echo '[{"id": 42, "role": "${role}", "name": "Heartside copy"}]'`);
+  bin('shopify', `[ "$1 $2" = "theme list" ] && echo '${JSON.stringify([{id: 42, role, name: 'Heartside copy'}])}'`);
   bin('sleep', 'exit 0');
   // the real check, pointed at the stand-in store
   bin('node', `case "$1" in *handle-check.mjs) exec "${process.execPath}" "$@" --base "http://127.0.0.1:${server.address().port}" ;; esac\nexec "${process.execPath}" "$@"`);
@@ -123,9 +123,21 @@ test('theme push: a live theme without allow_live_theme is refused before anythi
     assert.match(r.before.out, /::error::A product address is broken/);
     assert.equal(r.after.code, 1, r.after.out);
   }
-  // a role the workflow does not know is treated as the live one
-  const odd = await steps({role: 'archived'});
-  assert.equal(odd.before.code, 1, odd.before.out);
+});
+
+// 26 Dec review: a role nobody planned for was stopped only while the store was locked. It stops at the first step now,
+// with the store open or locked, ticked or not, and a live theme spelled another way is never taken for a copy.
+test('theme push: a theme whose role is unknown, empty, missing or spelled another way is refused before the store is read, open or locked', async () => {
+  const open = {status: 200};
+  for (const role of ['archived', 'demo', '', undefined, 'LIVE', 'Live', 'MAIN', 'Unpublished', 'unpublished live']) for (const answer of [open, undefined]) for (const allowLive of [false, true]) {
+    const r = await steps({role, answer, allowLive});
+    const what = `${JSON.stringify(role)}, store ${answer ? 'open' : 'locked'}, allow_live_theme ${allowLive}`;
+    assert.equal(r.refuse.code, 1, what + ': ' + r.refuse.out);
+    assert.match(r.refuse.out, /::error::Unknown theme role\. Nothing was pushed\./, what);
+    assert.equal(r.before, undefined, what);
+  }
+  // the roles it was written for still pass this step
+  for (const [role, allowLive] of [['unpublished', false], ['development', false], ['live', true], ['main', true]]) assert.equal((await steps({role, allowLive})).refuse.code, 0, role);
 });
 
 test('theme push: no theme id or store address in its echo lines, summary or artifact name', () => {
