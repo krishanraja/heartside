@@ -10,12 +10,15 @@
 // override of Helio's cart-products snippet and cart template refer to Helio snippets,
 // translations and sections that live only in the full theme. They are printed as inherited,
 // never hidden. Anything not on the list is introduced and fails the run.
+//
+// Shopify's own list of tags, objects and settings is fetched first, and read whole, by theme-docs.mjs.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { check } from '@shopify/theme-check-node';
+import { fetchThemeDocs } from './theme-docs.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = path.resolve(here, '..', '..', 'shopify');
@@ -33,6 +36,10 @@ fs.writeFileSync(path.join(theme, 'locales', 'en.default.json'), '{}\n');
 // the stub layout gets Heartside's head the way the guarded push gives Helio's (head-heartside.mjs), so
 // snippets/hs-head.liquid is checked as rendered, not reported as orphaned
 execFileSync(process.execPath, [path.resolve(here, '..', '..', '.github', 'scripts', 'head-heartside.mjs'), path.join(theme, 'layout', 'theme.liquid')], { stdio: 'ignore' });
+
+const docs = path.join(dir, 'docs');
+await fetchThemeDocs(docs);
+process.env.SHOPIFY_TLD_ROOT = docs; // Theme Check reads these files and downloads nothing itself
 
 const offenses = await check(theme);
 const ours = offenses.filter((o) => !/layout\/theme\.liquid|config\/|locales\//.test(o.uri));
