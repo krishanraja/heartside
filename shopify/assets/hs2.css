@@ -1174,7 +1174,7 @@ product-card quick-add-component button { display: none !important; }
 .hs-journey__intro { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 6px; background: #FFFDF9; box-shadow: 0 0 0 1px #E2D4C8; }
 .hs-journey__intro[hidden], .hs-journey__card[hidden] { display: none; }
 .hs-journey__intro p { margin: 0; font-size: 16px; line-height: 1.45; }
-.hs-journey .hs-journey__go, .hs-journey .hs-journey__go:visited { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 6px; background: var(--hs-buy, #9E1A45); color: var(--hs-on-buy, #FAF3EB); font-family: var(--hs-serif, Georgia, serif); font-weight: 600; font-size: 18px; text-decoration: none; }
+.hs-journey .hs-journey__go, .hs-journey .hs-journey__go:visited { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 6px; background: var(--hs-buy, #9E1A45); color: var(--hs-on-buy, #FAF3EB); font-family: var(--hs-serif, Georgia, serif); font-weight: 700; font-size: 18px; text-decoration: none; }
 .hs-journey .hs-journey__go:hover { background: var(--hs-buy-hover, #86153A); }
 .hs-journey__here { min-height: 44px; border: 0; background: none; color: #5A4A44; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .hs-journey__card { display: flex; flex-direction: column; border-radius: 6px; background: #FFFDF9; box-shadow: 0 0 0 1px #E2D4C8; padding: 4px 16px; }
@@ -1506,6 +1506,7 @@ html.hs2-has-next #buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) 
 .hs-journey__line { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
 /* the same label as the fields under it (Color, Photo, Text) */
 .hs-art-choices label { font-size: 15px; font-weight: 700; }
+.hs-art-choices select { font-weight: 400; }
 .hs-art-choices select, #buy .tee-form-wrapper input:not([type="radio"]):not([type="checkbox"]), #buy .tee-form-wrapper select, #buy .tee-form-wrapper textarea { font-size: 16px; }
 
 /* journey mode (hs-journey-choose.css has the rest): the store header steps aside before it can paint (5 Nov) */

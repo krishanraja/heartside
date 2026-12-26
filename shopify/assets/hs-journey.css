@@ -120,9 +120,9 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 .hsj-tones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
 /* the four tones share the one burgundy: the icon and the word tell them apart, as on every other choice */
 .hsj-tone { --c: var(--accent); appearance: none; height: 56px; border: 1.5px solid var(--outline); border-radius: 6px; background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 14px; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; }
-.hsj-tone__ico { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+/* the icon stands on the row itself, with no tile behind it */
+.hsj-tone__ico { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; flex: none; color: var(--c); }
 .hsj-tone.is-on { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, #fff); box-shadow: inset 0 0 0 1px var(--c); }
-.hsj-tone.is-on .hsj-tone__ico { background: var(--c); color: #fff; }
 
 /* the look: six equal style cards */
 .hsj-styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
