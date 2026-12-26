@@ -1,0 +1,15 @@
+# Heartside thank-you survey: an extension-only custom app for the Heartside store (no scopes).
+# client_id is filled by `shopify app config link` the first time it is deployed (README.md). Not deployed.
+client_id = ""
+name = "Heartside thank-you survey"
+application_url = "https://heartside.io"
+embedded = false
+
+[access_scopes]
+scopes = ""
+
+[auth]
+redirect_urls = ["https://heartside.io"]
+
+[build]
+include_config_on_deploy = true
