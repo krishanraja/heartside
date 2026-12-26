@@ -59,6 +59,8 @@ const STANDIN = '<script>(' + (() => {
 let server, base, browser, cart = [];
 before(async () => {
   server = http.createServer((req, res) => {
+    // a real page on this origin, for the photo store: an empty 404 can open the browser's own error page instead
+    if (req.url === '/robots.txt') { res.writeHead(200, {'Content-Type': 'text/plain'}); return res.end('User-agent: *'); }
     const u = new URL(req.url, 'http://x');
     if (u.pathname === '/cart.js') { res.writeHead(200, {'Content-Type': 'application/json'}); return res.end(JSON.stringify({items: cart})); }
     if (u.pathname === '/__add') { cart.push({handle: u.searchParams.get('h')}); res.writeHead(200); return res.end('ok'); }

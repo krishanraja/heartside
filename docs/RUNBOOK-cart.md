@@ -65,4 +65,4 @@ Krish, 6 November: "How do we make this pipeline completely antifragile so that 
   - A photo of more than one dog: the buyer taps "Paint this photo anyway" when the store asks.
   - When the store is behind its password no buyer starts, nothing is painted and no issue is touched. The run is red, because nothing was checked, and its log says the store is locked.
   - To run one buyer by hand: `node tools/preview/real-buyer.cjs p04-bob`.
-- **The cart path** (`tools/preview/cart-path-check.mjs`, in the same hourly guard since 6 Nov): asks the checkout-picture service about a made-up design and the `HS_CANARY_DESIGN_ID` design. A failure opens or updates the same one issue.
+- **The cart path** (`tools/preview/cart-path-check.mjs`, in the same hourly guard since 6 Nov): asks the checkout-picture service about a made-up design and the `HS_CANARY_DESIGN_ID` design. A failure opens or updates the same one issue. If it says the store is behind its password, check that lock in Shopify first; the products and the stock have not been looked at.

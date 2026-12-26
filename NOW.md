@@ -22,7 +22,7 @@ never_publish: [any credential or the name of any credential, the Shopify store 
 
 ## What it is
 
-Heartside's current core is an illustrated mug, a word-free sherpa blanket, and a portrait available unframed or framed. Every gift is artwork only, with no words printed on it (Ruling, Krish, 2026-10-31); the note in the dog's voice comes in the box and on a free digital card. Buddy, the brand's dachshund host, gathers the buyer's details, and Teeinblue prepares personalized artwork for Printful production with manual order review. The ornament is on hold, the pillow is a conditional pilot, and the book is planned for 2027. Theme code is in `shopify/` and text workflows in `n8n/`. Lead line: "Your dog loves you too." The 21 October positioning and handoff files are historical snapshots; do not use their old range or prices.
+Heartside's current core is an illustrated mug, a word-free sherpa blanket, and a portrait available unframed or framed. Every gift is artwork only, with no words printed on it (Ruling, Krish, 2026-10-31); the note in the dog's voice comes in the box and on a free digital card. Buddy, the brand's dachshund host, gathers the buyer's details, and Teeinblue prepares personalized artwork for Printful. Ordinary paid orders go to print with nobody looking first; a person is asked only when an order has something the workflow cannot handle, such as an Artist's touch (`docs/SELLING.md`). The ornament is on hold, the pillow is a conditional pilot, and the book is planned for 2027. Theme code is in `shopify/` and text workflows in `n8n/`. Lead line: "Your dog loves you too." The 21 October positioning and handoff files are historical snapshots; do not use their old range or prices.
 
 ## Who it is for and why it matters for Mindmake
 
@@ -30,7 +30,7 @@ The buyer is a US dog owner looking for a gift that sounds like their dog (`docs
 
 Angles a writer can use:
 
-- **The AI never has the last word.** The text workflows include guard code, and Teeinblue orders remain on manual review. The independent live acceptance prompt checks the published version and actual order behavior.
+- **The AI never has the last word.** The text workflows include guard code that can refuse what the AI wrote. That is code, not a person: ordinary paid orders are confirmed with nobody looking (`n8n/NOTE-AND-CONFIRM.md`). The independent live acceptance prompt checks the published version and actual order behavior.
 - **Taste beats a passing test.** The current mug's landscape mockups require visual and print review. Historical mug mockup decisions are archived in `docs/history/`.
 - **A blind model test picked the writer.** On 22 Oct a voice lab ran held-out dogs across Gemini, OpenAI and Claude (`14cbf98`), and Krish then ruled that Claude Sonnet writes the whole note (`17a800c`).
 - **Docs that lied about the product.** The buyer's hidden chat answers were documented as reaching each order, and never did until 21 Oct (`5440649`).
@@ -39,9 +39,9 @@ Objection it answers: "AI-written personalization is generic." The record shows 
 
 ## Where it is right now (as of 2026-12-26)
 
-The range is built and the shop is shut. The mug ($45), the portrait ($59 unframed, $119 framed) and the word-free sherpa blanket ($129) are active in Shopify at those prices (read 21 December), and the storefront password is on. One paid order has come through since 19 October: #1013, $45, in the week of 2 November, delivered on 8 November (`docs/SELLING.md`). Fulfilment stays on manual review. A fee-free test order produced a print file, never a physical sample, so make no claim about physical quality until the real blanket sample is inspected; that order is Krish's to place.
+The range is built and the shop is shut. The mug ($45), the portrait ($59 unframed, $119 framed) and the word-free sherpa blanket ($129) are active in Shopify at those prices (read 21 December), and the storefront password is on. No customer has bought through the site yet. The one paid order since 19 October, #1013 for $45, was Krish's own, delivered on 8 November (`n8n/MARK-FULFILLED.md`). Paid orders are sent to Printful and confirmed on their own; a person is asked only about the exceptions in `n8n/SEND-TO-PRINTFUL.md`. A fee-free test order produced a print file, never a physical sample, so make no claim about physical quality until the real blanket sample is inspected; that order is Krish's to place.
 
-**Payments:** switched off for mock orders on 28 October and noted as restored on 29 October. The paid order above came after that, so buyers could pay then. No payment settings readback is recorded: read them once more before the site reopens (Part 0 of the [CoWork prompt](docs/review/COWORK-LIVE-ACCEPTANCE.md)).
+**Payments:** switched off for mock orders on 28 October and noted as restored on 29 October. Krish's own order above was paid after that, so checkout took a payment then. No payment settings readback is recorded: read them once more before the site reopens (Part 0 of the [CoWork prompt](docs/review/COWORK-LIVE-ACCEPTANCE.md)).
 
 **The 28 October acceptance fixes** (PR [#65](https://github.com/krishanraja/heartside/pull/65), record [`docs/evidence/2026-10-28-acceptance-fixes.md`](docs/evidence/2026-10-28-acceptance-fixes.md)) reached buyers on 30 October. The one-screen journey (Track B) was built from Krish's 29 October brief and is live since 2 November.
 
@@ -49,6 +49,8 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- this file and the sell sheet now say the same two things as the workflow records: ordinary paid orders go to print with nobody looking, and the one completed paid order, #1013, was Krish's own. The shop's pages still say a person checks every order. (2026-12-26)
+- the hourly cart check now says when the store is locked instead of calling the mug out of stock, and treats no answer as unknown instead of a failed check. This is the useful part of pull request 187, which is closed. Test tools only. (2026-12-26)
 - The homepage can open on a line in the dog's voice before it asks for a photo. It is built and switched off, and it is not on the live theme. With the switch off, every rendered page is the same as before. shopify/README.md says how to switch it on, read the test and stop it. (2026-12-26)
 - Krish approved the homepage's words-first screen on 26 December, and it is built, switched off, in its own pull request that waits for the shop to reopen. The test it is for is graded B, 14 of 18, one point short of an A. All nine people quoted on the homepage paid for their gift, and Krish had asked each of them; nobody has bought unasked, and nobody has bought through the shop. Of November's 543 visits from social, 392 carry a tag that looks like a Meta ad's number and stayed 3 seconds on average, so they say little about the homepage. The record is docs/evidence/2026-12-25-value-proposition.md. (2026-12-26)
 - Krish approved the drawing of the question "How did you first hear about Heartside?" for the page after paying. It is built as drawn and switched off, in `shopify/apps/thank-you-survey`. It sends one word and nothing about the buyer. On made-up answers the counts reach `tools/readback`. It has not run in a real checkout. (2026-12-26)
@@ -73,7 +75,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): On the day Krish reopens the shop, and with his yes to the test, a session pushes the theme, sets the switch to "Only for ?first=words" and gives each version its own link.
+- Next (2026-12-26): Krish decides whether a person checks each order before it prints, or the shop stops saying so.
 - **Before the site reopens,** a session prepares, and ships only after Krish lifts the pause: the cause of the four real-buyer failures (#139), the passed December 4 date out of the gift screen, the help chat, the homepage FAQ and the answer articles, the ended Christmas card off sale, and a payments readback. Draft #187 (cart guard evidence) waits for the same word.
 - **Waiting on Krish:**
   - **The 19 December ledger ask** (why the store is behind /password) is answered: the password setting is on, and Krish paused the site the next day. Who switched it on is not recorded. Krish can clear the ask.
@@ -92,7 +94,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
     - Ruling (Krish, 2026-11-05): he runs Facebook ads, so the blanket keeps its studio photo as its variant picture, and checkout's nested line keeps showing that example blanket. The dog-free tile CoWork attached that day was taken off the same day: the variant picture is the studio photo again and the tile is no longer on the product (it stays in Shopify Files). The mug and the portrait show an example dog there too, for the same reason;
     - the taste and trust calls in section 7 of the record, and whether to spend paints proving a mug brief that puts the dog's face on the front.
 - **Open finding:** three never-publish items have been in public repository files since early October. The Shopify store handle is in two workflow files, the n8n builder and the workflows and guards it generates, the order QC script with its test and setup guide in `tools/qc/`, archived prompts, handoffs and store notes in `docs/archive/` and `docs/history/`, and dated evidence prompts and a report in `docs/evidence/`. Teeinblue campaign ids are in `design/teeinblue/mug-v3/README.md` and dated evidence reports. The n8n instance address and the two chat webhook addresses are the setting defaults in `shopify/sections/hs3-chat.liquid`, and are also in one dated evidence record and three history files; the chat calls those webhooks from the buyer's browser, so any visitor can see them. None is a credential. Moving the handle to a repository variable, a private n8n origin list and placeholders in the order QC files, taking the webhook defaults out of the section in favor of the theme setting, and removing the handle, the ids and the addresses from the documents, is proposed as a separate task.
-- North Star check (2026-12-26): recalibration proposed. The ladder keeps climbing to $50,000 by 22 February 2027 while the site is paused and takes no orders; Krish sets the number to paused for as long as the site is, or gives it a new start date when it reopens.
+- North Star check (2026-12-26): holds.
 
 ## Read next
 
