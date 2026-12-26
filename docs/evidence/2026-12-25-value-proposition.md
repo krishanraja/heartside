@@ -14,11 +14,13 @@ Sell what the dog says, and let the painting and the gift carry it. That is a di
 
 **First, one fact only Krish has:** did any of the nine people quoted on the homepage pay for their gift? If at least one did, unprompted, the grade can rise and the test below can be prepared for reopening day. If none did, something smaller comes first: ten dog owners he knows read a line in their own dog's voice, and he counts who asks for theirs.
 
-**Answered on 26 December.** Krish: yes, at least one of the nine paid. How many, how much and whether they bought unprompted is not on record, and it was not through this store. The test's grade rose to B.
+**Answered on 26 December.** Krish: all nine paid, and he had asked each of them. None of the payments went through this store. The test's grade rose to B.
 
 **The screen is approved and built, switched off.** Krish, 26 December, on the working preview (https://claude.ai/artifact/5cAobeMifrWnhmHwNSwyKH, a private page of his): "yes, build it switched off and open the pull requests, and move it to an A". The build is its own pull request, with the `keep` label, so it waits for the shop to reopen. It uses the store's own 16 lines for place and feel (`LINES` in `shopify/assets/hs-journey.js`). With the switch off, every rendered page is the same as before. How to switch it on, read it and stop it is in `shopify/README.md` on that branch.
 
-**The grade is B, 13 of 18, and not yet an A.** Building it moved the seven-day test from 2 to 3. An A needs 15, and the missing points are facts about people, not work: which of the nine paid and how much (buyer pays now, 2 to 3), and whether one of them came without being asked (shown pull, 1 to 2 or 3).
+**The grade is B, 14 of 18, one point short of an A.** Krish, 26 December: all nine quoted people paid, and none came without being asked. Building the screen moved the seven-day test from 2 to 3, and nine named buyers move "buyer pays now" to 3. "Shown pull" stays at 1, because it counts people who act without being pushed and nobody has yet. One such person takes the card to an A. What they paid is on the private card, not here.
+
+**What that says beyond the grade.** Every sale so far came from Krish asking someone, and 543 visits from social brought none. So the way of selling that is known to work is a person asking a person, which is also the North Star's "people who saw someone else's". The cheapest place to look for the first unasked buyer is around the nine gifts already given: who saw one, and did anyone ask about it. How many people Krish asked to get nine buyers is not on record.
 
 **Then the test:** a one-week split on reopening. Half of the visitors read a line in their dog's voice after three taps, before any photo is asked for, and half get today's homepage. Prices, gifts and every other idea stay frozen until it reads.
 
@@ -49,7 +51,7 @@ The growth engine's record is the source for the two bursts (`krishanraja/growth
 
 - **The words were the product until 31 October.** Version 3 (13 October) sold "the same words on a mug, a blanket, a print". On 31 October the gifts became artwork only, because the mock-ups looked stretched, and the note moved to the packing slip (200 characters at most, dropped when a backup print site takes the order) and to a digital card emailed to the buyer. On 5 November: no lettering on the Roast mug.
 - **The photo-first journey went live on 5 November.** Nearly all the social visitors came after it, so there is no reading of strangers on any earlier version to compare it with.
-- **All nine published customer quotes are about what the dog said or its personality.** The painting is named once (`docs/SELLING.md`). Krish confirmed on 16 November that all nine are real. Which of them paid, and for what, is not on record.
+- **All nine published customer quotes are about what the dog said or its personality.** The painting is named once (`docs/SELLING.md`). Krish confirmed on 16 November that all nine are real. All nine paid, after he asked them (Krish, 26 December).
 - **The store's research of 4 October already said it:** "A photo of your dog on a thing is a commodity." and "Nobody owns the dog's side of the relationship." (`docs/history/V2-FROM-THE-DOG-2026-10-04.md`).
 - **Today's first screen** shows the line "Your dog loves you too.", six example dogs on real gifts, the prices and one button (`shopify/sections/hs-journey.liquid`). The button asks for a photo. The visitor then picks a look, a feel, where the dog rules the house and the gifts, and only after that reads anything in the dog's voice. The untrue claim that a person checks every design is not on this screen; it is on the landing page for social visitors and other store pages (`docs/SELLING.md`).
 - **Reach was never there.** The growth engine's 55 live posts averaged 56 views (13 November), and 14 of 105 scheduled posts had a counted way to an order (24 December).
@@ -78,9 +80,9 @@ Each figure was read from the public page named. This session did not open the p
 - **A caution on AI-written words.** A University of Kent study (February 2026, about 4,000 UK participants) found that AI-written personal messages made senders seem less caring, even when they were open about it. About half of US adults say they would like a painting less on learning AI made it, and the young mind most (Pew, June 2025). The answer is to make the buyer's own answers and in-jokes the content, and to say plainly how it is made.
 - **Gifts for someone whose dog has died: not recommended.** This repository's rule is that grief is never used to sell. That market sells at about $10 to $35, one retailer says most buyers are the owners themselves, and AI-made memorial content draws the sharpest complaints on record.
 
-## The test (strategist gate: grade B, 13 of 18, since 26 December)
+## The test (strategist gate: grade B, 14 of 18, since 26 December)
 
-The card is `state/mvps/heartside/words-before-photo.json` in `krishanraja/strategist`. It was graded C, 10 of 18, on 25 December, and B, 13 of 18, on 26 December after Krish's answer and the build. Its weakest axis is still shown pull, 1 of 3: "find one person who acted or paid without being pushed."
+The card is `state/mvps/heartside/words-before-photo.json` in `krishanraja/strategist`. It was graded C, 10 of 18, on 25 December, and B, 14 of 18, on 26 December after Krish's answers and the build. Its weakest axis is still shown pull, 1 of 3: "find one person who acted or paid without being pushed."
 
 - **Bet:** at least 5 add-to-carts and the store's first order from a customer, from 250 US social visitors on the words-first arm, against 1 add-to-cart from 543 on the photo-first store.
 - **Buyer:** one half of a couple with a dog, on a phone, buying for a partner who loves that dog, with a dated occasion close.
@@ -109,7 +111,7 @@ Before the test starts, the work already listed in `NOW.md` for reopening has to
 
 ## Against the call
 
-- The evidence that the words win is nine quotes, and no customer has bought anything. The split may show the first screen makes no difference.
+- The evidence that the words win is nine quotes from people Krish asked to buy, and no customer has bought through the store. The split may show the first screen makes no difference.
 - No value proposition closes the gap to $50,000 by 22 February. The recalibration already proposed in `NOW.md` stands, and only Krish changes the number.
 - The case for staying paused is real: Mindmake leads the queue, and this must not become another build.
 
@@ -117,4 +119,4 @@ Before the test starts, the work already listed in `NOW.md` for reopening has to
 
 - **Method:** `krishanraja/strategist`, routed with `npx tsx src/cli.ts route`: stall diagnosis, value proposition, positioning, offer and pricing, MVP qualification, pre-mortem, decision memo. The insight desk did not run, because its own rule stops it when the stall is not the idea.
 - **Engines:** the divergence engine through Control Center: one free score (all eight candidate moves sat outside the consensus), one map and one challenge, about 31 cents by the engine's own count. The map listed several of this session's first ideas among the conventional answers, which is why the page names the category's shared assumptions and breaks two.
-- **Not done:** nobody has asked Krish yet whether any quoted customer paid. No council read (the session hit its model limit before an independent read finished). No search-volume data. No walk-through of the old words-first view. No humor read, because no final line was written; final words belong to the copy and humor owners. No buyer was spoken to.
+- **Not done:** no council read (the session hit its model limit before an independent read finished). No search-volume data. No walk-through of the old words-first view. No humor read, because no final line was written; final words belong to the copy and humor owners. No buyer was spoken to.
