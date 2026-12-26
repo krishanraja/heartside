@@ -1,0 +1,63 @@
+/* The homepage's first screen with the dog's words first (sections/hs-journey.liquid words_first, Krish, 26 Dec 2026).
+   Everything here waits for html.hsj-first, so the page without it is untouched. Colors, chips and type are the
+   journey's own (hs-journey.css). */
+.hsj-fw, [data-fw-on] { display: none; }
+html.hsj-first [data-fw-off] { display: none; }
+html.hsj-first [data-fw-on] { display: inline; }
+html.hsj-first .hsj-fw { display: block; }
+
+/* one still picture: no carousel, no name under it */
+html.hsj-first .hsj-hook .hss--hero .hss-ctl, html.hsj-first .hsj-hook .hss--hero figcaption, html.hsj-first .hsj-hook .hss--hero .hss-row--sets > li + li { display: none; }
+html.hsj-first .hsj-hook .hss--hero .hss-row--sets { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; overflow: hidden; margin: 0; padding: 0; }
+
+.hsj-fw__card { position: relative; z-index: 4; background: var(--surface); border: 1.5px solid var(--outline); border-radius: 16px; padding: 14px 18px 13px; box-shadow: 0 16px 28px -20px rgba(30, 23, 20, .5); }
+.hsj .hsj-fw__to { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted); }
+.hsj-fw__say { display: grid; margin: 4px 0 6px; }
+.hsj .hsj-fw__say > * { grid-area: 1 / 1; font-family: var(--serif); font-size: clamp(20px, 5.9vw, 25px); line-height: 1.24; letter-spacing: -.01em; text-wrap: balance; }
+/* measured at its own height: stretched, it would report the line beside it */
+.hsj-fw__size { visibility: hidden; align-self: start; }
+.hsj-fw__line { align-self: center; }
+.hsj-fw__line.is-fresh { animation: hsj-fw-in .34s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hsj-fw-in { from { opacity: .15; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.hsj .hsj-fw__sign { display: flex; align-items: center; gap: 7px; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 17px; line-height: 22px; color: var(--accent); }
+.hsj-fw__sign svg { flex: none; }
+
+.hsj-fw__ask { padding: 16px 0 12px; }
+.hsj-fw__top { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-bottom: 8px; }
+.hsj .hsj-fw__q { flex: 1; font-size: 17px; line-height: 22px; font-weight: 600; }
+.hsj .hsj-fw__q:focus { outline: none; }
+.hsj-fw__count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hsj-fw__back { appearance: none; border: 0; background: none; width: 44px; height: 44px; margin: -6px 0 -6px -12px; display: grid; place-items: center; border-radius: 22px; cursor: pointer; }
+.hsj .hsj-fw__done { color: var(--body); }
+/* the chosen chip keeps its width: no check slides in, so the row never re-wraps under a thumb */
+.hsj-fw .hsj-chip.is-on { padding: 0 16px; }
+.hsj-fw .hsj-chip[class*="hsj-tone--"] .hsj-ico { color: var(--c); }
+
+@media (max-width: 899px) {
+  html.hsj-first .hsj-hook .hss--hero .hss-fig img { height: var(--fw-pic, max(120px, calc(100svh - 580px))); min-height: 0; object-position: 60% 34%; }
+  html.hsj-first .hsj-hook__words { padding-bottom: 38px; }
+  html.hsj-first .hsj-hook__words .hsj-h1 { font-size: clamp(26px, 8.4vw, 38px); }
+  .hsj-fw { padding: 0 var(--m); }
+  .hsj-fw__card { margin-top: -24px; }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .hsj-fw__card { padding: 10px 16px 9px; }
+  .hsj .hsj-fw__say > * { font-size: clamp(18px, 5.3vw, 21px); }
+  .hsj-fw__ask { padding: 10px 0 8px; }
+  .hsj-fw__top { margin-bottom: 4px; }
+  .hsj .hsj-fw__sign { font-size: 15px; line-height: 20px; }
+  .hsj-fw .hsj-chip { height: 40px; padding: 0 12px; }
+  .hsj-fw .hsj-chip.is-on { padding: 0 12px; }
+}
+/* a very short phone: the button follows the question instead of lying over it */
+@media (max-width: 899px) and (max-height: 600px) {
+  html.hsj-first .hsj-hook .hsj-dock--pin { position: static; box-shadow: none; background: none; }
+  html.hsj-first:not(.hsj-focus):not(.hsj-routed) body:has(.hsj-dock--pin) { padding-bottom: 0; }
+}
+@media (min-width: 900px) {
+  html.hsj-first .hsj-hook .hss--hero { grid-row: 1 / span 5; }
+  .hsj-fw { max-width: 500px; padding-top: 24px; }
+  .hsj-fw__card { padding: 22px 26px; }
+  .hsj .hsj-fw__say > * { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .hsj-fw__line.is-fresh { animation: none; } }

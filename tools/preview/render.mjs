@@ -510,6 +510,13 @@ if (exists('index.bio.json')) {
 }
 // the rebuilt journey (29 Oct), previewed at /?view=journey until it replaces the homepage chat
 if (exists('index.journey.json')) written.push(await page('index-journey.html', 'index.journey.json', ctxFor('index.journey.json')));
+// the homepage with the dog's words first (26 Dec), off on the store: rendered as a link opens it and as everyone would see it
+if (exists('index.json')) for (const [file, value] of [['index-first-link.html', 'link'], ['index-first-on.html', 'on']]) {
+  written.push(await page(file, 'index.json', ctxFor('index.json'), (t) => {
+    for (const s of Object.values(t.sections)) if (s.type === 'hs-journey') s.settings = { ...s.settings, words_first: value };
+    return t;
+  }));
+}
 // the chat, the homepage until 29 Oct, kept one release for rollback at /?view=chat
 if (exists('index.chat.json')) written.push(await page('index-chat.html', 'index.chat.json', ctxFor('index.chat.json')));
 written.push(await cartPage('cart-empty.html', []));

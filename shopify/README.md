@@ -15,6 +15,31 @@ Before a theme change, inspect the current source and guarded workflow, identify
 - `tools/preview/preview-acceptance.mjs` checks the real store, live or an unpublished theme (`--theme`), the way a buyer meets it, without calling the paid AI or writing to a cart. Run it after every theme push; `live-gate.mjs` adds the layout checks.
 - The chat offers one Christmas reminder by email on the choose screen (Shopify's customer form, tags `newsletter` and `buddy-reminder`). Someone must send that reminder before the delivery cut-off.
 
+## 26 December: the dog's words first, switched off
+
+Krish, 26 December: yes to the screen, "build it switched off". Record: `docs/evidence/2026-12-25-value-proposition.md`. Not on the live theme. With the switch off, every page the preview renders is the same, byte for byte, as before it.
+
+- **What it is.** On the homepage's first screen, a line in the dog's voice is there from the first moment, and three taps change it: who it is for, where the dog rules the house, how it should feel. Then the button opens the photo step. The headline, the prices and the gifts are today's. The picture stands still, and the button says "See my dog painted".
+- **The switch.** `words_first` on the homepage's "HS journey" section, in the theme editor. **Off** (the default) prints nothing. **Only for ?first=words** shows it to a visitor whose link says so, and to nobody else. **For everyone** shows it to all, unless a link says `?first=photo`. The tab remembers which one it opened with.
+- **Nothing is asked twice.** A feel or a spot tapped here drops out of the later steps and reaches the painting as before. A question left open is still asked later. A gift "for me" is not asked who it is for on the gift page.
+- **The words** are the note's own (`LINES` in `assets/hs-journey.js`), read from there, so there is one copy and no model call.
+- **Files.** `snippets/hs-first-words.liquid`, `assets/hs-first-words.js`, `assets/hs-first-words.css`, and the parts in `sections/hs-journey.liquid`, `assets/hs-journey.js` (`HSJFirst`) and `assets/hs-attribution.js`. Test: `tools/preview/words-first.browser.test.mjs`.
+
+**To run the test, once Krish has reopened the shop and said yes to it.** Push the theme, set the switch to "Only for ?first=words", and give each version its own link and its own ad:
+
+| Version | Link |
+| --- | --- |
+| The dog's words first | `https://heartside.io/?first=words&utm_source=instagram&utm_medium=paid_social&utm_campaign=first_words` |
+| Today's | `https://heartside.io/?first=photo&utm_source=instagram&utm_medium=paid_social&utm_campaign=first_photo` |
+
+Read it in Shopify with ShopifyQL. Keep the version in `utm_campaign`: in November, visits through the profile link arrived with `utm_content` replaced by what looks like Meta's own ad number.
+
+```
+FROM sessions SHOW sessions, sessions_with_cart_additions, average_session_duration, bounce_rate WHERE utm_campaign IN ('first_words', 'first_photo') AND session_country = 'United States' GROUP BY utm_campaign SINCE 2027-01-11 UNTIL 2027-01-17
+```
+
+An order carries the version too, in its `hs_landing` attribute (`/?first=words`). Read the time on the page beside the carts: 392 of November's visits left after about 3 seconds, and a visitor who leaves that fast has not read either version. To stop, set the switch to Off.
+
 ## Prepared 22 December, not live: the December 4 promise ends by itself
 
 Waits for the reopening and the next guarded push.

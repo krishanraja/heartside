@@ -3,7 +3,7 @@
    that ends in the order: a buyer who taps a post, leaves, and comes back direct two days later reaches the
    order as direct. So when a page opens with utm_* in its address, this writes them to the cart's attributes,
    which Shopify copies to the order (Additional details, and note_attributes in the Admin API):
-     utm_source, utm_medium, utm_campaign, utm_content, utm_term, hs_landing (the page and its ?hook=),
+     utm_source, utm_medium, utm_campaign, utm_content, utm_term, hs_landing (the page, its ?hook= and its ?first=),
      hs_landed (the day, YYYY-MM-DD).
    The newest tagged visit wins, and a key it does not carry is cleared, so two campaigns never mix. Only
    campaign words travel: no click ids, no names, nothing typed. Nothing else in the theme writes cart
@@ -24,6 +24,8 @@
   var landing = window.location.pathname;
   if (q.get('view')) landing += '?view=' + clean(q.get('view'));
   if (q.get('hook')) landing += (landing.indexOf('?') === -1 ? '?' : '&') + 'hook=' + clean(q.get('hook'));
+  // which first screen the link asked for (hs-journey.liquid words_first), so an order says which one it began on
+  if (/^(words|photo)$/.test(q.get('first') || '')) landing += (landing.indexOf('?') === -1 ? '?' : '&') + 'first=' + q.get('first');
   attrs.hs_landing = clean(landing);
   var d = new Date();
   attrs.hs_landed = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
