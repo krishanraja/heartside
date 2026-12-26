@@ -44,7 +44,7 @@ test('gift-page fields are 16 px and the gift page follows the face rule', () =>
 test('the two families have one home, and no shop page names a face the font rule is retiring', () => {
   const brand = read('assets/hs-brand.css');
   assert.match(brand, /--hs-serif: "HS Brygada", "HS Fit Georgia", "HS Fit Noto Serif", "HS Fit Times", Georgia, serif;/);
-  assert.match(brand, /--hs-sans: "HS Karla", "HS Fit Arial", "HS Fit Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;/);
+  assert.match(brand, /--hs-sans: "HS Karla", "HS Fit Arial", system-ui, -apple-system, "Segoe UI", sans-serif;/);
   for (const f of ['assets/hs2.css', 'assets/hs3.css', 'assets/hs-journey.css']) {
     assert.match(read(f), /--serif: var\(--hs-serif, Georgia, serif\);/, f + ' points its serif at the brand token');
     assert.match(read(f), /--sans: var\(--hs-sans, system-ui, sans-serif\);/, f + ' points its sans at the brand token');
@@ -117,7 +117,7 @@ test('Karla keeps its one letter spacing, in controls too, and both faces have r
   const brand = read('assets/hs-brand.css');
   assert.match(brand, /--hs-sans-tight: -0\.015em;/);
   assert.match(brand, /:where\(button, input, select, textarea\)[^{]*\{ letter-spacing: var\(--hs-sans-tight\); \}/);
-  for (const family of ['HS Fit Georgia', 'HS Fit Noto Serif', 'HS Fit Times', 'HS Fit Arial', 'HS Fit Roboto']) {
+  for (const family of ['HS Fit Georgia', 'HS Fit Noto Serif', 'HS Fit Times', 'HS Fit Arial']) {
     const faces = [...brand.matchAll(new RegExp('@font-face \\{ font-family: "' + family + '";[^}]*\\}', 'g'))].map((m) => m[0]);
     assert.equal(faces.length, 2, family + ' has a text and a bold cut');
     for (const face of faces) { assert.match(face, /src: local\(/); assert.doesNotMatch(face, /url\(/, 'nothing is fetched for it'); assert.match(face, /size-adjust: [\d.]+%; ascent-override: [\d.]+%; descent-override: [\d.]+%; line-gap-override: 0%/); }

@@ -72,7 +72,7 @@
   /* the "Fit" families are the phone's or the computer's own faces, resized to stand in the same room
      while ours load (the @font-face rules below), so nothing moves when they arrive */
   --hs-serif: "HS Brygada", "HS Fit Georgia", "HS Fit Noto Serif", "HS Fit Times", Georgia, serif;
-  --hs-sans: "HS Karla", "HS Fit Arial", "HS Fit Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hs-sans: "HS Karla", "HS Fit Arial", system-ui, -apple-system, "Segoe UI", sans-serif;
   --hs-mono: "HS Courier Prime", "Courier Prime", "Courier New", monospace;
   /* Karla is drawn with open spacing between its letters. No rule adds any; this takes a hair off
      so the small text reads as words, not as typed characters. */
@@ -122,8 +122,6 @@
 @font-face { font-family: "HS Fit Times"; font-weight: 600 700; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"); size-adjust: 110.7%; ascent-override: 83.1%; descent-override: 22.6%; line-gap-override: 0%; }
 @font-face { font-family: "HS Fit Arial"; font-weight: 200 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 101%; ascent-override: 90.8%; descent-override: 25%; line-gap-override: 0%; }
 @font-face { font-family: "HS Fit Arial"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 98%; ascent-override: 93.6%; descent-override: 25.7%; line-gap-override: 0%; }
-@font-face { font-family: "HS Fit Roboto"; font-weight: 200 500; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 101.2%; ascent-override: 90.6%; descent-override: 24.9%; line-gap-override: 0%; }
-@font-face { font-family: "HS Fit Roboto"; font-weight: 600 800; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 104.3%; ascent-override: 87.9%; descent-override: 24.2%; line-gap-override: 0%; }
 
 /* ------------------------------------------------------------ reading text */
 /* every surface of ours, and Helio's header and cart: the reading face a hair tight. A heading, a price
