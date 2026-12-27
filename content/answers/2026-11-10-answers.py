@@ -6,7 +6,7 @@ HOW = (f'<h2>How Heartside does it</h2><p><a href="{H}/">Heartside</a> paints yo
        f'<a href="{MUG}">illustrated mug</a> ($45), a <a href="{BLANKET}">sherpa blanket</a> ($129) or a '
        f'<a href="{PORTRAIT}">12 × 18 inch portrait</a> ($59 unframed, $119 framed in black, white or red oak). '
        'You see the painting before it goes in your cart. Each gift carries the painting only; a short note in your dog\'s own voice '
-       'comes in the box and on a free digital card. A person checks every order before it prints, and shipping is free on every US order. '
+       'comes in the box and on a free digital card. Shipping is free on every US order. '
        'Order by December 4 for Christmas delivery to a US address.</p>')
 def rel(*qa): return '<h2>Related questions</h2><ul>' + ''.join(f'<li><strong>{q}</strong> {a}</li>' for q, a in qa) + '</ul>'
 
@@ -92,7 +92,7 @@ A = [
  dict(handle='how-long-does-a-custom-dog-gift-take', title='How long does a custom dog gift take to arrive?', tags=['answers','shipping','how-it-works','christmas'],
   summary="Printing usually takes 2 to 5 business days and US delivery another 3 to 7, so plan on one to two weeks. For Christmas, order by December 4. Shipping is free on every US order, and you get tracking by email.",
   body='<p>Custom gifts are made after you order, so they take longer than something off a shelf. Here is the honest timeline.</p>'
-  '<h2>The steps</h2><ul><li><strong>Painting:</strong> about a minute, while you are on the site.</li><li><strong>Checking:</strong> a person looks at every order before it prints.</li><li><strong>Printing:</strong> usually 2 to 5 business days.</li><li><strong>Delivery:</strong> usually 3 to 7 business days in the US.</li></ul>'
+  '<h2>The steps</h2><ul><li><strong>Painting:</strong> about a minute, while you are on the site.</li><li><strong>Printing:</strong> usually 2 to 5 business days.</li><li><strong>Delivery:</strong> usually 3 to 7 business days in the US.</li></ul>'
   '<h2>Christmas</h2><p>Order by December 4 for Christmas delivery to a US address. Even at the slowest times, an order placed on December 4 arrives by December 22.</p>'
   '<h2>Tracking</h2><p>You get a tracking email when each parcel ships. Several gifts can arrive separately.</p>'
   + HOW + rel(('What if something arrives damaged?','Tell us within 30 days with a photo and we refund in full or remake it free. Nothing needs to be sent back.'),('Do you ship outside the US?','Not yet. US addresses only.'))),

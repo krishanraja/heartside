@@ -46,7 +46,7 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Good.** The first live order was printed, shipped and delivered by 8 November ([the fulfilment record](../n8n/MARK-FULFILLED.md)).
 - **Bad.** The same order sat for six hours on 2 November because nothing sent it on. Its note was then cut at 200 characters and lost its signature, and Shopify never told the buyer it had shipped. Each cause was fixed by 10 November.
 - **Check.** None yet: the send, note, card and tracking workflows live only in n8n, with no copy here to test. It should be a copy of each with the private ids replaced, and a test that feeds it a long note, a foreign address and an order with no file.
-- **Judge.** By the records, nobody looks at an ordinary order before it prints. The store tells buyers a person does. See [Open](#open).
+- **Judge.** By the records, nobody looks at an ordinary order before it prints. Krish chose on 27 December to stop the store saying a person does. See [Open](#open).
 - **Last result.** The first live order, sent on 2 November and marked shipped on 10 November. No later reading is recorded here. How often the workflows run now is read live in n8n.
 - **Raise it.** Read the note workflow in n8n and copy its code into `n8n/` first, because it confirms the order and Printful charges at that step. Reading changes nothing. Test the 200-character rule on it. Then do the send workflow.
 - **Stop when.** Ten orders in a row need no rescue.
@@ -121,11 +121,11 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 
 - **Bar.** The same price everywhere. No passed date, no ended offer, and no promise the business does not keep. The store must earn at least 30% net overall ([economics](ECONOMICS.md)).
 - **Good.** [The sell sheet](SELLING.md) keeps a list of claims not to make beside the ones it makes.
-- **Bad.** 15 December: the page AI assistants read still offered a card and an order-by date that had passed (commit aa919f9). 24 December: "A person checks every order" was found to be untrue, and the store's pages still say it.
-- **Check.** Blocks the merge: `node --test tools/preview/prices-agree.test.mjs` and `node --test tools/preview/llms-txt.test.mjs` tie typed prices to `tools/preview/catalog.mjs`. `node tools/preview/copy-lint.mjs --baseline tools/preview/copy-lint-baseline.json` refuses retired names and prices. `python3 tools/economics/test_net_margin.py` proves the margin sums. Only the AI page is checked for passed dates. Nothing checks a claim, or the catalog against live Shopify.
+- **Bad.** 15 December: the page AI assistants read still offered a card and an order-by date that had passed (commit aa919f9). 24 December: "A person checks every order" was found to be untrue, after eight weeks on the store's pages.
+- **Check.** Blocks the merge: `node --test tools/preview/prices-agree.test.mjs` and `node --test tools/preview/llms-txt.test.mjs` tie typed prices to `tools/preview/catalog.mjs`. `node tools/preview/copy-lint.mjs --baseline tools/preview/copy-lint-baseline.json` refuses retired names and prices. `python3 tools/economics/test_net_margin.py` proves the margin sums. `node --test tools/preview/person-check.test.mjs` fails if the claim that a person checks every order comes back. Only the AI page is checked for passed dates. Nothing checks any other claim, or the catalog against live Shopify.
 - **Judge.** Whoever changes a claim shows the policy, setting or run that makes it true. Krish sets prices.
 - **Last result.** 24 December: every price agrees. The mug on its own is below the 30% floor in every modelled case.
-- **Raise it.** Settle the person-check claim. Then run the passed-date check in `tools/preview/stale-dates.mjs` over the chat, the journey and the homepage questions, once draft #191 has cleared the Christmas words.
+- **Raise it.** Take the claim that a person checks every order out of the live theme, the live chat in n8n and the answer articles in Shopify, once Krish lifts the pause.
 - **Stop when.** Every claim on the sell sheet names its proof.
 
 ### The homepage, landing and answer pages
@@ -199,7 +199,7 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 - **Which file prints.** The check exists since 24 December and sits outside the order path. The gap had been open since 28 October ([NOW.md](../NOW.md)).
 - **The three unexplained failed buyers.** They may be real buyers' failures too (issue #139).
 - **One sample of each gift.** Until one is held, nobody can claim physical quality ([sell sheet](SELLING.md)).
-- **True claims.** Put right the words about a person checking orders before the store reopens.
+- **True claims.** Get the changed words about who checks an order onto the live store before it reopens.
 
 ## Avoid
 
@@ -224,11 +224,11 @@ Until Krish lifts the pause, work here is documents, tests and prepared changes.
 | 4 December | Tests pinned to passed dates failed every pull request | The browser clock is fixed in the two files concerned (54bf292); no general check |
 | 15 December | A passed offer on the page AI assistants read | `tools/preview/llms-txt.test.mjs` |
 | 22 December | A weekly buyer "failed" because the script ignored the store's question | `tools/preview/real-buyer.test.mjs` |
-| 24 December | "A person checks every order" stayed up after orders began confirming themselves | no check yet: Krish decides which is to be true |
+| 24 December | "A person checks every order" stayed up after orders began confirming themselves | `tools/preview/person-check.test.mjs`, since 27 December, when Krish chose to change the words |
 
 ## Open
 
-- **Does a person look before printing?** Krish's move, before the store reopens. A person before the confirm step costs a look at every order and slows it to the next look. Changing the words means the theme, the chat and the answer pages.
+- **The old claim is still live.** Krish chose on 27 December to stop saying a person checks every order. The words are changed here. The live theme, the help chat in n8n and the answer articles in Shopify keep the old ones until he lifts the pause and they are updated.
 - **When the pause ends.** Krish's move ([NOW.md](../NOW.md)).
 - **Physical quality, colour and wash.** Nothing has been inspected. The real blanket order is Krish's to place, at the cost of one blanket.
 - **The Artist's touch.** A paid extra where an artist reworks the painting by hand. It is on sale whenever the store is open, and no order for one is recorded here, so its quality has never been judged. A session's move: when the first one comes, compare it with the original painting, and record the verdict without the pictures.
