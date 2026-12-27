@@ -1352,14 +1352,14 @@
     if (!n.self) h += '<div class="hs3-row hs3-ship"><span class="hs3-small">Ship to</span><button type="button" class="hs3-chip' + (S.shipTo === 'rec' ? ' is-on' : '') + '" data-hs3="ship" data-v="rec" aria-pressed="' + (S.shipTo === 'rec') + '">' + esc(n.rec) + '</button><button type="button" class="hs3-chip' + (S.shipTo === 'me' ? ' is-on' : '') + '" data-hs3="ship" data-v="me" aria-pressed="' + (S.shipTo === 'me') + '">Me</button></div>';
     // Publish an order-by date only after Printful confirms the current year's cutoff for
     // every selected variant and fulfillment route, including any gift bundle.
-    h += '<div class="hs3-dock"><p class="hs3-small hs3-center hs3-promise">Free US shipping on every order. A person checks every design before it prints.</p>';
+    h += '<div class="hs3-dock"><p class="hs3-small hs3-center hs3-promise">Free US shipping on every order. You see the painting before you buy.</p>';
     var label = c.count === 0 ? 'Pick a gift' : (c.count === 1 ? 'Personalize gift · ' + fmt(c.total) : 'Personalize ' + c.count + ' gifts · ' + fmt(c.total));
     if (core && c.count) label = c.count === 1 ? 'Personalize the ' + SHORT[selectedGifts()[0]].toLowerCase() + ' · ' + priceLabel(selectedGifts()[0]) : 'Personalize ' + c.count + ' gifts · ' + (c.range ? 'from ' : '') + (c.tier ? fmt(c.after) + ' after ' + c.tier + '% off' : fmt(c.total));
     else if (cfg.artworkCandidates && !blanketPurchaseEnabled()) label = c.count ? 'Review selected drafts' : 'Pick a draft';
     else if (cfg.artworkCandidates) label = !c.count ? 'Pick a gift or draft' : giftPurchasable(selectedGifts()[0]) ? 'Personalize ' + {mug:'mug',blanket:'blanket',print:'portrait'}[selectedGifts()[0]] + ' · ' + fmt(priceOf(selectedGifts()[0], c.others)) : 'Review draft';
     h += '<button type="button" class="hs3-btn" data-hs3="add"' + (c.count === 0 || c.missing.length ? ' disabled' : '') + '>' + esc(label) + '</button>';
     var days = daysToChristmas();
-    if (days && core) h += '<p class="hs3-small hs3-center hs3-countdown">' + days + (days === 1 ? ' day' : ' days') + ' to Christmas morning. Made to order, checked by a person, then shipped.</p>';
+    if (days && core) h += '<p class="hs3-small hs3-center hs3-countdown">' + days + (days === 1 ? ' day' : ' days') + ' to Christmas morning. Made to order, then shipped.</p>';
     if (c.missing.length) h += '<p class="hs3-small hs3-center" role="status">' + esc(c.missing.map(function (k) { return GN[k]; }).join(' and ')) + (c.missing.length > 1 ? ' are' : ' is') + ' not in the shop yet.</p>';
     h += '<button type="button" class="hs3-ghost" data-hs3="toShare">Save ' + esc(possessiveName(n.dog)) + ' ' + gifts + ' to your story</button></div>';
     return h;

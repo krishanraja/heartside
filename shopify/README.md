@@ -15,6 +15,12 @@ Before a theme change, inspect the current source and guarded workflow, identify
 - `tools/preview/preview-acceptance.mjs` checks the real store, live or an unpublished theme (`--theme`), the way a buyer meets it, without calling the paid AI or writing to a cart. Run it after every theme push; `live-gate.mjs` adds the layout checks.
 - The chat offers one Christmas reminder by email on the choose screen (Shopify's customer form, tags `newsletter` and `buddy-reminder`). Someone must send that reminder before the delivery cut-off.
 
+## 27 December, not live: the shop stops saying a person checks every order
+
+Ruling (Krish, 2026-12-27): "change the words so the shop stops saying a person checks". Ordinary paid orders go to print with nobody looking, so the pages now say what the buyer does: they see and approve the painting before they buy. `tools/preview/person-check.test.mjs` fails if the claim comes back. The paid Artist's touch keeps its line, because a person does look at those orders.
+
+Three things outside the theme still say it, and wait for the reopening: the help chat in n8n (load `n8n/help-chat.workflow.js`), the answer articles in Shopify, and any wording saved in the theme editor.
+
 ## 26 December: the dog's words first, switched off
 
 Krish, 26 December: yes to the screen, "build it switched off". Record: `docs/evidence/2026-12-25-value-proposition.md`. Not on the live theme. With the switch off, every page the preview renders is the same, byte for byte, as before it.

@@ -160,7 +160,7 @@
               {%- if block.settings.note != blank -%}<div class="hs2-product__ship">{{ block.settings.note }}</div>{%- endif -%}
               <div class="hs2-product__when" data-hs2-countdown="product"></div>
               {%- comment -%} the strongest reassurance on the site, beside the price (audit, 30 Oct) {%- endcomment -%}
-              {%- if native_artwork -%}<p class="hs2-product__promise">A person checks every order before it prints. Misprinted or damaged? Full refund or a free remake.</p>{%- endif -%}
+              {%- if native_artwork -%}<p class="hs2-product__promise">You see the painting before you buy. Misprinted or damaged? Full refund or a free remake.</p>{%- endif -%}
             </div>
             {%- comment -%} name and price first, then the one way in (audit, 30 Oct: the price sat a screen and a half down) {%- endcomment -%}
             {%- if native_artwork -%}{% render 'hs-journey', s: s %}{%- endif -%}
@@ -368,7 +368,7 @@
       "type": "fine", "name": "Policy lines", "limit": 1,
       "settings": [
         { "type": "text", "id": "line_ai", "label": "How it is made", "info": "Keep it true: no claim of a uniquely trained model.", "default": "Painted with leading AI image models, guided by Heartside's own breed and personality notes." },
-        { "type": "text", "id": "line_1", "label": "Line 1", "default": "A person checks every design before it prints." },
+        { "type": "text", "id": "line_1", "label": "Line 1", "default": "Made after you order." },
         { "type": "text", "id": "line_2", "label": "Line 2", "default": "Misprinted or damaged? Full refund or a free remake." },
         { "type": "text", "id": "link_label", "label": "Link to the Christmas order dates", "info": "Empty hides it. It goes to the homepage's Christmas order dates, so leave it empty while that section is off." }
       ]

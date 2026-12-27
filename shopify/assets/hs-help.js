@@ -29,7 +29,7 @@
   var A = {
     how: {
       q: 'How does it work?',
-      a: "You add one clear photo of your dog and answer a few taps about them. Our painter turns the photo into artwork in the look and feel you pick, and you see the painting before you buy. A person checks every order before it prints. In the box there is a short note in your dog's own voice, and you also get it as a free digital card.",
+      a: "You add one clear photo of your dog and answer a few taps about them. Our painter turns the photo into artwork in the look and feel you pick, and you see the painting before you buy. In the box there is a short note in your dog's own voice, and you also get it as a free digital card.",
       chips: ['prices', 'xmas', 'start']
     },
     prices: {
