@@ -165,8 +165,10 @@ test("2b. home: the reel stays on the first set until the second set's picture i
   held.push({re: /hs-hero-lab-/, ms: 6000});
   const {ctx, page, errors, reqs} = await home();
   try {
-    await page.goto(base + '/');
+    // count from the start of the visit: a picture on its way holds the window's load event back, so waiting for
+    // load first would let the held picture arrive before the clock starts
     const t0 = Date.now();
+    await page.goto(base + '/', {waitUntil: 'commit'});
     await page.waitForTimeout(4500);
     assert.equal(await onSet(page), 0, 'still the first set while the second picture is on its way');
     assert.deepEqual(pictures(reqs).filter(u => /hs-hero-(frenchie|doodle|dachshund|shepherd)-/.test(u)), [], 'the third set waits for the second');
