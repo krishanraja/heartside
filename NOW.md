@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-26
+as_of: 2026-12-27
 head: 0217e22
 lifecycle: live
 production_url: https://heartside.io
@@ -37,7 +37,7 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-26)
+## Where it is right now (as of 2026-12-27)
 
 The range is built and the shop is shut. The mug ($45), the portrait ($59 unframed, $119 framed) and the word-free sherpa blanket ($129) are active in Shopify at those prices (read 21 December), and the storefront password is on. No customer has bought through the site yet. The one paid order since 19 October, #1013 for $45, was Krish's own, delivered on 8 November (`n8n/MARK-FULFILLED.md`). Paid orders are sent to Printful and confirmed on their own; a person is asked only about the exceptions in `n8n/SEND-TO-PRINTFUL.md`. A fee-free test order produced a print file, never a physical sample, so make no claim about physical quality until the real blanket sample is inspected; that order is Krish's to place.
 
@@ -49,6 +49,7 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- Krish chose to stop saying a person checks every order. The shop's pages, the page AI assistants read, the help chat's instructions and the answer articles are changed in this repository, and a test fails if the claim comes back. Nothing is live: the shop is paused. (2026-12-27)
 - The theme source now sets the shop's pages in the look of the two brand pictures Krish approved, the social card and the end card: Brygada 1918 for titles, names, prices, filled buttons and the dog's own lines, Karla for everything read or filled in, and the burgundy #9E1A45 where the logo heart's pink was. An independent review on 26 December found faults in it, and they are fixed: the letter spacing, two headlines whose lines touched, the last pink focus rings, and buying buttons in two colours, now burgundy everywhere. The local preview also draws the header icon that is live, the dachshund, where it drew the old wordmark. It covers the home page and the journey, the gift pages and social landing pages, the cart, the header, menu and footer, the answers pages, the 404 and moved pages, the page behind the link in the social profiles and the first screen that opens on the dog's words (both built on 26 December, neither live), and the share pictures drawn in the browser. It is on the branch claude/shop-look. On 27 December the guarded push put it into a new unpublished copy of the live theme, made that day for it; the live theme, orders and prices were not touched. Every word, price and control is as it was. Printed things (the free card's page, the mug note) and checkout keep their type. It moves no number while the shop is shut: it is prepared work, so the shop looks like its own posts when it reopens. (2026-12-25)
 - The theme check on pull requests no longer fails when one of Shopify's public files arrives broken. It reads each file, asks again up to three times in all, and then uses the copy the checker ships with, as it already did with no network. This changes test tools only, so nothing ships to the store. (2026-12-26)
 - this file and the sell sheet now say the same two things as the workflow records: ordinary paid orders go to print with nobody looking, and the one completed paid order, #1013, was Krish's own. The shop's pages still say a person checks every order. (2026-12-26)
@@ -78,7 +79,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-25): before the shop reopens, Krish puts the Teeinblue app back on the store, then a session runs the guarded push into the unpublished copy again. Shopify's own app list no longer has Teeinblue (read on 27 December, 13 apps), and Shopify drops its block from the mug, blanket and portrait pages of any theme written while it is missing, so the copy cannot take a photo until then. Proof: the three product templates in the copy hold the app's block again, and one photo is painted there. Publishing stays his press.
+- Next (2026-12-27): when Krish lifts the pause, push the theme, load the help chat's new instructions into n8n and update the answer articles in Shopify.
 - **Before the site reopens,** a session prepares, and ships only after Krish lifts the pause: the cause of the four real-buyer failures (#139), the passed December 4 date out of the gift screen, the help chat, the homepage FAQ and the answer articles, the ended Christmas card off sale, and a payments readback. Draft #187 (cart guard evidence) waits for the same word.
 - **Waiting on Krish:**
   - **The 19 December ledger ask** (why the store is behind /password) is answered: the password setting is on, and Krish paused the site the next day. Who switched it on is not recorded. Krish can clear the ask.
@@ -97,7 +98,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
     - Ruling (Krish, 2026-11-05): he runs Facebook ads, so the blanket keeps its studio photo as its variant picture, and checkout's nested line keeps showing that example blanket. The dog-free tile CoWork attached that day was taken off the same day: the variant picture is the studio photo again and the tile is no longer on the product (it stays in Shopify Files). The mug and the portrait show an example dog there too, for the same reason;
     - the taste and trust calls in section 7 of the record, and whether to spend paints proving a mug brief that puts the dog's face on the front.
 - **Open finding:** three never-publish items have been in public repository files since early October. The Shopify store handle is in two workflow files, the n8n builder and the workflows and guards it generates, the order QC script with its test and setup guide in `tools/qc/`, archived prompts, handoffs and store notes in `docs/archive/` and `docs/history/`, and dated evidence prompts and a report in `docs/evidence/`. Teeinblue campaign ids are in `design/teeinblue/mug-v3/README.md` and dated evidence reports. The n8n instance address and the two chat webhook addresses are the setting defaults in `shopify/sections/hs3-chat.liquid`, and are also in one dated evidence record and three history files; the chat calls those webhooks from the buyer's browser, so any visitor can see them. None is a credential. Moving the handle to a repository variable, a private n8n origin list and placeholders in the order QC files, taking the webhook defaults out of the section in favor of the theme setting, and removing the handle, the ids and the addresses from the documents, is proposed as a separate task.
-- North Star check (2026-12-25): recalibration proposed. The 24 December proposal still stands and this change does not touch it: the ladder keeps climbing to $50,000 by 22 February 2027 while the site is paused and takes no orders; Krish sets the number to paused for as long as the site is, or gives it a new start date when it reopens.
+- North Star check (2026-12-27): holds.
 
 ## Read next
 
