@@ -1,12 +1,14 @@
 # Heartside Canva brand kit
 
-Current handoff: 27 October 2026. Drive paths updated 9 November 2026: every folder below sits directly under `Heartside/` (see `docs/SYNC.md`). Use the existing Canva Brand Kit named **Heartside**. This guide is a source checklist for building or correcting that kit; it does not claim the kit has already been updated.
+Current handoff: 27 December 2026 for the logo, colors and type; the product and content sections are the 27 October handoff. Every folder below sits directly under `Heartside/` (see `docs/SYNC.md`). Use the existing Canva Brand Kit named **Heartside**. This guide is a source checklist for building or correcting that kit; it does not claim the kit has already been updated.
 
 ## Import these identity assets
 
-- Logo: `01_Identity/heartside-logo.png` (the current Shopify logo). Use this as the primary brand logo. Small icon files come from [`brand-v5/`](brand-v5/README.md) (the dachshund with the heart letter, Krish, 2026-11-10), and are not substitutes for the wordmark.
-- Brand colours from the current storefront stylesheet: cream `#FBF6F1`, paper `#FFFDF9`, ink `#121010`, body brown `#3E322D`, muted brown `#5A4A44`, blush `#F0C0C0`, stamp red `#A8284E`, chestnut `#8A4A2B`. Use cream/paper and ink as the base. Blush and stamp red are accents, not background defaults.
-- Type: Fraunces for expressive headlines, DM Sans for body/UI, Courier Prime for note or paper details. The matching licensed font files and OFL licences are in `01_Identity/Fonts`. Cormorant Garamond belongs to historical work and has been moved out of the active font folder.
+Everything here is in the Drive folder `Heartside/1 Brand kit (permanent)`, made on 27 December 2026 in the look Krish approved from pictures on 25 December 2026. Start at its `00 START HERE.md`. Take nothing from `00_Brand-Assets`, or from the logo and icon files in `01_Identity`: they hold the earlier look.
+
+- Logo: `logos/heartside-dog-mark-on-light-1254w.png`, the dog on its burgundy square, on any ground. There is no logo in letters for this look: write the name beside it in Brygada 1918 Bold. Under 36 pixels use `icons/favicon-32.png` or `icons/favicon-16.png`.
+- Colors, from `colours/palette.txt`: cream `#FBF6F1`, paper `#FFFDF9`, ink `#121010`, body brown `#3E322D`, muted brown `#5A4A44`, burgundy `#9E1A45` with `#FAF3EB` words on it, blush `#F0C0C0`, chestnut `#8A4A2B`. Cream is for almost everything. Burgundy is the main button, one short message, and the second line of a headline.
+- Type: Brygada 1918 for headlines, names, prices and the dog's own words, Karla for reading, Courier Prime for paperwork. The font files and their licences are in `fonts/`.
 - Core line: **Your dog loves you too.** Brand name: **Heartside**. The brand's chat host is **Buddy**. A customer's dog has its own name; do not call the customer dog Buddy by default.
 
 ## Current products and image sources
@@ -29,7 +31,7 @@ Prices describe the live catalogue on 27 October. Check the storefront before pu
 - Use the dog's distinctive likeness and personality only when they come from an authorized real photo and answers. Never imply a generic gallery pug is a real customer or their exact preview. Do not manufacture reviews, customer photos, order outcomes, scarcity or delivery promises.
 - Use plain US English and warm, direct copy. Buddy is the guide, not the recipient dog. Avoid the old office/annual-review parody, old ornament and pillow offers, Biscuit host name, and old prices.
 - Keep the visual system warm, clear and product-led. Do not let decorative text overwhelm the dog's likeness or the product. Review every crop at phone size before publishing.
-- `03a_Social-Production` (the old `03_Social-and-Ads`) is where social creatives are iterated, not a current approved social template library; locked posts live in `03b_Social-Schedule`. Its older designs need review before reuse. The current Drive kit does **not** include an approved Buddy profile image or finished social templates.
+- `03a_Social-Production` (the old `03_Social-and-Ads`) is where social creatives are iterated, not a current approved social template library; locked posts live in `03b_Social-Schedule`. Its older designs need review before reuse. The kit has a picture of Buddy, and the profile picture is the dog mark, never Buddy. The kit's templates are proposed until Krish approves them, so use one only for a draft to show him.
 
 ## Canva setup order
 
