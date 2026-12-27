@@ -1,17 +1,22 @@
 {%- comment -%}
   Fonts, styles and script for the Heartside v2 sections. Every hs2- section renders
   this, so a section works wherever it is placed; the browser fetches each file once
-  and hs2.js guards against running twice. Fonts are self-hosted and subset to Latin:
-  Fraunces (headlines), DM Sans (UI), Courier Prime (paperwork). SIL Open Font License.
+  and hs2.js guards against running twice. Fonts are self-hosted and subset to Latin, all under the
+  SIL Open Font License (the licence texts are in tools/fonts/): Brygada 1918 for titles, names,
+  prices, buttons and the dog's own lines; Karla for everything read or filled in; Courier Prime
+  for paperwork. The rule for which face goes where is at the top of assets/hs-brand.css.
+  Fraunces and DM Sans are no longer declared here: nothing on the shop's pages uses them. Their
+  files stay in assets/ for the printed card's own page (sections/hs-card.liquid, which declares
+  them itself and is the page PDF.co prints), and the mug note still prints in Fraunces.
 {%- endcomment -%}
 {%- comment -%} hs-brand.css first: the brand tokens hs2.css and every HS section build on. Helio's cross-document view transitions flash on navigation, so pages with our sections switch them off. {%- endcomment -%}
-{{ 'hs-fraunces.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'hs-brygada.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 {{ 'hs-brand.css' | asset_url | stylesheet_tag }}
 <style>@view-transition{navigation:none}</style>
 <style>
-  @font-face { font-family: "HS Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap; src: url({{ 'hs-fraunces.woff2' | asset_url }}) format("woff2"); }
-  @font-face { font-family: "HS Fraunces"; font-style: italic; font-weight: 400 700; font-display: swap; src: url({{ 'hs-fraunces-italic.woff2' | asset_url }}) format("woff2"); }
-  @font-face { font-family: "HS DM Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url({{ 'hs-dmsans.woff2' | asset_url }}) format("woff2"); }
+  @font-face { font-family: "HS Brygada"; font-style: normal; font-weight: 400 700; font-display: swap; src: url({{ 'hs-brygada.woff2' | asset_url }}) format("woff2"); }
+  @font-face { font-family: "HS Brygada"; font-style: italic; font-weight: 400 700; font-display: swap; src: url({{ 'hs-brygada-italic.woff2' | asset_url }}) format("woff2"); }
+  @font-face { font-family: "HS Karla"; font-style: normal; font-weight: 200 800; font-display: swap; src: url({{ 'hs-karla.woff2' | asset_url }}) format("woff2"); }
   @font-face { font-family: "HS Courier Prime"; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'hs-courierprime-400.woff2' | asset_url }}) format("woff2"); }
   @font-face { font-family: "HS Courier Prime"; font-style: normal; font-weight: 700; font-display: swap; src: url({{ 'hs-courierprime-700.woff2' | asset_url }}) format("woff2"); }
 </style>

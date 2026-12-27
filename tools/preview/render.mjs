@@ -351,12 +351,18 @@ const readTemplate = (name) => JSON.parse(fs.readFileSync(path.join(theme, 'temp
 // Our own sections inside the capture (the memo bar, the company note) are cut out and rendered
 // from source instead, so the preview shows today's code. The capture's scrubbed image addresses
 // point at local files: the logo, and each menu card's product photo found by its alt text.
+// The capture is older than the header logo: Krish replaced the wordmark with the dachshund and its heart
+// letter on 10 November (docs/SYNC.md; design/brand-v5/README.md, "Live": heartside-icon-dachshund.png at
+// 44 px, 36 px on phones), so the preview draws that icon's own copy in the theme, assets/hs-icon.png, at
+// that size (fixtures/standin.css). It changes no store setting.
+const HEADER_LOGO = 'assets/hs-icon.png';
 const fixture = (name) => fs.readFileSync(path.join(fixtures, name), 'utf8');
 const altToSrc = new Map(Object.values(catalog).flatMap((p) => p.media).filter((m) => m.alt).map((m) => [m.alt, m.src]));
 const localImages = (html) => html.replace(/<img\b[^>]*>/g, (tag) => {
   if (!/cdn\.example/.test(tag)) return tag;
   const alt = (tag.match(/\salt="([^"]*)"/) || [])[1] || '';
-  const src = /header-logo__image/.test(tag) ? 'assets/hs-logo.png' : altToSrc.get(alt.replace(/&#39;/g, "'").replace(/&quot;/g, '"')) || 'assets/hs-logo.png';
+  const src = /header-logo__image/.test(tag) ? HEADER_LOGO : altToSrc.get(alt.replace(/&#39;/g, "'").replace(/&quot;/g, '"')) || 'assets/hs-logo.png';
+  if (src === HEADER_LOGO) tag = tag.replace(/\swidth="\d+"/, ' width="44"').replace(/\sheight="\d+"/, ' height="44"');
   return tag.replace(/\ssrcset="[^"]*"/, '').replace(/\ssrc="[^"]*"/, ` src="${src}"`);
 }).replace(/(data-featured-media-url=")\/\/cdn\.example\/[^"]*"/g, '$1"');
 const helio = (() => {

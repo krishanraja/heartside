@@ -3,5 +3,114 @@
     "Fraunces",
     "DM Sans"
   ],
-  "exceptions": []
+  "exceptions": [],
+  "where_they_remain": {
+    "as_of": "2026-12-25",
+    "note": "Both faces stay listed because both are still in use in this repository. Neither is on a shop page any more: since 25 Dec 2026 no storefront stylesheet, section, snippet or script sets either one, and tools/preview/gift-page-audit.test.mjs fails if one does. A face leaves the list above when the groups below hold only print, the names of things and records. Each list is every tracked file that names the face (scanned the way scripts/fonts/font-rule.mjs in ai-harness scans, 25 Dec 2026). The checker reads only the two keys above; this key is for people.",
+    "Fraunces": [
+      {
+        "what": "printed things, out of scope until a printed proof is approved: the free card's page that PDF.co prints, the mug note and its width table, print previews and print QC",
+        "files": [
+          "shopify/sections/hs-card.liquid",
+          "shopify/assets/hs-card.css",
+          "shopify/assets/hs-fraunces.woff2",
+          "shopify/assets/hs-fraunces-italic.woff2",
+          "tools/fonts/HS-Fraunces-Text.ttf",
+          "tools/fonts/HS-Fraunces-Italic.ttf",
+          "tools/fonts/HS-Fraunces-SemiBold.ttf",
+          "tools/fonts/build_note_widths.py",
+          "shopify/assets/hs3.js",
+          "tools/preview/hs3-lines.mjs",
+          "tools/preview/print.mjs",
+          "tools/qc/mug_qc.py",
+          "tools/realphoto/wrap_mug.py"
+        ]
+      },
+      {
+        "what": "the font build for the printed card's page",
+        "files": [
+          "tools/build_shopify_assets.py",
+          "tools/fonts/Fraunces[opsz,wght].ttf",
+          "tools/fonts/Fraunces-Italic[opsz,wght].ttf"
+        ]
+      },
+      {
+        "what": "pictures and films drawn by tools, not redrawn yet: the shop's share image, the social cover art, the checkout tiles, the reels",
+        "files": [
+          "tools/print-art/share_card.py",
+          "tools/print-art/social_ads.py",
+          "tools/build_checkout_tiles.mjs",
+          "tools/content/reel.py",
+          "tools/content/fonts/Fraunces.ttf",
+          "tools/reel/build_launch_reel.py"
+        ]
+      },
+      {
+        "what": "names only: the test that refuses the face on shop pages, and two comments",
+        "files": [
+          "tools/preview/gift-page-audit.test.mjs",
+          "shopify/snippets/hs2-head.liquid",
+          "tools/preview/live-gate-handles.test.mjs"
+        ]
+      },
+      {
+        "what": "records: older designs and a capture of the live header",
+        "files": [
+          "design/Main.dc.html",
+          "design/Poster.dc.html",
+          "design/prototype-v3/Main.dc.html",
+          "design/brand-v3/share-card.html",
+          "tools/preview/fixtures/helio-header.html"
+        ]
+      }
+    ],
+    "DM Sans": [
+      {
+        "what": "printed things, out of scope until a printed proof is approved: the free card's page that PDF.co prints, and print QC",
+        "files": [
+          "shopify/sections/hs-card.liquid",
+          "shopify/assets/hs-card.css",
+          "shopify/assets/hs-dmsans.woff2",
+          "tools/qc/mug_qc.py"
+        ]
+      },
+      {
+        "what": "the font build for the printed card's page",
+        "files": [
+          "tools/build_shopify_assets.py",
+          "tools/fonts/DMSans[opsz,wght].ttf",
+          "tools/fonts/DMSans-Regular.ttf",
+          "tools/fonts/DMSans-Medium.ttf"
+        ]
+      },
+      {
+        "what": "pictures and films drawn by tools, not redrawn yet: the shop's share image, the social cover art, the favicon and brand assets, the ornament, the reel",
+        "files": [
+          "tools/print-art/share_card.py",
+          "tools/print-art/social_ads.py",
+          "tools/build_favicon.py",
+          "tools/build_brand_assets.py",
+          "tools/build_ornament.py",
+          "tools/content/reel.py",
+          "tools/content/fonts/DMSans-var.ttf"
+        ]
+      },
+      {
+        "what": "names only: the test that refuses the face on shop pages, and one comment",
+        "files": [
+          "tools/preview/gift-page-audit.test.mjs",
+          "shopify/snippets/hs2-head.liquid"
+        ]
+      },
+      {
+        "what": "records: older designs and a capture of the live header",
+        "files": [
+          "design/Main.dc.html",
+          "design/prototype-v3/Main.dc.html",
+          "design/brand-v3/share-card.html",
+          "tools/preview/fixtures/helio-header.html"
+        ]
+      }
+    ]
+  }
 }

@@ -1426,12 +1426,12 @@
       else { x.fillStyle = '#EFE6DD'; x.fillRect(W / 2 - r, cy - r, 2 * r, 2 * r); }
       x.restore();
       x.fillStyle = '#121010';
-      x.font = '650 92px "HS Fraunces", Georgia, serif';
+      x.font = '700 92px "HS Brygada", Georgia, serif';
       wrap(x, n.dog + ' got ' + n.rec + ' something.', W / 2, 990, 900, 100);
       x.font = '400 46px "HS Courier Prime", "Courier New", monospace';
       var y = 1260;
       ['home', 'spot', 'meaning'].map(lineFor).filter(Boolean).forEach(function (l) { y = wrap(x, l, W / 2, y, 920, 60) + 76; });
-      x.fillStyle = '#8A4A2B'; x.font = 'italic 400 66px "HS Fraunces", Georgia, serif';
+      x.fillStyle = '#8A4A2B'; x.font = 'italic 600 66px "HS Brygada", Georgia, serif';
       x.fillText('Love, ' + n.dog, W / 2, Math.max(y + 40, 1600));
       x.fillStyle = '#5A4A44'; x.font = '400 40px "HS Courier Prime", "Courier New", monospace';
       x.fillText('heartside.io', W / 2, 1810);
@@ -1440,7 +1440,7 @@
       box.innerHTML = out ? '<img src="' + out + '" alt="' + esc(n.dog + ' got ' + n.rec + ' something. Love, ' + n.dog) + '" class="hs3-share__img">' : '<span class="hs3-small">The card could not be drawn on this phone.</span>';
       track('share_card', {});
     };
-    var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('650 92px "HS Fraunces"'), document.fonts.load('italic 400 66px "HS Fraunces"'), document.fonts.load('400 46px "HS Courier Prime"')]).catch(function () {}) : Promise.resolve();
+    var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 92px "HS Brygada"'), document.fonts.load('italic 600 66px "HS Brygada"'), document.fonts.load('400 46px "HS Courier Prime"')]).catch(function () {}) : Promise.resolve();
     ready.then(function () {
       var src = photoSrc();
       if (!src) { go(null); return; }

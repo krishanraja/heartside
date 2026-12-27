@@ -1,13 +1,14 @@
 /* Heartside v3: gifts from your dog (sections/hs3-chat.liquid, assets/hs3.js).
-   The brand book's look (27 Oct): cream paper, ink, stamp red, chestnut, Courier for the
-   words that print, Fraunces for names and the signature. Phone first; on a wide screen
+   The brand book's look (27 Oct): cream paper, ink, burgundy, chestnut, Courier for the
+   words that print, the display face for names and the signature (Brygada 1918 since 25 Dec 2026,
+   through hs-brand.css's tokens; this page is the rollback chat and took the tokens only). Phone first; on a wide screen
    the journey sits in a roomier column. The page scrolls like any page: one idea per screen,
    the primary action in the first phone viewport, no zoom and no locked body (Krish, 27 Oct).
    Fonts come from snippets/hs2-head. */
 .hs3 {
   --cream: #FBF6F1; --paper: #FFFDF9; --ink: #121010; --body: #3E322D; --muted: #5A4A44;
-  --line: #E2D4C8; --chestnut: #8A4A2B; --stamp: #A8284E; --blush: #F0C0C0; --pencil: #B9ADA4;
-  --serif: "HS Fraunces", Georgia, serif; --sans: "HS DM Sans", system-ui, -apple-system, sans-serif; --mono: "HS Courier Prime", "Courier New", monospace;
+  --line: #E2D4C8; --chestnut: #8A4A2B; --stamp: #9E1A45; --blush: #F0C0C0; --pencil: #B9ADA4;
+  --serif: var(--hs-serif, Georgia, serif); --sans: var(--hs-sans, system-ui, sans-serif); --mono: "HS Courier Prime", "Courier New", monospace;
   background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.4;
   -webkit-text-size-adjust: 100%;
   /* one side gutter on a phone: every line of text and every card edge starts here (28 Oct) */
@@ -15,7 +16,9 @@
 }
 .hs3 *, .hs3 *::before, .hs3 *::after { box-sizing: border-box; }
 .hs3 [hidden] { display: none !important; }
-.hs3 button { font-family: inherit; color: inherit; }
+/* one class only, so a button's own face and colour win: the main button is in the display face, and Back on the
+   dark share screen is cream */
+.hs3 :where(button) { font-family: inherit; color: inherit; }
 /* headings break into even lines and sentences never end on one lonely word (28 Oct); a name in a
    heading stays whole, hyphen and all (hs3.js wraps it in .hs3-nm) */
 .hs3 h1, .hs3 h2 { font-family: var(--serif); color: var(--ink); text-transform: none; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
@@ -28,8 +31,10 @@
 .hs3__frame { max-width: 480px; margin: 0 auto; min-height: calc(100svh - var(--hs2-clear, 98px) - 12px); display: flex; flex-direction: column; padding: 0 0 16px; scroll-margin-top: calc(var(--hs2-clear, 98px) + 12px); }
 .hs3--app .hs3__frame { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
 
-.hs3-eyebrow, .hs3-label { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--chestnut); }
-.hs3-label { font-size: 11px; letter-spacing: 0.09em; }
+/* the line under the headline, as on the home page: burgundy, in the display face */
+.hs3-subline { margin: -4px 0 0; font-family: var(--serif); font-size: clamp(20px, 5.6vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; color: var(--stamp); }
+.hs3-label { font-family: var(--mono); font-size: 13px; color: var(--chestnut); }
+.hs3-label { font-size: 13px; letter-spacing: 0; }
 .hs3-small { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 0; }
 .hs3-center { text-align: center; }
 .hs3-right { text-align: right; display: block; }
@@ -37,13 +42,13 @@
 .hs3-privacy { font-size: 12px; line-height: 1.45; color: var(--muted); margin: 4px 0 0; }
 
 /* buttons, chips */
-.hs3-btn { appearance: none; border: 0; border-radius: 14px; background: var(--ink); color: var(--cream) !important; font-size: 17px; font-weight: 600; min-height: 54px; padding: 0 20px; cursor: pointer; width: 100%; }
+.hs3-btn { appearance: none; border: 0; border-radius: 6px; background: var(--hs-buy, #9E1A45); color: var(--hs-on-buy, #FAF3EB) !important; font-family: var(--serif); font-size: 18px; font-weight: 600; min-height: 54px; padding: 0 20px; cursor: pointer; width: 100%; }
 .hs3-btn:disabled { background: #CFC4BB; cursor: default; }
 .hs3-btn--small { width: auto; min-height: 48px; font-size: 16px; flex: none; }
-.hs3-ghost { appearance: none; border: 1.5px solid var(--ink); border-radius: 14px; background: transparent; font-size: 15px; font-weight: 600; min-height: 48px; padding: 0 14px; cursor: pointer; width: 100%; }
+.hs3-ghost { appearance: none; border: 1.5px solid var(--ink); border-radius: 6px; background: transparent; font-size: 15px; font-weight: 600; min-height: 48px; padding: 0 14px; cursor: pointer; width: 100%; }
 .hs3-quiet { appearance: none; border: 0; background: transparent; color: var(--muted); font-size: 14px; min-height: 44px; padding: 0 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .hs3-quiet--light { color: var(--cream); }
-.hs3-chip { appearance: none; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 15px; font-size: 15px; line-height: 1.15; min-height: 44px; cursor: pointer; text-align: left; transition: background .2s, border-color .2s, transform .15s; }
+.hs3-chip { appearance: none; border: 1.5px solid var(--line); background: #fff; border-radius: 6px; padding: 10px 15px; font-size: 15px; line-height: 1.15; min-height: 44px; cursor: pointer; text-align: left; transition: background .2s, border-color .2s, transform .15s; }
 .hs3-chip:active { transform: scale(.97); }
 .hs3-chip.is-on { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 .hs3-chip--other { border-style: dashed; color: var(--muted); }
@@ -62,20 +67,20 @@
 /* the choose button answers the tap: pressed, with a turning ring, while the gift's page opens */
 .hs3-btn.is-busy { cursor: progress; transform: scale(.985); display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .hs3-btn.is-busy::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: hs3-spin .8s linear infinite; }
-.hs3-field { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 17px; font-family: var(--sans); background: #fff; color: var(--ink); min-height: 48px; }
+.hs3-field { width: 100%; border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 14px; font-size: 17px; font-family: var(--sans); background: #fff; color: var(--ink); min-height: 48px; }
 .hs3-field--mono { font-family: var(--mono); font-size: 15px; padding: 10px 12px; min-height: 44px; }
 .hs3-field.is-need { border-color: var(--stamp); }
 .hs3 :is(.hs3-btn, .hs3-ghost, .hs3-quiet, .hs3-chip, .hs3-tab, .hs3-opt, .hs3-field, .hs3-fan__item, .hs3-swatch, .hs3-bubble, summary, input[type="range"], a):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 .hs3-pills { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
-.hs3-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 13px; line-height: 1; }
+.hs3-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font-size: 13px; line-height: 1; }
 .hs3-pill svg, .hs3-tab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 
 /* first screen */
 .hs3-hero { display: flex; flex-direction: column; flex: 1; }
 .hs3-hero__copy { padding: 26px var(--g) 0; display: flex; flex-direction: column; gap: 12px; }
 .hs3-hero__h { font-weight: 650; font-size: clamp(40px, 12vw, 52px); line-height: 0.98; letter-spacing: -0.025em; }
-.hs3-hero__h em { font-style: italic; font-weight: 400; color: var(--stamp); }
+.hs3-hero__h em { font-style: normal; font-weight: inherit; color: inherit; }
 .hs3-hero__p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--body); }
 .hs3-hero__art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 26px 16px 4px; }
 .hs3-hero__foot { padding: 6px var(--g) 8px; display: flex; flex-direction: column; gap: 10px; }
@@ -84,11 +89,11 @@
 .hs3-peek { align-self: flex-start; display: flex; align-items: flex-end; gap: 6px; margin-top: 8px; animation: hs3-peek 4s ease-in-out infinite; }
 .hs3-bubble--peek { margin-bottom: 26px; font-size: 13.5px; padding: 8px 11px; }
 .hs3-fan { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 440px; align-items: end; }
-.hs3-fan__item { display: flex; flex-direction: column; gap: 2px; color: var(--ink); text-decoration: none; background: var(--paper); border-radius: 18px; padding: 6px 6px 9px; box-shadow: 0 16px 28px -18px rgba(30, 23, 20, .55), 0 0 0 1px #EFE6DD; transition: transform .25s ease; }
+.hs3-fan__item { display: flex; flex-direction: column; gap: 2px; color: var(--ink); text-decoration: none; background: var(--paper); border-radius: 6px; padding: 6px 6px 9px; box-shadow: 0 16px 28px -18px rgba(30, 23, 20, .55), 0 0 0 1px #EFE6DD; transition: transform .25s ease; }
 .hs3-fan__item--print { transform: rotate(-4deg) translateY(6px); }
 .hs3-fan__item--blanket { transform: rotate(4deg) translateY(6px); }
 .hs3-fan__item--mug { position: relative; z-index: 1; transform: translateY(-6px); }
-.hs3-fan__img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 13px; display: block; background: #EFE6DD; }
+.hs3-fan__img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; background: #EFE6DD; }
 .hs3-fan__name { font-weight: 600; font-size: 14px; padding: 4px 4px 0; }
 .hs3-fan__price { font-size: 13px; color: var(--muted); padding: 0 4px; }
 .hs3-trust, .hs3-countdown { text-align: center; }
@@ -98,27 +103,27 @@
 .hs3-beats { list-style: none; margin: 18px var(--g) 0; padding: 14px 0 0; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 10px; }
 .hs3-beats li { display: flex; align-items: center; gap: 12px; font-size: 16px; color: var(--body); }
 .hs3-beats__n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--cream); font-family: var(--mono); font-size: 13px; display: grid; place-items: center; }
-.hs3-demo { margin: 22px var(--g) 0; padding: 18px 16px 16px; background: #fff; border-radius: 24px; box-shadow: 0 0 0 1px #EFE6DD; display: flex; flex-direction: column; gap: 12px; }
+.hs3-demo { margin: 22px var(--g) 0; padding: 18px 16px 16px; background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px #EFE6DD; display: flex; flex-direction: column; gap: 12px; }
 .hs3-demo__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .hs3-demo__head strong { font-family: var(--mono); font-size: 13px; color: var(--chestnut); font-weight: 600; }
 .hs3-note--demo { position: relative; }
 .hs3-note--demo .hs3-line { font-size: 16px; min-height: 42px; }
-.hs3-demo .hs3-tone__row { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.hs3-demo .hs3-tone__row { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .hs3-demo input[type="range"] { flex: 1; accent-color: var(--chestnut); min-height: 44px; cursor: pointer; }
 /* the example paintings (examples_on): the slider moves the picture too, and one strip shows the same slider on every gift */
-.hs3-demo__art { position: relative; display: grid; aspect-ratio: 1 / 1; margin-top: 4px; border-radius: 16px; background: #F3EEE8; }
+.hs3-demo__art { position: relative; display: grid; aspect-ratio: 1 / 1; margin-top: 4px; border-radius: 6px; background: #F3EEE8; }
 .hs3-demo__art .hs3-example { top: 10px; right: 10px; }
-.hs3-demo__img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; border-radius: 16px; opacity: 0; transition: opacity 0.35s ease; }
+.hs3-demo__img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; border-radius: 6px; opacity: 0; transition: opacity 0.35s ease; }
 .hs3-demo__img.is-on { opacity: 1; }
-.hs3-range { position: relative; margin: 22px var(--g) 0; padding: 20px 16px 18px; background: #fff; border-radius: 24px; box-shadow: 0 0 0 1px #EFE6DD; display: flex; flex-direction: column; gap: 12px; }
+.hs3-range { position: relative; margin: 22px var(--g) 0; padding: 20px 16px 18px; background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px #EFE6DD; display: flex; flex-direction: column; gap: 12px; }
 .hs3-range__h { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.15; color: var(--ink); font-weight: 500; }
 .hs3-range .hs3-small { margin: 0; text-align: left; }
 .hs3-range__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .hs3-range__tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .hs3-range figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
-.hs3-range__img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; background: #F3EEE8; }
+.hs3-range__img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; background: #F3EEE8; }
 .hs3-range__tiles .hs3-range__img { aspect-ratio: 4 / 5; }
-.hs3-range figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.hs3-range figcaption { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .hs3-demo__img { transition: none; } }
 .hs3-legal { margin: 18px 0 0; padding: 4px var(--g) 8px; text-align: center; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
 .hs3-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -132,7 +137,7 @@ html:has(.hs-footer) .hs3-legal { display: none; }
 .hs3-head { transform-origin: 60px 60px; transition: transform .4s ease; }
 .hs3-biscuit.is-tilt .hs3-head { transform: rotate(-8deg); }
 .hs3-ear { transform-origin: 44px 34px; animation: hs3-ear 3.2s ease-in-out infinite; }
-.hs3-bubble { background: #fff; border: 1.5px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 10px 13px; font-size: 16px; line-height: 1.4; max-width: 310px; box-shadow: 0 6px 14px -10px rgba(30, 23, 20, .4); }
+.hs3-bubble { background: #fff; border: 1.5px solid var(--line); border-radius: 6px 6px 6px 4px; padding: 10px 13px; font-size: 16px; line-height: 1.4; max-width: 310px; box-shadow: 0 6px 14px -10px rgba(30, 23, 20, .4); }
 .hs3-prefix { color: var(--chestnut); }
 .hs3-dotty { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--chestnut); margin: 0 2px; animation: hs3-blink 1.1s infinite; }
 .hs3-dotty:nth-child(2) { animation-delay: .18s; } .hs3-dotty:nth-child(3) { animation-delay: .36s; }
@@ -149,7 +154,7 @@ html:has(.hs-footer) .hs3-legal { display: none; }
 .hs3-dot.is-on { background: var(--ink); }
 .hs3-count { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 44px; padding-right: 6px; text-align: right; }
 .hs3-spacer { width: 44px; }
-.hs3-brand { font-family: var(--serif); font-weight: 650; font-size: 18px; }
+.hs3-brand { font-family: var(--serif); font-weight: 700; font-size: 18px; }
 .hs3-note-wrap { padding: 4px var(--g) 0; }
 .hs3-note-wrap .hs3-label { margin-bottom: 8px; }
 details.hs3-note-wrap > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: 0; }
@@ -160,10 +165,10 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
 .hs3-note-wrap__more { margin-left: auto; margin-right: 10px; color: var(--muted); letter-spacing: .04em; }
 .hs3-paint { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
 .hs3-paint__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.hs3-paint__list li { font-size: 13.5px; line-height: 1.3; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; color: var(--body); }
+.hs3-paint__list li { font-size: 13.5px; line-height: 1.3; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 11px; color: var(--body); }
 .hs3-note { background: var(--paper); border-radius: 8px; box-shadow: 0 16px 28px -18px rgba(30, 23, 20, .55), 0 0 0 1px #EFE6DD; padding: 18px 18px 14px; transform: rotate(-0.8deg); }
 .hs3-note__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.hs3-note__for { font-family: var(--serif); font-weight: 650; font-size: 27px; letter-spacing: -0.01em; }
+.hs3-note__for { font-family: var(--serif); font-weight: 700; font-size: 27px; letter-spacing: -0.01em; }
 .hs3-note__lines { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
 .hs3-note .hs3-line { font-size: 15.5px; min-height: 20px; }
 .hs3-note .hs3-sign { font-size: 19px; margin-top: 10px; }
@@ -171,7 +176,7 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
 .hs3-onany .hs3-small { font-size: 12.5px; }
 .hs3-onany .hs3-pills { justify-content: flex-start; }
 .hs3-talk { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 12px var(--g) 6px; min-height: 120px; }
-.hs3-echo { align-self: flex-end; max-width: 78%; background: var(--blush); border-radius: 16px 16px 4px 16px; padding: 9px 13px; font-size: 15px; overflow-wrap: anywhere; }
+.hs3-echo { align-self: flex-end; max-width: 78%; background: var(--blush); border-radius: 6px 6px 4px 6px; padding: 9px 13px; font-size: 15px; overflow-wrap: anywhere; }
 .hs3-says { display: flex; align-items: flex-end; gap: 8px; }
 .hs3-says--reveal { padding: 0 var(--g); }
 .hs3-says--reveal .hs3-biscuit { width: 52px; height: 52px; }
@@ -207,7 +212,7 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
    or the note below (28 Oct). The photo is square, so its height is the figure's width (100cqw). */
 .hs3-product { position: relative; margin: 0; width: min(360px, 100%); container-type: inline-size; }
 .hs3-product > .hs3-example { top: 10px; right: 10px; }
-.hs3-product__img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 24px; background: #EFE6DD; box-shadow: 0 24px 36px -20px rgba(30, 23, 20, .55); }
+.hs3-product__img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #EFE6DD; box-shadow: 0 24px 36px -20px rgba(30, 23, 20, .55); }
 .hs3-product__img--none { display: grid; place-items: center; color: var(--pencil); }
 .hs3-product__img--none svg { width: 30%; height: 30%; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .hs3-product--blanket .hs3-product__img { transform: rotate(-2deg); }
@@ -215,21 +220,21 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
 .hs3-inset { position: absolute; left: 10px; bottom: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
 @supports (top: 1cqw) { .hs3-inset { bottom: auto; top: calc(100cqw - 10px); transform: translateY(-100%); } }
 .hs3-photo--inset { width: 76px; height: 76px; box-shadow: 0 0 0 4px var(--cream), 0 10px 18px -10px rgba(30, 23, 20, .6); }
-.hs3-inset__label { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: var(--chestnut); background: var(--cream); padding: 1px 6px; border-radius: 4px; }
+.hs3-inset__label { font-family: var(--mono); font-size: 12px; white-space: nowrap; color: var(--chestnut); background: var(--cream); padding: 1px 6px; border-radius: 4px; }
 .hs3-turn { display: block; margin: 10px auto 0; font-size: 13.5px; min-height: 44px; }
 .hs3-note--print { width: min(340px, 100%); }
 .hs3-note--print .hs3-line { font-size: 16px; min-height: 22px; margin-top: 6px; }
 .hs3-stage .hs3-paint { width: min(360px, 100%); margin-top: 0; }
 .hs3-mugwrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(340px, 100%); }
-.hs3-blanket { width: 350px; max-width: 94%; min-height: 282px; border-radius: 28px; background-color: #E3D3BF; background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, .6) 1.2px, transparent 1.7px); background-size: 6px 6px; padding: 14px; box-shadow: 0 26px 38px -22px rgba(30, 23, 20, .55); transform: rotate(-2deg); }
-.hs3-blanket__in { background: var(--paper); border-radius: 18px; min-height: 100%; display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; text-align: center; padding: 14px 16px; }
-.hs3-blanket__name { font-family: var(--serif); font-weight: 650; font-size: 18px; }
+.hs3-blanket { width: 350px; max-width: 94%; min-height: 282px; border-radius: 8px; background-color: #E3D3BF; background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, .6) 1.2px, transparent 1.7px); background-size: 6px 6px; padding: 14px; box-shadow: 0 26px 38px -22px rgba(30, 23, 20, .55); transform: rotate(-2deg); }
+.hs3-blanket__in { background: var(--paper); border-radius: 6px; min-height: 100%; display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; text-align: center; padding: 14px 16px; }
+.hs3-blanket__name { font-family: var(--serif); font-weight: 700; font-size: 18px; }
 .hs3-blanket .hs3-line { font-size: 11.5px; line-height: 1.25; max-width: 270px; }
 .hs3-blanket .hs3-sign { font-size: 15px; margin-top: 2px; }
 .hs3-blanket .hs3-sign svg { width: 13px; height: 13px; }
 .hs3-print { width: 210px; min-height: 315px; background: var(--ink); padding: 9px; box-shadow: 0 24px 36px -20px rgba(30, 23, 20, .55); transform: rotate(-1.5deg); }
 .hs3-print__in { background: var(--paper); min-height: 297px; padding: 14px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
-.hs3-print__name { font-family: var(--serif); font-weight: 650; font-size: 19px; }
+.hs3-print__name { font-family: var(--serif); font-weight: 700; font-size: 19px; }
 .hs3-print .hs3-line { font-size: 9px; line-height: 1.25; }
 .hs3-print .hs3-sign { font-size: 12px; margin-top: 2px; }
 .hs3-print .hs3-sign svg, .hs3-orn .hs3-sign svg { width: 11px; height: 11px; }
@@ -238,7 +243,7 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
 .hs3-orn__cap { width: 26px; height: 14px; border-radius: 4px 4px 2px 2px; background: #C9A048; }
 .hs3-orn__ball { width: 230px; height: 230px; border-radius: 50%; background: #fff; box-shadow: 0 24px 36px -22px rgba(30, 23, 20, .55), inset 0 -10px 22px rgba(30, 23, 20, .06); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center; padding: 22px; }
 .hs3-orn .hs3-sign { font-size: 13px; }
-.hs3-orn__name { font-family: var(--serif); font-weight: 650; font-size: 16px; }
+.hs3-orn__name { font-family: var(--serif); font-weight: 700; font-size: 16px; }
 .hs3-orn .hs3-line { font-size: 11px; line-height: 1.25; max-width: 150px; }
 
 /* reveal */
@@ -247,11 +252,11 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
 /* the gifts as equal tabs across the row, however many there are (three today), each with its
    price on one line; Buddy's pick wears a badge on its top edge (28 Oct) */
 .hs3-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; padding: 14px var(--g) 7px; }
-.hs3-tab { appearance: none; position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 2px 6px; min-height: 60px; border-radius: 12px; border: 1.5px solid var(--line); background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; }
+.hs3-tab { appearance: none; position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 2px 6px; min-height: 60px; border-radius: 6px; border: 1.5px solid var(--line); background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; }
 .hs3-tab.is-on { border: 2px solid var(--ink); background: #fff; }
 .hs3-tab svg { width: 18px; height: 18px; }
 .hs3-tab__tag { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--chestnut); min-height: 13px; letter-spacing: 0; white-space: nowrap; }
-.hs3-tab__pick { position: absolute; top: 0; left: 50%; transform: translate(-50%, -55%); max-width: calc(100% + 4px); font-family: var(--mono); font-size: 11px; font-weight: 400; line-height: 1.3; letter-spacing: 0; white-space: nowrap; color: var(--chestnut); background: var(--paper); border: 1px solid var(--chestnut); border-radius: 999px; padding: 0 6px; }
+.hs3-tab__pick { position: absolute; top: 0; left: 50%; transform: translate(-50%, -55%); max-width: calc(100% + 4px); font-family: var(--mono); font-size: 11px; font-weight: 400; line-height: 1.3; letter-spacing: 0; white-space: nowrap; color: var(--chestnut); background: var(--paper); border: 1px solid var(--chestnut); border-radius: 6px; padding: 0 6px; }
 .hs3-tone { margin: 2px var(--g) 0; font-family: var(--mono); font-size: 11px; color: #583427; }
 .hs3-tone__top, .hs3-tone__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .hs3-tone__top strong { font-weight: 600; color: var(--chestnut); }
@@ -274,7 +279,7 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
 .hs3-edit__row .hs3-small { font-size: 11.5px; }
 
 /* choose */
-.hs3-strip { margin: 12px var(--g) 0; background: var(--paper); border-radius: 12px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; box-shadow: 0 0 0 1px #EFE6DD; }
+.hs3-strip { margin: 12px var(--g) 0; background: var(--paper); border-radius: 6px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; box-shadow: 0 0 0 1px #EFE6DD; }
 .hs3-strip .hs3-line { font-size: 13.5px; }
 .hs3-strip .hs3-sign { font-size: 15px; }
 /* the mug's color: round swatches, named for screen readers, under the reveal's mug and the choose list */
@@ -287,7 +292,7 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
 .hs3-opts { padding: 14px var(--g) 0; display: flex; flex-direction: column; gap: 8px; }
 /* a gift row: Buddy's pick as an eyebrow, then the name (one line, never broken) beside its price,
    then the description across the whole width under both (28 Oct) */
-.hs3-opt { appearance: none; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "tick img pick pick" "tick img name price" "tick img desc desc"; align-content: center; align-items: center; column-gap: 12px; row-gap: 0; width: 100%; text-align: left; background: transparent; border: 1.5px solid var(--line); border-radius: 14px; padding: 11px 14px; min-height: 64px; cursor: pointer; }
+.hs3-opt { appearance: none; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "tick img pick pick" "tick img name price" "tick img desc desc"; align-content: center; align-items: center; column-gap: 12px; row-gap: 0; width: 100%; text-align: left; background: transparent; border: 1.5px solid var(--line); border-radius: 6px; padding: 11px 14px; min-height: 64px; cursor: pointer; }
 .hs3-opt.is-on { background: #fff; border: 2px solid var(--ink); }
 .hs3-tick { grid-area: tick; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; flex: none; color: var(--cream); font-size: 14px; font-weight: 700; }
 .hs3-opt.is-on .hs3-tick { background: var(--ink); }
@@ -296,8 +301,8 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
 .hs3-opt__pick { grid-area: pick; font-family: var(--mono); font-weight: 400; font-size: 11px; line-height: 1.3; color: var(--chestnut); letter-spacing: .06em; white-space: nowrap; }
 .hs3-opt__body > .hs3-small { grid-area: desc; margin-top: 2px; }
 .hs3-opt__price { grid-area: price; justify-self: end; font-weight: 600; font-size: 16px; white-space: nowrap; }
-.hs3-opt__img { grid-area: img; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex: none; background: #EFE6DD; }
-.hs3-bundle { margin: 12px var(--g) 0; padding: 10px 14px; border-radius: 12px; border: 1.5px dashed var(--chestnut); color: var(--chestnut); font-size: 15px; font-weight: 600; text-align: center; }
+.hs3-opt__img { grid-area: img; width: 56px; height: 56px; border-radius: 6px; object-fit: cover; flex: none; background: #EFE6DD; }
+.hs3-bundle { margin: 12px var(--g) 0; padding: 10px 14px; border-radius: 6px; border: 1.5px dashed var(--chestnut); color: var(--chestnut); font-size: 15px; font-weight: 600; text-align: center; }
 .hs3-bundle.is-on { border-style: solid; background: var(--paper); }
 .hs3-ship { padding: 12px var(--g) 0; }
 .hs3-ship .hs3-small { font-size: 14px; margin-right: 4px; }
@@ -309,7 +314,7 @@ details.hs3-note-wrap[open] > summary { margin-bottom: 8px; }
 .hs3-share { display: flex; flex-direction: column; min-height: inherit; flex: 1; }
 .hs3-share__card { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px var(--g); }
 .hs3-share__card .hs3-small { color: var(--line); }
-.hs3-share__img { width: 300px; max-width: 80vw; height: auto; border-radius: 18px; display: block; -webkit-touch-callout: default; user-select: auto; }
+.hs3-share__img { width: 300px; max-width: 80vw; height: auto; border-radius: 6px; display: block; -webkit-touch-callout: default; user-select: auto; }
 .hs3-share__how { margin: 0; padding: 12px var(--g) 18px; text-align: center; color: var(--line); font-size: 14px; }
 
 /* a view animates once, when it arrives (hs3.js marks the frame is-new), never on a re-render. Buddy's
@@ -468,6 +473,6 @@ details.hs3-paint > summary::-webkit-details-marker { display: none; }
 .hs3-extras .hs3-field { margin-bottom: 6px; }
 
 /* the Christmas reminder under the choose screen and the card */
-.hs3-remind { width: calc(100% - 2 * var(--g, 16px)); max-width: 440px; margin: 20px auto 0; padding: 16px; border-radius: 18px; background: var(--paper, #FFFDF9); box-shadow: 0 0 0 1px var(--line, #E2D4C8); display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; }
+.hs3-remind { width: calc(100% - 2 * var(--g, 16px)); max-width: 440px; margin: 20px auto 0; padding: 16px; border-radius: 6px; background: var(--paper, #FFFDF9); box-shadow: 0 0 0 1px var(--line, #E2D4C8); display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; }
 .hs3-remind__form { display: flex; flex-direction: column; gap: 8px; margin: 0; }
-.hs3-remind__done { margin: 0; font-family: var(--serif, "HS Fraunces", Georgia, serif); font-weight: 650; font-size: 18px; line-height: 1.3; }
+.hs3-remind__done { margin: 0; font-family: var(--hs-serif, Georgia, serif); font-weight: 700; font-size: 18px; line-height: 1.3; }

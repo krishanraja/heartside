@@ -1072,3 +1072,75 @@ test('reduced motion, and a reload on the early reveal: the painting again, and 
     assert.deepEqual(errors, []);
   } finally { await ctx.close(); }
 });
+
+// A phone on its side (the review of 26 Dec 2026): the picture was sized from what 420 px of words and buttons left, so
+// at 390 px high the reveal asked "Yes, this is Pickles" with no painting on the screen, the studio had no photo, and
+// the note step showed the card's foot and none of the note. What a step is about must be whole, on the screen, and
+// clear of the button.
+const SIDEWAYS = [{width: 667, height: 375}, {width: 740, height: 360}, {width: 844, height: 390}, {width: 932, height: 430}];
+// a part's box, how much of it is on the screen, and whether the thing drawn at its middle is itself
+const seenWhole = (page, sel) => page.evaluate(sel => {
+  const el = [...document.querySelectorAll(sel)].find(e => e.getClientRects().length); if (!el) return {missing: sel};
+  const r = el.getBoundingClientRect(), dock = [...document.querySelectorAll('.hs-jm .hsj-dock')].find(e => e.getClientRects().length).getBoundingClientRect();
+  const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  return {w: Math.round(r.width), h: Math.round(r.height), inside: r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1,
+    underDock: r.left < dock.right - 1 && r.right > dock.left + 1 && r.top < dock.bottom - 1 && r.bottom > dock.top + 1, onTop: !!top && (el.contains(top) || top.contains(el))};
+}, sel);
+// the note in one tone, once it is written: its four lines and its signature all on the card, with nothing to scroll
+const noteWhole = async (page, tone) => {
+  await page.locator(`[data-hsj-tone="${tone}"]`).click();
+  await page.waitForFunction(() => { const n = document.querySelector('[data-hsj-note]'); return n && !n.classList.contains('is-busy') && n.querySelector('.hsj-sign'); }, null, {timeout: 8000});
+  await page.waitForTimeout(1100);
+  const note = await page.evaluate(() => {
+    const box = document.querySelector('[data-hsj-note]'), letter = box.querySelector('.hsj-letter').getBoundingClientRect(), foot = box.querySelector('.hsj-note__foot').getBoundingClientRect();
+    const lines = [...box.querySelectorAll('.hsj-letter p')].map(p => { const r = p.getBoundingClientRect(); return r.height > 10 && r.top >= letter.top - 1 && r.bottom <= Math.min(letter.bottom, foot.top, innerHeight) + 1; });
+    return {lines, scrolls: box.classList.contains('is-long'), font: parseFloat(getComputedStyle(box.querySelector('.hsj-letter p')).fontSize)};
+  });
+  assert.deepEqual([note.lines, note.scrolls], [[true, true, true, true, true], false], `every line of the ${tone} note shows: ` + JSON.stringify(note));
+  assert.ok(note.font >= 13, 'and is readable: ' + note.font);
+};
+for (const size of SIDEWAYS) test(`${size.width}x${size.height}, a phone on its side: the photo in the studio, the whole note, and the painting beside the tick that approves it`, async () => {
+  const {page, ctx, errors} = await open(size, {spot: 'bed'});
+  const whole = async (sel, w, h, what) => { const s = await seenWhole(page, sel); assert.ok(!s.missing && s.w >= w && s.h >= h && s.inside && !s.underDock && s.onTop, what + ': ' + JSON.stringify(s)); };
+  try {
+    await page.goto(base + URLS.print);
+    await page.waitForSelector('[data-hs-jm][data-phase="studio"]');
+    // the easel hands over to the painting card about now, so wait for whichever is on the screen
+    await page.waitForFunction(() => [...document.querySelectorAll('.hs-jm__paint .hs-art__canvas')].some(e => e.getClientRects().length), null, {timeout: 8000});
+    await whole('.hs-jm__paint .hs-art__canvas', 90, 140, 'the photo in the studio');
+    await page.waitForFunction(() => window.__sends > 0, null, {timeout: 15000});
+    await page.waitForFunction(() => /ask=name/.test(location.hash), null, {timeout: 15000});
+    await answerRest(page, 'name');
+    for (const tone of ['warm', 'hilarious']) {
+      await noteWhole(page, tone);
+      await whole('[data-hsj-note]', 240, 200, 'the note card');
+    }
+    await paintDone(page);
+    await page.locator('[data-hsj-next]').click();
+    await page.waitForSelector('[data-hs-jm][data-phase="reveal"]', {timeout: 15000});
+    await page.waitForTimeout(600);
+    for (const view of ['product', 'close']) {
+      await page.click(`[data-hs-jm-view="${view}"]`);
+      await whole('.hs-jm__square', 240, 240, 'the painting, ' + view);
+    }
+    await whole('.hs-jm__close img', 240, 240, 'the print itself');
+    const row = await page.evaluate(() => { const r = document.querySelector('[data-hs-jm-tickrow]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.height >= 40; });
+    assert.ok(row, 'the tick is on the same screen');
+    assert.ok(await fits(page), 'nothing scrolls');
+    assert.deepEqual(errors, []);
+  } finally { await ctx.close(); }
+});
+
+// the same note upright on the two smallest phones, where Brygada 1918 (a wider face than the one before it) had pushed
+// the longest note's last line and its signature out of sight
+for (const size of [{width: 320, height: 568}, {width: 360, height: 640}]) test(`${size.width}x${size.height}: the longest note shows whole on its card`, async () => {
+  const {page, ctx, errors} = await open(size, {spot: 'bed'});
+  try {
+    await page.goto(base + URLS.print);
+    await page.waitForFunction(() => /ask=name/.test(location.hash), null, {timeout: 20000});
+    await answerRest(page, 'name');
+    for (const tone of ['sentimental', 'warm', 'hilarious', 'over_the_top']) await noteWhole(page, tone);
+    assert.ok(await fits(page), 'nothing scrolls');
+    assert.deepEqual(errors, []);
+  } finally { await ctx.close(); }
+});

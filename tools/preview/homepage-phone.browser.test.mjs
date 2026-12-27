@@ -60,7 +60,7 @@ async function open({width, height, motion = 'no-preference', live = true}) {
 const PHONES = [[320, 568, 2.6], [360, 640, 2.4], [390, 664, 2.4], [360, 740, 2.2], [390, 844, 2.1]];
 
 for (const [width, height, most] of PHONES) {
-  test(`${width}x${height}: two screens at most, the button pinned in pink the whole way down`, async () => {
+  test(`${width}x${height}: two screens at most, the button pinned the whole way down`, async () => {
     const {ctx, page, errors} = await open({width, height});
     assert.equal(await page.evaluate(() => window.innerWidth), width, 'nothing pushes the page wider than the phone');
     const total = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -115,10 +115,31 @@ for (const [width, height, most] of PHONES) {
   });
 }
 
-test('the button: heart pink with an ink label that reads, pulsing, still for reduced motion, and it starts the journey', async () => {
+// A phone on its side (the review of 26 Dec 2026): the headline sat under the pinned button.
+for (const [width, height] of [[667, 375], [740, 360], [844, 390]]) {
+  test(`${width}x${height}, a phone on its side: the headline is on the picture and clear of the pinned button`, async () => {
+    const {ctx, page, errors} = await open({width, height});
+    const dock = await page.locator('.hsj-dock--pin').boundingBox(), price = await page.locator('.hsj-dock--pin .hsj-price').boundingBox();
+    assert.ok(dock && dock.y + dock.height >= height - 1 && dock.height <= 80, 'the button is pinned, in one short row: ' + JSON.stringify(dock));
+    assert.ok(price && price.y >= dock.y && price.y + price.height <= height, 'with its prices');
+    const pic = await page.locator('.hsj-hook .hss--hero li:first-child img').boundingBox();
+    for (const sel of ['.hsj-hook__words .hsj-h1', '.hsj-hook .hss--hero li:first-child figcaption', '.hsj-hook .hss--hero .hss-ctl']) {
+      const b = await page.locator(sel).first().boundingBox();
+      assert.ok(b && b.y >= pic.y - 1 && b.y + b.height <= dock.y + 1, `${sel} is on the picture, above the button: ` + JSON.stringify({b, pic, dock}));
+    }
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
+// Krish, 3 Nov: "pin the CTA to the screen at the bottom, make it pulse our brand pink". On 25 Dec 2026 its colour
+// became the brand burgundy of the two pictures he approved (the social card and the end card), with a cream
+// label. Pinned, pulsing, readable and still for reduced motion are held exactly as before.
+test('the button: the brand burgundy with a cream label that reads, pulsing, still for reduced motion, and it starts the journey', async () => {
   const {ctx, page} = await open({width: 360, height: 780});
   const css = await page.$eval('.hsj-hook [data-hsj-go="photo"]', (a) => { const c = getComputedStyle(a); return {bg: c.backgroundColor, fg: c.color, anim: c.animationName, pos: getComputedStyle(a.parentElement).position}; });
-  assert.equal(css.bg, 'rgb(231, 161, 191)', 'the logo heart pink');
+  assert.equal(css.bg, 'rgb(158, 26, 69)', 'the brand burgundy');
+  assert.equal(css.fg, 'rgb(250, 243, 235)', 'cream words on it');
   assert.equal(css.pos, 'fixed');
   assert.equal(css.anim, 'hs-heart-pulse');
   const lum = (rgb) => { const [r, g, b] = rgb.match(/\d+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -136,7 +157,8 @@ test('the button: heart pink with an ink label that reads, pulsing, still for re
 
 test('the strip is the one Christmas offer: countdown, free shipping, and the saving only when the store has it', async () => {
   const on = await open({width: 360, height: 780});
-  assert.match(await on.page.locator('.hs-strip--offer .hs2-memo__top').innerText(), /^CHRISTMAS OFFER(?: · )?(\d+ DAYS LEFT|LAST DAY)$/);
+  // the words as they are typed: until 25 Dec 2026 a stylesheet set this line in capitals, and innerText read them so
+  assert.match(await on.page.locator('.hs-strip--offer .hs2-memo__top').innerText(), /^Christmas offer(?: · )?(\d+ days? left|Last day)$/);
   assert.match(await on.page.locator('.hs-strip--offer .hs2-memo__deal').innerText(), /^Fast, free US shipping · 15% off 2 gifts, 20% off 3$/);
   assert.equal(await on.page.evaluate(() => window.innerWidth), 360, 'the deal line fits a 360 phone');
   // fast shipping, said first and on one line (Krish, 6 Nov: "really clearly in the top banner")
@@ -145,7 +167,7 @@ test('the strip is the one Christmas offer: countdown, free shipping, and the sa
   const off = await open({width: 320, height: 568, live: false});
   assert.equal(await off.page.locator('.hs-strip--offer .hs2-memo__deal').innerText(), 'Fast, free US shipping', 'no saving until the discount exists');
   // with no date set, the countdown runs to Christmas morning, a longer line that must still fit
-  assert.match(await off.page.locator('.hs-strip--offer .hs2-memo__top').innerText(), /CHRISTMAS MORNING/);
+  assert.match(await off.page.locator('.hs-strip--offer .hs2-memo__top').innerText(), /Christmas morning/);
   assert.equal(await off.page.evaluate(() => window.innerWidth), 320, 'the longer countdown still fits a 320 phone');
   await off.ctx.close();
 });

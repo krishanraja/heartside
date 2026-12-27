@@ -5,6 +5,7 @@
 //   node tools/preview/handle-check.mjs                     # heartside.io, the live theme
 //   node tools/preview/handle-check.mjs --theme <id>        # that theme's home page, menu and product pages too
 //   node tools/preview/handle-check.mjs --warn-media        # pictures warn instead of failing
+//   node tools/preview/handle-check.mjs --warn-locked       # a store behind its password page warns instead of failing
 //   node tools/preview/handle-check.mjs --base http://127.0.0.1:8080   # a local stand-in (tests)
 //
 // For each gift in catalog.mjs:
@@ -19,7 +20,9 @@
 //
 // Exit 0 all clear; 1 something is broken; 2 inconclusive (a Cloudflare challenge, rate limit,
 // server error or network failure kept a check from reading the store; never a pass); 3 the check
-// itself failed. It prints paths, counts and variant titles only: never the store's host, never a
+// itself failed; 4 nothing is broken, but the store's password page stood in front of some or all of it, so
+// those addresses were not checked (only with --warn-locked, which the theme push passes for a theme shoppers
+// cannot see; without it a locked store is exit 1, as any address that does not answer). It prints paths, counts and variant titles only: never the store's host, never a
 // theme, product, variant or media id. GET only, no cookies kept between runs, nothing written
 // anywhere.
 import { pathToFileURL } from 'node:url';
@@ -73,6 +76,8 @@ export function isStandin(json) {
   const pictures = json ? [json.featured_image, ...(Array.isArray(json.images) ? json.images : [])].filter(Boolean).map((x) => (typeof x === 'string' ? x : x.src)) : [];
   return [pictures[0], first && (first.src || (first.preview_image && first.preview_image.src))].some((s) => s && named(s, STANDIN_FILES));
 }
+// the store's password page in front of an address: 401, or a hop to this store's own /password
+export const locked = ({ status, location } = {}) => status === 401 || (status >= 300 && status < 400 && location === '/password');
 // what products/<handle>.js should say, against what it said: a list of what differs
 export function productProblems(item, json) {
   const out = [];
@@ -127,11 +132,14 @@ export function menuProblems(links) {
 }
 
 // One verdict for a set of results. Each result is { path, state: 'ok' | 'fail' | 'unknown',
-// kind: 'address' | 'media', detail }. With warnMedia a broken picture is reported as a warning.
-export function judge(results, { warnMedia = false } = {}) {
-  const all = results.map((r) => (warnMedia && r.state === 'fail' && r.kind === 'media' ? { ...r, state: 'warn' } : r));
+// kind: 'address' | 'media' | 'locked', detail }. With warnMedia a broken picture is reported as a warning, and
+// with warnLocked an address the password page hides is too: nothing else about it is excused.
+export function judge(results, { warnMedia = false, warnLocked = false } = {}) {
+  const excused = (r) => r.state === 'fail' && ((warnMedia && r.kind === 'media') || (warnLocked && r.kind === 'locked'));
+  const all = results.map((r) => (excused(r) ? { ...r, state: 'warn' } : r));
   const broken = all.filter((r) => r.state === 'fail'), unknown = all.filter((r) => r.state === 'unknown'), warned = all.filter((r) => r.state === 'warn');
-  return { code: broken.length ? 1 : unknown.length ? 2 : 0, broken, unknown, warned, results: all };
+  const hidden = warned.some((r) => r.kind === 'locked');
+  return { code: broken.length ? 1 : unknown.length ? 2 : hidden ? 4 : 0, broken, unknown, warned, results: all };
 }
 
 // --------------------------------------------------------------- reading
@@ -169,6 +177,7 @@ function answer(p, r, expect = 200) {
   if (r.error) return unknown(p, `could not be read (${r.error})`);
   const why = blocked(r);
   if (why) return unknown(p, `not checked: ${why}`);
+  if (locked(r)) return fail(p, `behind the store's password page (HTTP ${r.status}), so it was not checked`, 'locked');
   if (r.location) return fail(p, `moved: ${p} now lands on ${r.location} (HTTP ${r.status})`);
   if (r.status !== expect) return fail(p, `answered HTTP ${r.status}, expected ${expect}`);
   return null;
@@ -229,6 +238,7 @@ export async function check({ base = 'https://heartside.io', theme = '' } = {}) 
       if (r.error) return results.push(unknown(from, `could not be read (${r.error})`));
       const why = blocked(r);
       if (why) return results.push(unknown(from, `not checked: ${why}`));
+      if (locked(r)) return results.push(fail(from, `behind the store's password page (HTTP ${r.status}), so it was not checked`, 'locked'));
       if ((r.status === 301 || (r.status === 302 && TEMPORARY_REDIRECTS.includes(from))) && r.location === to) return results.push(ok(from, `${r.status} to ${to}`));
       results.push(fail(from, r.location ? `answers ${r.status} to ${r.location}, expected 301 to ${to}` : `answers HTTP ${r.status}, expected 301 to ${to}`));
     })());
@@ -246,7 +256,11 @@ export function report(verdict, out = console.log) {
   const n = verdict.results.length;
   if (verdict.code === 1) out(`\n${verdict.broken.length} of ${n} checks broken${verdict.unknown.length ? `, ${verdict.unknown.length} not checked` : ''}`);
   else if (verdict.code === 2) out(`\ninconclusive: ${verdict.unknown.length} of ${n} checks could not read the store, nothing broken in the rest`);
-  else out(`\nall clear (${n} checks${verdict.warned.length ? `, ${verdict.warned.length} picture warnings` : ''})`);
+  else {
+    const hidden = verdict.warned.filter((r) => r.kind === 'locked').length, pictures = verdict.warned.length - hidden;
+    if (hidden) out(`\nnot checked: ${hidden} of ${n} checks met the store's password page, nothing broken in the rest`);
+    else out(`\nall clear (${n} checks${pictures ? `, ${pictures} picture warnings` : ''})`);
+  }
 }
 
 async function main(argv) {
@@ -254,7 +268,7 @@ async function main(argv) {
   const theme = arg('theme') || '';
   if (theme && !/^\d+$/.test(theme)) { console.log('--theme takes digits only'); return 3; }
   const base = arg('base') || 'https://heartside.io';
-  const verdict = judge(await check({ base, theme }), { warnMedia: argv.includes('--warn-media') });
+  const verdict = judge(await check({ base, theme }), { warnMedia: argv.includes('--warn-media'), warnLocked: argv.includes('--warn-locked') });
   report(verdict);
   return verdict.code;
 }

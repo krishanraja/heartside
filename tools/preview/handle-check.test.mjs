@@ -89,6 +89,35 @@ describe('handle-check against a stand-in store', {concurrency: 4}, () => {
     noHost(r);
   });
 
+  // the store behind its password page: Shopify answers 401, or hops to /password, for every address
+  const shut = (answer) => Object.fromEntries(Object.keys(store()).map((p) => [p, answer]));
+  for (const [name, answer] of [['a 302 to /password', to('/password', 302)], ['a 401', html('Enter store password', 401)]]) {
+    test(`a store behind its password page (${name}): broken as ever, and a warning only with --warn-locked`, async () => {
+      const strict = await checkOn(shut(answer), '--warn-media');
+      assert.equal(strict.code, 1, strict.out);
+      assert.match(strict.out, /FAIL \/products\/your-dogs-portrait: behind the store's password page/);
+      const told = await checkOn(shut(answer), '--warn-media', '--warn-locked');
+      assert.equal(told.code, 4, told.out);
+      assert.match(told.out, /warn \/products\/your-dogs-portrait: behind the store's password page/);
+      assert.match(told.out, /not checked: \d+ of \d+ checks met the store's password page/);
+      assert.doesNotMatch(told.out, /all clear|FAIL/, 'never called clear, never called broken');
+      noHost(strict); noHost(told);
+    });
+  }
+  test('--warn-locked excuses the password page and nothing else', async () => {
+    const lock = to('/password', 302);
+    for (const [what, routes] of [
+      ['a 404 beside it', {...shut(lock), [BLANKET.path + '.js']: html('Not found', 404)}],
+      ['a renamed handle beside it', {...shut(lock), [PORTRAIT.path]: to(DRAFT)}],
+      ['another page called password', {...store(), [MUG.path]: to('/pages/password', 302)}],
+    ]) {
+      const r = await checkOn(routes, '--warn-media', '--warn-locked');
+      assert.equal(r.code, 1, what + ': ' + r.out);
+    }
+    const open = await checkOn(store(), '--warn-media', '--warn-locked');
+    assert.equal(open.code, 0, 'an open store is all clear with the flag too: ' + open.out);
+  });
+
   test('the blanket answers 404: broken', async () => {
     const r = await checkOn(store({[BLANKET.path]: html('Not found', 404), [BLANKET.path + '.js']: html('Not found', 404)}));
     assert.equal(r.code, 1, r.out);

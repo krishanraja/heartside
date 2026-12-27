@@ -17,8 +17,13 @@
 # theme-editor changes to them.
 #
 # This repository is public, so the logs, summary and artifact names carry no theme
-# id and no preview address: the target is named by its role and theme name only. Tick "header_memo_bar" to put the HS memo bar at
-# the top of the header and retire the v1 offer bar (.github/scripts/header-memo.mjs).
+# id and no preview address: the target is named by its role and theme name only.
+#
+# While the store is behind its password page (a 401, or a hop to /password) neither check
+# can read it. For an unpublished theme that is a printed warning and the push goes on; for
+# the live theme it still stops the run.
+#
+# Tick "header_memo_bar" to put the HS memo bar at the top of the header and retire the v1 offer bar (.github/scripts/header-memo.mjs).
 # Tick "footer_company_note" to put the company note last in the footer group
 # (.github/scripts/footer-note.mjs). Tick "footer_remove_signup" to switch off Helio's email
 # signup ("Keep an eye on us") in the footer (.github/scripts/footer-signup.mjs).
@@ -186,21 +191,36 @@ jobs:
             echo "::error::The target theme is named \"$name\", not \"$THEME_NAME\". Nothing was pushed."
             exit 1
           fi
+          # only the roles this workflow was written for go on, whether or not the store is locked. Spelled exactly:
+          # "LIVE" is not one of them, so a change of spelling at Shopify can never read as "not live"
+          case "$role" in
+            unpublished|development|live|main) ;;
+            *) echo "::error::Unknown theme role. Nothing was pushed."; exit 1 ;;
+          esac
+          # the role as Shopify gives it, for the two store checks below
+          echo "THEME_ROLE=$role" >> "$GITHUB_ENV"
 
       # The product addresses, read from the public store without a browser. Exit 1 (a renamed
       # handle, a 404, a lost template, the chat or phone menu pointing at nothing) stops here,
       # before the backup and the push. Exit 2 (Cloudflare or the network kept it from reading
       # the store) only warns. Pictures (the blank base, the Artist's touch stand-in) warn too:
-      # they are product media in Shopify admin, which this push cannot change.
+      # they are product media in Shopify admin, which this push cannot change. A store behind its
+      # password page (exit 4) warns too, for a theme that is not live only.
       - name: Check the product addresses before pushing
         if: ${{ !inputs.pull_only }}
         run: |
+          # behind the store's password page nothing can be read. That is a warning when the target is a theme shoppers
+          # cannot see, and a stop, as before, for the live one
+          allow=""
+          case "$THEME_ROLE" in unpublished|development) allow="--warn-locked" ;; esac
           set +e
-          node tools/preview/handle-check.mjs --warn-media
+          node tools/preview/handle-check.mjs --warn-media $allow
           code=$?
           set -e
           if [ "$code" = "2" ]; then
             echo "::warning::The store could not be read from here (a Cloudflare challenge or a network error), so the product addresses were not checked. The push goes ahead; read the store back with the gates afterwards."
+          elif [ "$code" = "4" ]; then
+            echo "::warning::The store is behind its password page, so the product addresses were not checked. The target is not the live theme, so the push goes ahead. Read the store with handle-check.mjs once the password is off, before this theme is published."
           elif [ "$code" != "0" ]; then
             echo "::error::A product address is broken (see above). Nothing was pushed."
             exit 1
@@ -369,12 +389,18 @@ jobs:
         if: ${{ success() && !inputs.pull_only }}
         run: |
           sleep 10
+          # behind the store's password page nothing can be read. That is a warning when the target is a theme shoppers
+          # cannot see, and a stop, as before, for the live one
+          allow=""
+          case "$THEME_ROLE" in unpublished|development) allow="--warn-locked" ;; esac
           set +e
-          node tools/preview/handle-check.mjs --theme "$THEME_ID" --warn-media
+          node tools/preview/handle-check.mjs --theme "$THEME_ID" --warn-media $allow
           code=$?
           set -e
           if [ "$code" = "2" ]; then
             echo "::warning::The store could not be read back from here (a Cloudflare challenge or a network error). Run preview-acceptance.mjs, live-gate.mjs and handle-check.mjs from a session."
+          elif [ "$code" = "4" ]; then
+            echo "::warning::The store is behind its password page, so the pushed theme was not read back. Read it with handle-check.mjs once the password is off, before this theme is published."
           elif [ "$code" != "0" ]; then
             echo "::error::After the push, a product address, the chat's gift list or the phone menu is broken (see above)."
             exit 1

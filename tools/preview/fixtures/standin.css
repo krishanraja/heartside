@@ -22,7 +22,7 @@ header-component { display: block; background: var(--color-background-top-row, #
 .header__column { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .header__column--right { justify-content: flex-end; }
 .header-logo { display: inline-flex; color: inherit; text-decoration: none; }
-.header-logo__image { display: block; height: 41px; width: auto; }
+.header-logo__image { display: block; height: 44px; width: auto; }
 .header-menu .menu-list { display: block; }
 .header-menu overflow-list { display: flex; gap: 22px; }
 .header-menu li[slot="more"] { display: none; }
@@ -38,7 +38,7 @@ header-actions { display: flex; align-items: center; gap: 14px; }
   .header__columns { grid-template-columns: 1fr auto; padding: 0 16px; }
   .header__column--center, .search-action--hidden-on-drawer { display: none; }
   .header__drawer, .search-action--hidden-on-menu { display: inline-flex; }
-  .header-logo__image { height: 34px; }
+  .header-logo__image { height: 36px; }
 }
 
 /* cart drawer: a closed dialog on every page */
