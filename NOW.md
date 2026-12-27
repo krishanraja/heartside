@@ -49,6 +49,7 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- The theme check on pull requests no longer fails when one of Shopify's public files arrives broken. It reads each file, asks again up to three times in all, and then uses the copy the checker ships with, as it already did with no network. This changes test tools only, so nothing ships to the store. (2026-12-26)
 - this file and the sell sheet now say the same two things as the workflow records: ordinary paid orders go to print with nobody looking, and the one completed paid order, #1013, was Krish's own. The shop's pages still say a person checks every order. (2026-12-26)
 - the hourly cart check now says when the store is locked instead of calling the mug out of stock, and treats no answer as unknown instead of a failed check. This is the useful part of pull request 187, which is closed. Test tools only. (2026-12-26)
 - The homepage can open on a line in the dog's voice before it asks for a photo. It is built and switched off, and it is not on the live theme. With the switch off, every rendered page is the same as before. shopify/README.md says how to switch it on, read the test and stop it. (2026-12-26)
@@ -75,7 +76,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Krish decides whether a person checks each order before it prints, or the shop stops saying so.
+- Next (2026-12-26): Krish asks the nine people who bought a gift whether anyone who saw it has asked about it. The first person who comes unasked takes the test of the new first screen to an A.
 - **Before the site reopens,** a session prepares, and ships only after Krish lifts the pause: the cause of the four real-buyer failures (#139), the passed December 4 date out of the gift screen, the help chat, the homepage FAQ and the answer articles, the ended Christmas card off sale, and a payments readback. Draft #187 (cart guard evidence) waits for the same word.
 - **Waiting on Krish:**
   - **The 19 December ledger ask** (why the store is behind /password) is answered: the password setting is on, and Krish paused the site the next day. Who switched it on is not recorded. Krish can clear the ask.
@@ -94,7 +95,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
     - Ruling (Krish, 2026-11-05): he runs Facebook ads, so the blanket keeps its studio photo as its variant picture, and checkout's nested line keeps showing that example blanket. The dog-free tile CoWork attached that day was taken off the same day: the variant picture is the studio photo again and the tile is no longer on the product (it stays in Shopify Files). The mug and the portrait show an example dog there too, for the same reason;
     - the taste and trust calls in section 7 of the record, and whether to spend paints proving a mug brief that puts the dog's face on the front.
 - **Open finding:** three never-publish items have been in public repository files since early October. The Shopify store handle is in two workflow files, the n8n builder and the workflows and guards it generates, the order QC script with its test and setup guide in `tools/qc/`, archived prompts, handoffs and store notes in `docs/archive/` and `docs/history/`, and dated evidence prompts and a report in `docs/evidence/`. Teeinblue campaign ids are in `design/teeinblue/mug-v3/README.md` and dated evidence reports. The n8n instance address and the two chat webhook addresses are the setting defaults in `shopify/sections/hs3-chat.liquid`, and are also in one dated evidence record and three history files; the chat calls those webhooks from the buyer's browser, so any visitor can see them. None is a credential. Moving the handle to a repository variable, a private n8n origin list and placeholders in the order QC files, taking the webhook defaults out of the section in favor of the theme setting, and removing the handle, the ids and the addresses from the documents, is proposed as a separate task.
-- North Star check (2026-12-26): holds.
+- North Star check (2026-12-26): recalibration proposed. The ladder keeps climbing to $50,000 by 22 February 2027 while the site is paused and takes no orders; Krish sets the number to paused for as long as the site is, or gives it a new start date when it reopens.
 
 ## Read next
 

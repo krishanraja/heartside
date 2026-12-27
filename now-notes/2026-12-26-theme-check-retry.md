@@ -1,3 +1,0 @@
-Status: The theme check on pull requests no longer fails when one of Shopify's public files arrives broken. It reads each file, asks again up to three times in all, and then uses the copy the checker ships with, as it already did with no network. This changes test tools only, so nothing ships to the store.
-Next: Krish asks the nine people who bought a gift whether anyone who saw it has asked about it. The first person who comes unasked takes the test of the new first screen to an A.
-North Star check (2026-12-26): recalibration proposed. The ladder keeps climbing to $50,000 by 22 February 2027 while the site is paused and takes no orders; Krish sets the number to paused for as long as the site is, or gives it a new start date when it reopens.
