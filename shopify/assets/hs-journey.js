@@ -652,7 +652,7 @@
     box.innerHTML = (busy ? '<div class="hsj-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' :
       '<div class="hsj-letter' + (fresh ? ' is-fresh' : '') + '">' + (b.greeting ? '<p>' + esc(b.greeting) + '</p>' : '') + b.keep.map(function (k) { return '<p>' + esc(l[k]) + '</p>'; }).join('') +
       '<p class="hsj-sign">Love, ' + esc(n.dog) + '</p>' +
-      (b.rest.length ? '<p class="hsj-letter__rest"><span>Also on your free digital card:</span> ' + b.rest.map(function (k) { return esc(l[k]); }).join(' ') + '</p>' : '') + '</div>') +
+      (b.rest.length ? '<p class="hsj-letter__rest"><span>Only on your digital card:</span> ' + b.rest.map(function (k) { return esc(l[k]); }).join(' ') + '</p>' : '') + '</div>') +
       '<div class="hsj-note__foot"><span class="hsj-note__ask' + (busy ? ' is-writing' : '') + '" data-hsj-note-ask>' + (busy ? WRITING[S.tone] || 'Writing the note' : rewriteNote.said || 'Not quite ' + esc(n.dog) + '?') + '</span>' +
       '<button type="button" class="hsj-text-btn" data-hsj-rewrite' + (busy ? ' disabled' : '') + '>' + ICON.redo + '<span>Write it again</span></button></div>';
     fitNote();
