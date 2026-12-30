@@ -1,12 +1,20 @@
 {%- comment -%}
   The card from the dog (Krish, 31 Oct 2026): the gift's painting mounted like a small gallery print on
-  cream, a gold rule and "Merry Christmas" (Krish chose direction A, 31 Oct), the dog's note inside, signed with a paw. One design, two uses:
+  cream, a gold rule and a greeting (Krish chose direction A, 31 Oct): "Merry Christmas" from 1 October to
+  25 December, and "Your dog loves you too" the rest of the year (Krish, 30 Dec 2026). The dog's note is inside, signed with a paw. One design, two uses:
   - /pages/card?d=... is the free digital card every buyer gets (linked from the order email);
   - /pages/card?d=...&panel=front|inside1|inside2|back draws one 4x6 panel at print size (4.15 x 6.15 in
     with bleed), which the n8n workflow has PDF.co render into the printed card's Printful files.
   d is base64url JSON {img, note, dog, to}. Only Teeinblue's or Shopify's CDN may supply the picture.
   The page draws everything in the browser from d, so nothing about the order is stored here.
 {%- endcomment -%}
+{%- liquid
+  assign today_md = 'now' | date: '%m%d' | plus: 0
+  assign christmas = false
+  if today_md >= 1001 and today_md <= 1225
+    assign christmas = true
+  endif
+-%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -26,8 +34,8 @@
     <section class="hsc-panel hsc-front" data-panel="front" aria-label="Card front">
       <div class="hsc-mount"><img class="hsc-art" data-hsc-img alt="" width="1245" height="1845"></div>
       <div class="hsc-rule" aria-hidden="true"></div>
-      <p class="hsc-greeting hsc-gold">Merry Christmas</p>
-      <p class="hsc-cap" data-hsc-cap></p>
+      <p class="hsc-greeting hsc-gold">{% if christmas %}Merry Christmas{% else %}Your dog loves you too{% endif %}</p>
+      <p class="hsc-cap" data-hsc-cap{% if christmas %} data-hsc-christmas{% endif %}></p>
       <div class="hsc-grain" aria-hidden="true"></div>
     </section>
     <section class="hsc-panel hsc-inside1" data-panel="inside1" aria-label="Inside left">

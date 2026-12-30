@@ -1,9 +1,7 @@
 /* The homepage's first screen with the dog's words first (sections/hs-journey.liquid words_first, Krish, 26 Dec 2026).
    Everything here waits for html.hsj-first, so the page without it is untouched. Colors, chips and type are the
    journey's own (hs-journey.css). */
-.hsj-fw, [data-fw-on] { display: none; }
-html.hsj-first [data-fw-off] { display: none; }
-html.hsj-first [data-fw-on] { display: inline; }
+.hsj-fw { display: none; }
 html.hsj-first .hsj-fw { display: block; }
 
 /* one still picture: no carousel, no name under it */

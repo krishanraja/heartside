@@ -19,7 +19,7 @@ test('the gift page shows the name and price before the way in, with the reassur
 test('a direct visit never points the buyer to the old chat', () => {
   const card = read('snippets/hs-journey.liquid');
   assert.doesNotMatch(card, /I'm Buddy|takes about a minute|Tell me about your dog/);
-  assert.match(card, />Make one for my dog</);
+  assert.match(card, />See my dog painted</);
   assert.doesNotMatch(read('assets/hs-artwork-choices.js'), /go back to Buddy/);
   assert.match(read('assets/hs2.js'), /function notePlaceholder\(\)[\s\S]{0,400}Your note, a line or two/);
 });

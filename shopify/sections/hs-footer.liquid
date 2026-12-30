@@ -50,7 +50,7 @@
 {%- assign hs_blanket = all_products['your-dogs-personality-blanket'] -%}
 <template data-hs-menu>
   <nav class="hs-menu" aria-label="Heartside">
-    <a class="hs-menu__start" href="{{ routes.root_url }}">Make a gift with Buddy</a>
+    <a class="hs-menu__start" href="{{ routes.root_url }}">See my dog painted</a>
     <ul>
       {%- if hs_mug.id -%}<li><a href="{{ hs_mug.url }}"><span>Illustrated mug</span><span>{{ hs_mug.price_min | money_without_trailing_zeros }}</span></a></li>{%- endif -%}
       {%- if hs_portrait.id -%}<li><a href="{{ hs_portrait.url }}"><span>Portrait</span><span>{% if hs_portrait.price_varies %}From {% endif %}{{ hs_portrait.price_min | money_without_trailing_zeros }}</span></a></li>{%- endif -%}

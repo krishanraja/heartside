@@ -57,7 +57,7 @@ const tap3 = async (page, a, b, c) => { await tap(page, a); await tap(page, b); 
 
 test('off is the default, prints nothing, and an address cannot open it', async () => {
   const off = fs.readFileSync(path.join(out, PAGES.off), 'utf8');
-  assert.doesNotMatch(off, /hsj-fw|hs-first|data-fw|See my dog painted/);
+  assert.doesNotMatch(off, /hsj-fw|hs-first|data-fw/);
   const liquid = fs.readFileSync(path.join(theme, 'sections/hs-journey.liquid'), 'utf8');
   const s = JSON.parse(/{% schema %}([\s\S]*?){% endschema %}/.exec(liquid)[1]).settings.find((x) => x.id === 'words_first');
   assert.equal(s.default, 'off');
@@ -67,14 +67,14 @@ test('off is the default, prints nothing, and an address cannot open it', async 
   const {ctx, page, errors} = await open('?set=off&first=words');
   assert.equal(await words(page).count(), 0);
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains('hsj-first')), false);
-  assert.match(await page.textContent('[data-hsj-go="photo"]'), /Design yours in minutes/);
+  assert.match(await page.textContent('[data-hsj-go="photo"]'), /See my dog painted/);
   assert.deepEqual(errors, []); await ctx.close();
 });
 
 test('set to link, only ?first=words opens it, and the tab remembers', async () => {
   const {ctx, page, errors} = await open('');
   assert.equal(await words(page).isVisible(), false);
-  assert.equal((await page.locator('[data-hsj-go="photo"]').innerText()).trim(), 'Design yours in minutes');
+  assert.equal((await page.locator('[data-hsj-go="photo"]').innerText()).trim(), 'See my dog painted');
   assert.ok(await page.locator('[data-hss-reel]').count(), 'the carousel runs as today');
   await page.goto(base + '/?first=words'); assert.equal(await words(page).isVisible(), true);
   assert.equal((await page.locator('[data-hsj-go="photo"]').innerText()).trim(), 'See my dog painted');

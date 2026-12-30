@@ -1086,7 +1086,7 @@ const seenWhole = (page, sel) => page.evaluate(sel => {
   return {w: Math.round(r.width), h: Math.round(r.height), inside: r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1,
     underDock: r.left < dock.right - 1 && r.right > dock.left + 1 && r.top < dock.bottom - 1 && r.bottom > dock.top + 1, onTop: !!top && (el.contains(top) || top.contains(el))};
 }, sel);
-// the note in one tone, once it is written: its four lines and its signature all on the card, with nothing to scroll
+// the note in one tone, once it is written: the words for the box and any line kept for the digital card all on the card, with nothing to scroll
 const noteWhole = async (page, tone) => {
   await page.locator(`[data-hsj-tone="${tone}"]`).click();
   await page.waitForFunction(() => { const n = document.querySelector('[data-hsj-note]'); return n && !n.classList.contains('is-busy') && n.querySelector('.hsj-sign'); }, null, {timeout: 8000});
@@ -1096,7 +1096,8 @@ const noteWhole = async (page, tone) => {
     const lines = [...box.querySelectorAll('.hsj-letter p')].map(p => { const r = p.getBoundingClientRect(); return r.height > 10 && r.top >= letter.top - 1 && r.bottom <= Math.min(letter.bottom, foot.top, innerHeight) + 1; });
     return {lines, scrolls: box.classList.contains('is-long'), font: parseFloat(getComputedStyle(box.querySelector('.hsj-letter p')).fontSize)};
   });
-  assert.deepEqual([note.lines, note.scrolls], [[true, true, true, true, true], false], `every line of the ${tone} note shows: ` + JSON.stringify(note));
+  assert.deepEqual([note.lines, note.scrolls], [note.lines.map(() => true), false], `every line of the ${tone} note shows: ` + JSON.stringify(note));
+  assert.ok(note.lines.length >= 5, 'the greeting or lines, and the signature: ' + note.lines.length);
   assert.ok(note.font >= 13, 'and is readable: ' + note.font);
 };
 for (const size of SIDEWAYS) test(`${size.width}x${size.height}, a phone on its side: the photo in the studio, the whole note, and the painting beside the tick that approves it`, async () => {

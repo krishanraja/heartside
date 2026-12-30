@@ -14,7 +14,7 @@ A = [
  dict(handle='custom-dog-mug-from-a-photo', title='How do you get a custom dog mug made from a photo?', tags=['answers','mug','how-it-works','christmas'],
   summary='Upload one clear photo of your dog, pick a painting style and check the artwork before you order. Heartside paints your dog all the way around an 11 oz ceramic mug for $45, with a black, dark blue, dark green, red or pink inside, and free US shipping.',
   body='<p>A custom dog mug starts with one good photo. The difference between a mug people keep on the shelf and one they use every morning is the artwork: a painting of the dog, not a photo stretched around a cup.</p>'
-  '<h2>The three steps</h2><ul><li><strong>Add a photo.</strong> One dog, facing the camera, in daylight. A phone photo is fine.</li><li><strong>Choose the look and the feel.</strong> Painterly, comic book, fine ink, screenprint and more, then a tone: Sentimental, Warm, Hilarious or Roast.</li><li><strong>Check the painting.</strong> It takes about a minute, and you see it on the mug before it goes in your cart.</li></ul>'
+  '<h2>The three steps</h2><ul><li><strong>Add a photo.</strong> One dog, facing the camera, in daylight. A phone photo is fine.</li><li><strong>Choose the look and the feel.</strong> Painterly, comic book, fine ink, screenprint and more, then a tone: Sentimental, Warm, Hilarious or Roast.</li><li><strong>Check the painting.</strong> It takes 1 to 3 minutes, and you see it on the mug before it goes in your cart.</li></ul>'
   '<h2>What you get</h2><p>An 11 oz ceramic mug, painted all the way around, with a black, dark blue, dark green, red or pink inside, rim and handle. No words are printed on it. The note from your dog travels in the box.</p>'
   '<h2>Why a painting beats a photo print</h2><p>A painting smooths out a busy background and odd lighting. It also looks like a gift rather than a phone snapshot.</p>'
   + HOW + rel(('How much is it?','$45, with free shipping on every US order.'),('Can I order two or three gifts?','Yes. Two gifts save 15% and three or more save 20%, applied automatically.'),('Can I choose the color inside?','Yes: black, dark blue, dark green, red or pink.'))),
@@ -26,12 +26,12 @@ A = [
   '<h2>Getting the photo right</h2><p>Use a clear photo where the dog fills a good part of the frame and its face is sharp. If a photo will not work, you are told why before anything is made.</p>'
   + HOW + rel(('How much is the blanket?','$129, with free US shipping.'),('Can I see it first?','Yes. You review the painting before it goes in your cart.'))),
  dict(handle='turn-a-photo-of-your-dog-into-a-painting', title='How do you turn a photo of your dog into a painted portrait?', tags=['answers','portrait','how-it-works'],
-  summary='Upload a clear photo of your dog to Heartside, choose a style such as painterly, comic book or fine ink, and the painter paints it in about a minute. Order it as a 12 × 18 inch portrait, $59 unframed or $119 framed in black, white or red oak.',
+  summary='Upload a clear photo of your dog to Heartside, choose a style such as painterly, comic book or fine ink, and the painter paints it in 1 to 3 minutes. Order it as a 12 × 18 inch portrait, $59 unframed or $119 framed in black, white or red oak.',
   body='<p>You do not need an artist on retainer to get your dog painted. You need one good photo and a few minutes.</p>'
   '<h2>Pick a style that fits the dog</h2><ul><li><strong>Painterly</strong> for a warm, classic portrait.</li><li><strong>Comic book</strong> for a dog with a big personality.</li><li><strong>Fine ink</strong> for a clean, graphic look.</li><li><strong>Vintage screenprint</strong> and <strong>cut-paper collage</strong> for something bolder.</li></ul>'
   '<h2>Choose a feel</h2><p>Sentimental, Warm, Hilarious, or Roast, where the dog teases the person it loves, gently. The feel shapes the scene and the note.</p>'
   '<h2>Frame it or not</h2><p>The 12 × 18 inch portrait comes unframed for $59, or framed for $119 in black, white or red oak.</p>'
-  + HOW + rel(('How long does the painting take?','About a minute, and you see it before you buy.'),('Can I use an old photo?','Yes, if the dog is clear and its face is sharp.'))),
+  + HOW + rel(('How long does the painting take?','1 to 3 minutes, and you see it before you buy.'),('Can I use an old photo?','Yes, if the dog is clear and its face is sharp.'))),
  dict(handle='best-photo-for-a-custom-dog-portrait', title='What makes a good photo for a custom dog portrait?', tags=['answers','photo','how-it-works'],
   summary="One dog, facing the camera, in good daylight, with its face sharp and filling a good part of the picture. A phone photo is fine. Avoid photos where the dog is far away, blurred or half hidden.",
   body='<p>The photo decides how much of your dog ends up in the painting. A few seconds choosing the right one pays off.</p>'
@@ -92,7 +92,7 @@ A = [
  dict(handle='how-long-does-a-custom-dog-gift-take', title='How long does a custom dog gift take to arrive?', tags=['answers','shipping','how-it-works','christmas'],
   summary="Printing usually takes 2 to 5 business days and US delivery another 3 to 7 business days, so plan on one to two and a half weeks. Shipping is free on every US order, and you get tracking by email.",
   body='<p>Custom gifts are made after you order, so they take longer than something off a shelf. Here is the honest timeline.</p>'
-  '<h2>The steps</h2><ul><li><strong>Painting:</strong> about a minute, while you are on the site.</li><li><strong>Printing:</strong> usually 2 to 5 business days.</li><li><strong>Delivery:</strong> usually 3 to 7 business days in the US.</li></ul>'
+  '<h2>The steps</h2><ul><li><strong>Painting:</strong> 1 to 3 minutes, while you are on the site.</li><li><strong>Printing:</strong> usually 2 to 5 business days.</li><li><strong>Delivery:</strong> usually 3 to 7 business days in the US.</li></ul>'
   '<h2>Tracking</h2><p>You get a tracking email when each parcel ships. Several gifts can arrive separately.</p>'
   + HOW + rel(('What if something arrives damaged?','Tell us within 30 days with a photo and we refund in full or remake it free. Nothing needs to be sent back.'),('Do you ship outside the US?','Not yet. US addresses only.'))),
  dict(handle='gift-for-mom-from-the-dog', title='What can I get my mom from the dog?', tags=['answers','from-the-dog','mom','family'],

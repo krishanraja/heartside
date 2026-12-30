@@ -1497,7 +1497,7 @@ html.hs2-has-next #buy:is([data-hs2-artwork-kind], [data-hs2-blanket-purchase]) 
    The 30 Oct ruling also set the page in one sans family. Since 25 Dec 2026 it follows the face rule at the
    top of hs-brand.css instead: the gift's name, its price, Buddy's line and the filled buttons are Brygada 1918;
    every label, field, picker and small line is Karla. On a phone the name is 26px, so it keeps to one line
-   and the price, the promise and "Make one for my dog" stay on the first screen. */
+   and the price, the promise and "See my dog painted" stay on the first screen. */
 .hs2-product__info h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.02em; }
 .hs2-product__price { font-family: var(--serif); font-weight: 700; font-size: 28px; }
 .hs2-product__when { font-family: var(--sans); font-size: 14px; letter-spacing: 0; min-height: 1.5em; }

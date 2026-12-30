@@ -115,6 +115,9 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 .hsj-letter.is-fresh > *:nth-child(4) { animation-delay: .36s; } .hsj-letter.is-fresh > *:nth-child(5) { animation-delay: .5s; }
 @keyframes hsj-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .hsj .hsj-letter .hsj-sign { font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--accent); }
+/* what did not fit in the box: on the digital card only, in the reading face so it is not read as part of the note */
+.hsj .hsj-letter .hsj-letter__rest { font-family: var(--sans); font-size: 13px; line-height: 18px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--outline); }
+.hsj-letter__rest span { font-weight: 600; }
 .hsj-note__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .hsj-note__ask { font-size: 13px; line-height: 18px; color: var(--muted); }
 .hsj-tones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }

@@ -236,13 +236,13 @@ test('no line on the phone homepage leaves one word on its own', async () => {
   }
 });
 
-// Krish, 6 Nov: the button says "Design yours in minutes", and under each dog's name one line on a phone in place
+// Krish, 30 Dec: every start button says "See my dog painted" (it read "Design yours in minutes" from 6 Nov). And under each dog's name one line on a phone in place
 // of "Mug · Blanket · Portrait" ("The true personality of your best friend, customized thoughtfully in to the perfect
 // gift", paraphrased to fit), clear of the pause button, for every dog in the carousel
 for (const width of [320, 360, 390]) {
   test(`${width}: the button and the tagline under every dog's name, on one line beside the pause button`, async () => {
     const {ctx, page, errors} = await open({width, height: 740});
-    assert.equal((await page.locator('.hsj-hook [data-hsj-go="photo"]').innerText()).trim(), 'Design yours in minutes');
+    assert.equal((await page.locator('.hsj-hook [data-hsj-go="photo"]').innerText()).trim(), 'See my dog painted');
     const r = await page.$$eval('.hss--hero .hss-fig figcaption', (figs) => figs.map((f) => {
       const s = f.querySelector('span'), b = f.getBoundingClientRect(), x = s.getBoundingClientRect();
       const pause = document.querySelector('.hss-pause').getBoundingClientRect();
