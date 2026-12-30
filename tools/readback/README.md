@@ -8,6 +8,7 @@
 2. Whoever may read the store runs them and saves each answer to a file outside this repository. The orders question returns a page at a time: repeat it with the `endCursor` until `hasNextPage` is false, and save every page.
 3. `node tools/readback/counts.mjs read --start ... --end ... --observed-at 2026-12-26T09:00:00Z --sessions s.json --orders o1.json --orders o2.json --survey v.json` prints the counts. Leave out a file you do not have.
 4. `ledger`, with the same arguments, prints the visit and cart counts in the exact form the growth engine's `import` command accepts. Checked against its real importer on 26 December 2026.
+5. `till`, with the same arguments over exactly seven days, prints the paid orders in the form the growth engine's test cards read (`till-readback/1`). Whether the shop accepts payments, or is in test mode, is not in these reports: add `accepting_payments` and `test_mode` by hand after looking in Shopify, or leave them out, which means unknown.
 
 ## What the words mean
 

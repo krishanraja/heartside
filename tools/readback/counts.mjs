@@ -178,6 +178,14 @@ export function ledger(result) {
   };
 }
 
+// The payments file growth-heartside reads (engine/test_cards.py, record_till). Whether the shop accepts payments or is in
+// test mode is not in these reports, so both are left out, which means unknown.
+export function till(result) {
+  if (addDays(result.period.start, 7) !== result.period.end) throw new Error('the till file counts exactly seven days');
+  if (result.payments.state !== 'read') throw new Error(`nothing to hand over: ${result.payments.reason}`);
+  return { schema: 'till-readback/1', observed_at: result.observed_at, paid_checkouts_7d: result.payments.counts.orders_that_took_payment };
+}
+
 function main(argv) {
   const [command, ...rest] = argv;
   const flags = { orders: [] };
@@ -192,7 +200,8 @@ function main(argv) {
   if (command === 'queries') { const q = queries(flags); return `# Sessions (ShopifyQL)\n${q.sessions}\n\n# Orders (GraphQL Admin API; repeat with the endCursor until hasNextPage is false)\n${q.orders}`; }
   if (command === 'read') return JSON.stringify(readback(flags), null, 2);
   if (command === 'ledger') return JSON.stringify(ledger(readback(flags)), null, 2);
-  throw new Error('use one of: queries, read, ledger');
+  if (command === 'till') return JSON.stringify(till(readback(flags)), null, 2);
+  throw new Error('use one of: queries, read, ledger, till');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
