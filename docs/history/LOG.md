@@ -4,6 +4,11 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-30
+
+- reconciled at `fec6b9d`: NOW.md "Where it is right now" cut from 9 bullets to 8 to meet the audit. Head and as_of re-stamped. The commits since 4a2abbd changed only the canon block, the North Star number and the Drive table; no code moved. The North Star check line (2026-12-27, holds) is carried forward unchanged.
+- rolled from NOW.md: The Drive table and the Canva handoff now point at Heartside's one brand kit, the Drive folder `1 Brand kit (permanent)`, which holds the look Krish approved on 25 December 2026. Only documents changed. The shop is paused and nothing is live. (2026-12-27)
+
 ## 2026-12-28
 
 - reconciled at `4a2abbd`: NOW.md cut to meet the audit (21959 to under 16000 characters; 20 bullets in "Where it is right now" folded to 8). Head and as_of re-stamped; the North Star check line (2026-12-27, holds) is carried forward unchanged. The 2026-12-24 bullet's claim that store pages still say a person checks every order was corrected for #213.

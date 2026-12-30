@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-28
-head: 4a2abbd
+as_of: 2026-12-30
+head: fec6b9d
 lifecycle: live
 production_url: https://heartside.io
 state_doc: NOW.md
@@ -37,7 +37,7 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-28)
+## Where it is right now (as of 2026-12-30)
 
 The range is built and the shop is shut. The mug ($45), the portrait ($59 unframed, $119 framed) and the word-free sherpa blanket ($129) are active in Shopify at those prices (read 21 December), and the storefront password is on. No customer has bought through the site yet. The one paid order since 19 October, #1013 for $45, was Krish's own, delivered on 8 November (`n8n/MARK-FULFILLED.md`). Paid orders are sent to Printful and confirmed on their own; a person is asked only about the exceptions in `n8n/SEND-TO-PRINTFUL.md`. A fee-free test order produced a print file, never a physical sample, so make no claim about physical quality until the real blanket sample is inspected; that order is Krish's to place.
 
@@ -45,7 +45,6 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
-- The Drive table and the Canva handoff now point at Heartside's one brand kit, the Drive folder `1 Brand kit (permanent)`, which holds the look Krish approved on 25 December 2026. Only documents changed. The shop is paused and nothing is live. (2026-12-27)
 - The shop's new look is built and not live. The theme source sets every shop page in Brygada 1918 and Karla with burgundy #9E1A45, from the two brand pictures Krish approved. It is on the branch claude/shop-look, and the guarded push put it into a new unpublished copy of the theme on 27 December; the live theme, orders and prices were not touched. (2026-12-27)
 - Krish chose to stop saying a person checks every order (#213). The shop's pages, the page AI assistants read, the help chat's instructions in `n8n/` and the answer articles are changed in this repository, and a test fails if the claim comes back. The live shop, the live help chat workflow and the answer articles stored in Shopify still carry the old words until the next push and update. (2026-12-27)
 - Built and switched off, waiting for the shop to reopen: the homepage's words-first screen (its test is graded B, 14 of 18, record `docs/evidence/2026-12-25-value-proposition.md`), the after-payment question "How did you first hear about Heartside?" (`shopify/apps/thank-you-survey`, never run in a real checkout), the page for the social profiles' one link (`/?view=bio`), and three emails in `content/emails/` that no email tool reads.
