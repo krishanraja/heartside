@@ -70,7 +70,7 @@
   var GIFT_ORDER = ['print', 'mug', 'blanket'];
   // the store's own published words on timing (policies/shipping-policy and the Answers article on the last
   // day to order), quoted, never improved on (Krish, 5 Nov: we never told buyers when it arrives)
-  var MAKE_TIME = 'Made after you order: printing takes 2 to 5 business days, then 3 to 7 to arrive in the US.';
+  var MAKE_TIME = 'Made after you order: printing takes 2 to 5 business days, then another 3 to 7 business days to arrive in the US.';
   // Krish, 5 Nov ("earlier date, both true"): the policy's longest times, 5 business days to print and 7 to arrive,
   // plus its own "December can add a few days", make Friday 4 December the last date both statements hold.
   // Said only until that day ends, Eastern (1796446800 is 5 Dec 2026 05:00 UTC; stale-dates.test.mjs)
@@ -199,6 +199,16 @@
     return o;
   }
   function lines() { var c = note(); return c && c.lines ? c.lines : scripted(); }
+  /* the note as it goes in the box: Printful prints at most 200 characters, so the workflow keeps the greeting, the
+     closing line and the signature and drops the middle lines, last first, until it fits (n8n/NOTE-AND-CONFIRM.md,
+     2 Nov). The buyer reads those exact words before paying (Krish, 30 Dec 2026); the digital card keeps every line. */
+  var BOX_MAX = 200;
+  function boxNote(dog, person, l) {
+    var keep = ['home', 'spot', 'together', 'meaning'].filter(function (k) { return l[k]; }), rest = [];
+    function text() { return (person ? [person + ','] : []).concat(keep.map(function (k) { return l[k]; }), ['Love, ' + dog]).join('\n'); }
+    while (text().length > BOX_MAX && keep.length > 1) rest.unshift(keep.splice(keep.length - 2, 1)[0]);
+    return { greeting: person ? person + ',' : '', keep: keep, rest: rest, text: text() };
+  }
   /* the gifts the buyer chose, in the order they paint, each with the variant chosen for it. Nothing is
      guessed any more (Krish, 4 Nov: the site picked the blanket for him and painted it before he chose) */
   function giftCfg(g) { return (cfg.gifts && cfg.gifts[g]) || (S.giftCfg && S.giftCfg[g]) || {}; }
@@ -537,7 +547,7 @@
     // a buyer who has already seen the painting goes back to it, to tick and add (Ruling, Krish, 2026-11-16)
     var seen = MODE === 'gift' && J && J.seen && J.seen();
     // Krish, 29 Oct: the title and the button in his words; four tone cards under the note
-    return screen('words', "Now let's capture <em>" + esc(n.possessive) + '</em> vibe.', 'It comes with the gift. Pick its tone.',
+    return screen('words', "Now let's capture <em>" + esc(n.possessive) + '</em> vibe.', 'These words go in the box. Pick the tone.',
       '<div class="hsj-note" data-hsj-note aria-live="polite"></div><div class="hsj-tones" role="group" aria-label="How it sounds">' + TONES.map(function (t) {
         return '<button type="button" class="hsj-tone hsj-tone--' + t + (S.tone === t ? ' is-on' : '') + '" aria-pressed="' + (S.tone === t) + '" data-hsj-tone="' + t + '"><span class="hsj-tone__ico">' + ICON[t] + '</span><span>' + TONE_LABEL[t] + '</span></button>';
       }).join('') + '</div>', primary(seen ? 'Back to ' + esc(n.possessive) + ' painting' : 'See ' + esc(n.dog) + ' painted', 'done', true));
@@ -634,20 +644,21 @@
   function paintNote() {
     var box = app && app.querySelector('[data-hsj-note]');
     if (!box) return;
-    var n = names(), l = lines(), busy = !!(S.request && S.request.tone === S.tone);
+    var n = names(), l = lines(), b = boxNote(n.dog, n.person, l), busy = !!(S.request && S.request.tone === S.tone);
     // writing: soft shimmering bars where the lines go; when the lines land they arrive one by one
     var fresh = paintNote.busy && !busy;
     paintNote.busy = busy;
     box.classList.toggle('is-busy', busy);
     box.innerHTML = (busy ? '<div class="hsj-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' :
-      '<div class="hsj-letter' + (fresh ? ' is-fresh' : '') + '">' + ['home', 'spot', 'together', 'meaning'].map(function (k) { return '<p>' + esc(l[k]) + '</p>'; }).join('') +
-      '<p class="hsj-sign">Love, ' + esc(n.dog) + '</p></div>') +
+      '<div class="hsj-letter' + (fresh ? ' is-fresh' : '') + '">' + (b.greeting ? '<p>' + esc(b.greeting) + '</p>' : '') + b.keep.map(function (k) { return '<p>' + esc(l[k]) + '</p>'; }).join('') +
+      '<p class="hsj-sign">Love, ' + esc(n.dog) + '</p>' +
+      (b.rest.length ? '<p class="hsj-letter__rest"><span>Only on your digital card:</span> ' + b.rest.map(function (k) { return esc(l[k]); }).join(' ') + '</p>' : '') + '</div>') +
       '<div class="hsj-note__foot"><span class="hsj-note__ask' + (busy ? ' is-writing' : '') + '" data-hsj-note-ask>' + (busy ? WRITING[S.tone] || 'Writing the note' : rewriteNote.said || 'Not quite ' + esc(n.dog) + '?') + '</span>' +
       '<button type="button" class="hsj-text-btn" data-hsj-rewrite' + (busy ? ' disabled' : '') + '>' + ICON.redo + '<span>Write it again</span></button></div>';
     fitNote();
   }
   /* every word of the note shows (Krish, 4 Nov: the copy "gets cut off"). The type steps down from 17 px to a
-     13 px floor until the four lines and the signature fit the card; on the smallest phones, past the floor,
+     13 px floor until the boxed words and the lines kept for the digital card fit; on the smallest phones, past the floor,
      the note scrolls inside the card, which keeps its size, so a word is never out of reach. */
   function fitNote() {
     var box = app && app.querySelector('[data-hsj-note]'), letter = box && box.querySelector('.hsj-letter');

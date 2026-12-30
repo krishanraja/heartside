@@ -30,7 +30,9 @@
   document.querySelector('[data-hsc-drop]').textContent = drop;
   document.querySelector('[data-hsc-note]').textContent = note.slice(drop.length);
   document.querySelector('[data-hsc-to]').textContent = to ? 'For ' + to : '';
-  document.querySelector('[data-hsc-cap]').textContent = (dog ? dog + ' \u00b7 ' : '') + 'Christmas ' + new Date().getFullYear();
+  // the page says whether it is the Christmas season (sections/hs-card.liquid); the rest of the year only the year shows
+  var cap = document.querySelector('[data-hsc-cap]');
+  cap.textContent = (dog ? dog + ' \u00b7 ' : '') + (cap.hasAttribute('data-hsc-christmas') ? 'Christmas ' : '') + new Date().getFullYear();
   document.querySelector('[data-hsc-sign]').textContent = dog ? 'Love, ' + dog : 'Love';
   document.querySelector('[data-hsc-from]').textContent = dog ? 'From ' + dog : '';
   var panel = q.get('panel');

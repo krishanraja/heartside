@@ -205,8 +205,9 @@ html.hs-jm-on .vm--container, html.hs-jm-on .vm--overlay { opacity: 0 !important
 @media (max-width: 559px) and (max-height: 600px) {
   .hs-jm__ask [data-hsj-screen="words"] .hsj-body { margin-top: 10px; gap: 8px; }
   .hs-jm__ask [data-hsj-screen="words"] .hsj-note { padding: 10px 14px 2px; }
-  .hs-jm__ask [data-hsj-screen="words"] .hsj-letter { gap: 4px; }
-  .hs-jm__ask [data-hsj-screen="words"] .hsj-letter p { line-height: 1.32; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-letter { gap: 2px; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-letter p { line-height: 1.28; }
+  .hs-jm__ask [data-hsj-screen="words"] .hsj-letter .hsj-letter__rest { line-height: 14px; }
   .hs-jm__ask [data-hsj-screen="words"] .hsj-note__foot { margin-top: 0; }
   .hs-jm__ask [data-hsj-screen="words"] .hsj-tones { gap: 6px; }
   .hs-jm__ask [data-hsj-screen="words"] .hsj-tone { height: 44px; }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { FUNNEL, SURVEY, funnel, ledger, payments, queries, readback, survey } from './counts.mjs';
+import { FUNNEL, SURVEY, funnel, ledger, payments, queries, readback, survey, till } from './counts.mjs';
 
 const fx = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 const period = { start: '2030-03-04', end: '2030-04-01' }; // clocks change on 31 March
@@ -92,6 +92,16 @@ test('the ledger envelope holds only what was read', () => {
   assert.deepEqual(Object.keys(e).sort(), ['currency', 'observed_at', 'period', 'platform', 'scope', 'source', 'values']);
   assert.deepEqual(Object.keys(e.values), FUNNEL);
   assert.throws(() => ledger(readback({ ...all(), sessions: undefined })), /nothing to hand over/);
+});
+
+test('the till file counts seven days and leaves out what the reports do not show', () => {
+  const week = { ...all(), start: '2030-03-04', end: '2030-03-11' };
+  const t = till(readback(week));
+  assert.deepEqual(Object.keys(t), ['schema', 'observed_at', 'paid_checkouts_7d']);
+  assert.equal(t.schema, 'till-readback/1');
+  assert.ok(Number.isInteger(t.paid_checkouts_7d));
+  assert.throws(() => till(readback(all())), /seven days/);
+  assert.throws(() => till(readback({ ...week, orders: undefined })), /nothing to hand over/);
 });
 
 test('it cannot reach the network or write a file', () => {

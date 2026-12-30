@@ -18,12 +18,22 @@
   # top, really clearly in the top banner"). A deal line saved in the theme editor before then still reads
   # "Free US shipping"; finish it the same way.
   assign deal = s.offer_deal | replace: 'Free US shipping', 'Fast, free US shipping'
+  # A badge line that names Christmas shows from 1 October to 25 December. The rest of the year the strip keeps
+  # its shipping line and saving, and says nothing about Christmas. hs2.js holds the countdown to the same season.
+  assign badge = true
+  assign today_md = 'now' | date: '%m%d' | plus: 0
+  assign title_lc = s.offer_title | downcase
+  if title_lc contains 'christmas'
+    if today_md < 1001 or today_md > 1225
+      assign badge = false
+    endif
+  endif
 -%}
 {%- comment -%}
   The memo bar also carries the store-wide dates that drive every countdown on the
   site (hs2.js reads them from data-* here): the confirmed last order date and the
   launch offer window. With no last order date, the countdowns count to Christmas
-  morning, which is always true.
+  morning from October, and say nothing the rest of the year.
   It shows as one 32px strip on night above the cream header, on every page and on
   phones too (hs-brand.css, "the announcement strip").
 {%- endcomment -%}
@@ -48,7 +58,9 @@
       one-line memo below. {%- endcomment -%}
     {%- if s.offer_on -%}
     <div class="hs2-memo__viewport">
+      {%- if badge %}
       <p class="hs2-memo__top"><span class="hs2-memo__msg">{{ s.offer_title | escape }}</span><span class="hs2-memo__count" data-hs2-countdown="memo" hidden></span></p>
+      {%- endif %}
       <p class="hs2-memo__deal">{{ deal | escape }}{% if s.bundle_offer_live and s.offer_bundle != blank %}<span aria-hidden="true"> · </span>{{ s.offer_bundle | escape }}{% endif %}</p>
     </div>
     {%- else -%}
@@ -90,7 +102,7 @@
       "type": "text",
       "id": "offer_title",
       "label": "Offer: badge line",
-      "info": "The countdown to the last order date (or Christmas morning) follows it.",
+      "info": "The countdown to the last order date (or Christmas morning) follows it. A line that names Christmas shows from 1 October to 25 December only.",
       "default": "Christmas offer"
     },
     {

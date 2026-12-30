@@ -44,7 +44,7 @@
     },
     ship: {
       q: 'How does shipping work?',
-      a: "Shipping is free on every US order, and we ship to US addresses only. Printing usually takes 2 to 5 business days, then delivery another 3 to 7. You get a tracking email when each parcel ships, and different gifts can arrive separately.",
+      a: "Shipping is free on every US order, and we ship to US addresses only. Printing usually takes 2 to 5 business days, then delivery another 3 to 7 business days. You get a tracking email when each parcel ships, and different gifts can arrive separately.",
       chips: ['order', 'returns', 'person']
     },
     returns: {
@@ -54,7 +54,7 @@
     },
     order: {
       q: 'Where is my order?',
-      a: "Happy to help. Every order is printed just for you, which usually takes 2 to 5 business days, then 3 to 7 more to arrive. The tracking link is in the email we send when it ships. If it has not moved for 5 business days, or you want to change your address before it prints, the team can help.",
+      a: "Happy to help. Every order is printed just for you, which usually takes 2 to 5 business days, then another 3 to 7 business days to arrive. The tracking link is in the email we send when it ships. If it has not moved for 5 business days, or you want to change your address before it prints, the team can help.",
       chips: ['person', 'ship']
     },
     photo: {

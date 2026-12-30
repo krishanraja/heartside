@@ -115,6 +115,9 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
 .hsj-letter.is-fresh > *:nth-child(4) { animation-delay: .36s; } .hsj-letter.is-fresh > *:nth-child(5) { animation-delay: .5s; }
 @keyframes hsj-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .hsj .hsj-letter .hsj-sign { font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--accent); }
+/* what did not fit in the box: on the digital card only, in the reading face so it is not read as part of the note */
+.hsj .hsj-letter .hsj-letter__rest { font-family: var(--sans); font-size: 13px; line-height: 18px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--outline); }
+.hsj-letter__rest span { font-weight: 600; }
 .hsj-note__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .hsj-note__ask { font-size: 13px; line-height: 18px; color: var(--muted); }
 .hsj-tones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
@@ -225,8 +228,9 @@ html.hsj-focus:has(.hsj) .shopify-section-group-footer-group, html.hsj-focus:has
   .hsj-row { min-height: 52px; padding: 10px 16px; }
   /* the letter is Brygada 1918 since 25 Dec 2026, a wider face than the one this step was fitted to: the longest note
      ran past the card on a 360 by 640 phone. Closer lines and a shallower foot give it the room back. */
-  .hsj-note { padding: 12px 16px 4px; } .hsj-letter { gap: 5px; } .hsj-letter p { line-height: 1.38; } .hsj-note__foot { margin-top: 4px; }
-  .hsj-tone { height: 52px; } .hsj-tone__ico { width: 32px; height: 32px; border-radius: 6px; }
+  .hsj-note { padding: 10px 16px 2px; } .hsj-letter { gap: 3px; } .hsj-letter p { line-height: 1.34; } .hsj-note__foot { margin-top: 0; }
+  .hsj .hsj-letter .hsj-letter__rest { font-size: 12px; line-height: 14px; padding-top: 3px; }
+  .hsj-tone { height: 46px; } .hsj-tone__ico { width: 32px; height: 32px; border-radius: 6px; }
   .hsj-style__art { aspect-ratio: 1 / 1; } .hsj-style { gap: 6px; padding: 5px 5px 8px; } .hsj-style__name { font-size: 13px; line-height: 16px; }
   .hsj-brief { font-size: 13px; line-height: 18px; }
   .hsj-dock { padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }

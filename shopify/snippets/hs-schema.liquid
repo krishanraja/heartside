@@ -8,7 +8,7 @@
   - kind: 'answers' lists every Answers article for the library page (10 Nov 2026);
   - the home graph also carries an FAQPage from the live policies (10 Nov 2026).
   Every claim here must be true on the page and in the policies: no ratings or reviews until real
-  ones exist (HANDOFF 2.3). Rendered once per page by hs3-chat (home) and hs2-product (product).
+  ones exist (HANDOFF 2.3). Rendered once per page by hs-journey (home) and hs2-product (product).
 {%- endcomment -%}
 {%- assign hs_site = 'https://heartside.io' -%}{%- comment -%} the canonical domain, also on preview themes {%- endcomment -%}
 {%- assign hs_org = hs_site | append: '/#organization' -%}
@@ -24,11 +24,11 @@
       "alternateName": "Heartside: Personalized Dog Gifts",
       "url": {{ hs_site | json }},
       "logo": {{ 'hs-logo.png' | asset_url | prepend: 'https:' | json }},
-      "email": "hello@krishraja.com",
+      "email": "krish@heartside.io",
       "slogan": "Your dog loves you too.",
       "description": "Heartside makes personalized gifts from a dog to the person it loves: an illustrated mug, a sherpa blanket, and a portrait available unframed or framed. Each gift is the dog painted from the owner's photo, with no words printed on it; a note in the dog's voice comes in the box and on a free digital card. The painting and the note follow the details shared with Buddy, Heartside's dachshund host. Made to order by Printful for US customers. Shipping is free on every US order.",
       "areaServed": { "@type": "Country", "name": "United States" },
-      "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "email": "hello@krishraja.com", "areaServed": "US", "availableLanguage": "English" },
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "email": "krish@heartside.io", "areaServed": "US", "availableLanguage": "English" },
       "knowsAbout": ["personalized dog gifts", "custom dog portraits from a photo", "custom dog mugs", "custom dog blankets", "gifts from the dog", "dog lover gifts"],
       "sameAs": ["https://www.instagram.com/yourdoghasnotes", "https://www.facebook.com/yourdoghasnotes", "https://www.tiktok.com/@yourdoghasnotes"]
     },
@@ -46,10 +46,10 @@
       "mainEntity": [
         { "@type": "Question", "name": "What is Heartside?", "acceptedAnswer": { "@type": "Answer", "text": "Heartside makes gifts from your dog: an illustrated mug, a sherpa blanket or a portrait, each with your dog painted from your photo. A short note in your dog's own voice comes in the box and on a free digital card." } },
         { "@type": "Question", "name": "How much do Heartside gifts cost?", "acceptedAnswer": { "@type": "Answer", "text": "The illustrated mug is $45, the 12 x 18 portrait is $59 unframed or $119 framed in black, white or red oak, and the 50 x 60 sherpa blanket is $129. Two gifts save 15% and three or more save 20%. Shipping is free on every US order." } },
-        { "@type": "Question", "name": "How does a custom dog gift from a photo work?", "acceptedAnswer": { "@type": "Answer", "text": "Add one clear photo of your dog, pick a look and a feel, and answer a few taps about your dog. The painting is ready in about a minute and you see it on the gift before you order." } },
+        { "@type": "Question", "name": "How does a custom dog gift from a photo work?", "acceptedAnswer": { "@type": "Answer", "text": "Add one clear photo of your dog, pick a look and a feel, and answer a few taps about your dog. The painting is ready in 1 to 3 minutes and you see it on the gift before you order." } },
         {%- comment -%} until the last order day ends, Eastern: 5 Dec 2026 05:00 UTC {%- endcomment -%}
         {%- assign hs_now = 'now' | date: '%s' | plus: 0 -%}
-        {% if hs_now < 1796446800 %}{ "@type": "Question", "name": "When should I order a personalized dog gift for Christmas?", "acceptedAnswer": { "@type": "Answer", "text": "Order by December 4 for Christmas delivery to a US address. Printing usually takes 2 to 5 business days and delivery another 3 to 7." } },{% endif %}
+        {% if hs_now < 1796446800 %}{ "@type": "Question", "name": "When should I order a personalized dog gift for Christmas?", "acceptedAnswer": { "@type": "Answer", "text": "Order by December 4 for Christmas delivery to a US address. Printing usually takes 2 to 5 business days and delivery another 3 to 7 business days." } },{% endif %}
         { "@type": "Question", "name": "What if a gift arrives damaged or misprinted?", "acceptedAnswer": { "@type": "Answer", "text": "Tell Heartside within 30 days of delivery with a photo, and you get a full refund including shipping or a free remake. Nothing needs to be sent back." } },
         { "@type": "Question", "name": "Are words printed on the gifts?", "acceptedAnswer": { "@type": "Answer", "text": "No. Each gift carries the painting only. The note from your dog comes in the box and as a free digital card." } }
       ]

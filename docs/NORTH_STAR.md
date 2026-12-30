@@ -2,7 +2,7 @@
 
 Status: Current
 Owner: Krish Raja
-Last verified: 2026-10-18
+Last verified: 2026-12-30
 
 > By February 2027, Heartside is the gift US dog owners reach for first when they want something that sounds like their dog. $10,000 is an ordinary month, not a Christmas peak, and most orders come from people who saw someone else's.
 
@@ -14,14 +14,14 @@ Job: sell gifts with words that sound like the buyer's own dog, and handle every
 
 ## The number
 
-**Shopify net sales, trailing 4 weeks**: $50,000 by 22 February 2027, on a front-loaded weekly ladder. Checkpoints: 16 Nov 2026: $1,624; 14 Dec 2026: $5,612; 11 Jan 2027: $14,792; 8 Feb 2027: $34,080; 22 Feb 2027: $50,000. The deadline week holds February 2027, the month the North Star tests.
+**Shopify net sales, trailing 4 weeks**: $50,000 by 29 March 2027, on a front-loaded weekly ladder. Checkpoints: 4 January 2027: $654; 1 February: $6,163; 15 February: $11,433; 1 March: $19,600; 15 March: $31,901; 29 March: $50,000. The $10,000 month in the sentence above is a milestone on the way: the weekly steps pass it in the week of 15 February 2027.
 
 ```yaml north-star-metric
 metric: "Shopify net sales, trailing 4 weeks"
 unit: USD
 direction: up
 target: 50000
-deadline: 2027-02-22
+deadline: 2027-03-29
 ladder_shape: front-loaded
 source: "Shopify Admin API, orders net of refunds"
 status: active
@@ -36,15 +36,22 @@ ladder:
   - [2026-12-14, 5612]
   - [2026-12-21, 7275]
   - [2026-12-28, 9312]
-  - [2027-01-04, 11791]
-  - [2027-01-11, 14792]
-  - [2027-01-18, 18408]
-  - [2027-01-25, 22744]
-  - [2027-02-01, 27922]
-  - [2027-02-08, 34080]
-  - [2027-02-15, 41378]
-  - [2027-02-22, 50000]
+  - [2027-01-04, 654]
+  - [2027-01-11, 1736]
+  - [2027-01-18, 2873]
+  - [2027-01-25, 4319]
+  - [2027-02-01, 6163]
+  - [2027-02-08, 8500]
+  - [2027-02-15, 11433]
+  - [2027-02-22, 15086]
+  - [2027-03-01, 19600]
+  - [2027-03-08, 25141]
+  - [2027-03-15, 31901]
+  - [2027-03-22, 40102]
+  - [2027-03-29, 50000]
 ```
+
+The date was 22 February 2027 until 30 December 2026. The shop had been paused since 20 December and the last reading was $0, read on 28 December 2026. The number keeps its size, and the shop now shares one date with its growth engine (Ruling, Krish, 2026-12-30: 29 March for both). The weekly steps start again on 4 January 2027 from the engine's own step for that week and never fall below it; the weeks already past keep their old targets.
 
 Urgency (U1 to U5) is worked out every week from where the number stands against that week's target, by [the harness contract](https://github.com/krishanraja/ai-harness/blob/main/contract/north-star-metric.md). Set by Krish on 23 October 2026.
 

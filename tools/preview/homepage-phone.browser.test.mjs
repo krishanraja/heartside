@@ -36,20 +36,21 @@ after(async () => { await browser.close(); server.close(); });
 // December 4 shipping line), so the browser clock is pinned before them; the tests failed from 4 December on.
 const FROZEN = new Date('2026-11-26T15:00:00Z');
 // live settles the memo strip the way the store has it: the last order date set and the bundle switch on
-async function open({width, height, motion = 'no-preference', live = true}) {
+async function open({width, height, motion = 'no-preference', live = true, now = FROZEN}) {
   const ctx = await browser.newContext({viewport: {width, height}, hasTouch: true, isMobile: true, reducedMotion: motion});
   const page = await ctx.newPage();
-  await page.clock.setFixedTime(FROZEN);
+  await page.clock.setFixedTime(now);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  if (live) {
-    await page.route(base + '/', async (r) => {
-      const res = await r.fetch();
-      const body = (await res.text()).replace('data-hs2-memo', 'data-hs2-memo data-hs-bundle-live').replace('data-deadline=""', 'data-deadline="2026-12-10"')
-        .replace(/(class="hs2-memo__deal">Fast, free US shipping)/, '$1<span aria-hidden="true"> · </span>15% off 2 gifts, 20% off 3');
-      await r.fulfill({response: res, body});
-    });
-  }
+  // the pages are rendered on today's date; out of season the strip drops its Christmas line, so put it back
+  await page.route(base + '/', async (r) => {
+    const res = await r.fetch();
+    let body = await res.text();
+    if (!body.includes('hs2-memo__top')) body = body.replace('<p class="hs2-memo__deal">', '<p class="hs2-memo__top"><span class="hs2-memo__msg">Christmas offer</span><span class="hs2-memo__count" data-hs2-countdown="memo" hidden></span></p><p class="hs2-memo__deal">');
+    if (live) body = body.replace('data-hs2-memo', 'data-hs2-memo data-hs-bundle-live').replace('data-deadline=""', 'data-deadline="2026-12-10"')
+      .replace(/(class="hs2-memo__deal">Fast, free US shipping)/, '$1<span aria-hidden="true"> · </span>15% off 2 gifts, 20% off 3');
+    await r.fulfill({response: res, body});
+  });
   await page.route((url) => !url.href.startsWith(base) && !/^(data|blob):/.test(url.href), (r) => r.abort());
   await page.goto(base + '/', {waitUntil: 'load'});
   await page.waitForTimeout(400);
@@ -172,6 +173,12 @@ test('the strip is the one Christmas offer: countdown, free shipping, and the sa
   await off.ctx.close();
 });
 
+test('on 1 January no countdown runs to next Christmas', async () => {
+  const {ctx, page} = await open({width: 360, height: 780, live: false, now: new Date('2027-01-01T15:00:00Z')});
+  assert.doesNotMatch(await page.locator('body').innerText(), /Christmas morning/);
+  await ctx.close();
+});
+
 test('desktop: the photo-to-gift slider sits in the carousel\'s section, under the button', async () => {
   const ctx = await browser.newContext({viewport: {width: 1440, height: 900}});
   const page = await ctx.newPage();
@@ -229,13 +236,13 @@ test('no line on the phone homepage leaves one word on its own', async () => {
   }
 });
 
-// Krish, 6 Nov: the button says "Design yours in minutes", and under each dog's name one line on a phone in place
+// Krish, 30 Dec: every start button says "See my dog painted" (it read "Design yours in minutes" from 6 Nov). And under each dog's name one line on a phone in place
 // of "Mug · Blanket · Portrait" ("The true personality of your best friend, customized thoughtfully in to the perfect
 // gift", paraphrased to fit), clear of the pause button, for every dog in the carousel
 for (const width of [320, 360, 390]) {
   test(`${width}: the button and the tagline under every dog's name, on one line beside the pause button`, async () => {
     const {ctx, page, errors} = await open({width, height: 740});
-    assert.equal((await page.locator('.hsj-hook [data-hsj-go="photo"]').innerText()).trim(), 'Design yours in minutes');
+    assert.equal((await page.locator('.hsj-hook [data-hsj-go="photo"]').innerText()).trim(), 'See my dog painted');
     const r = await page.$$eval('.hss--hero .hss-fig figcaption', (figs) => figs.map((f) => {
       const s = f.querySelector('span'), b = f.getBoundingClientRect(), x = s.getBoundingClientRect();
       const pause = document.querySelector('.hss-pause').getBoundingClientRect();

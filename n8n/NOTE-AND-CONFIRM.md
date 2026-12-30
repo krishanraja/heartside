@@ -46,3 +46,9 @@ The workflow now:
 - drops the middle lines, last first, until the note fits in 200 characters.
 
 For the first order's four lines, that keeps the first, second and last, at 161 characters. The first order itself was already confirmed and could not be changed.
+
+## Decided on 30 December 2026: the buyer sees the shorter note first
+
+The gift page now shows the buyer the exact words that will be in the box before they pay, and names any line that is only on the free digital card (Ruling, Krish, 2026-12-30). The page works the words out itself with the rule above: `boxNote` in `shopify/assets/hs-journey.js`, held by `tools/preview/shop-facts.test.mjs`. It is in the source and not on the live shop.
+
+This workflow's code lives only in n8n and could not be read that day (n8n refused the request). Before the page ships, read the workflow and check that it joins the greeting, the lines and the signature with one line break each and counts to 200 the same way. If it does not, change one to match the other.

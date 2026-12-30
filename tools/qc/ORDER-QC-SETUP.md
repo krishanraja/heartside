@@ -1,5 +1,7 @@
 # Order QC on GitHub Actions: setup
 
+> **Checks a gift that is no longer sold.** This workflow looks only for "The Morning Mug", which has retired, so its two runs a day find nothing to check. The gifts on sale are covered by `tools/qc/print_file_check.py`. Whether to switch its schedule off is Krish's decision.
+
 The order check (`.github/workflows/order-qc.yml`) signs in to Shopify as the Dev Dashboard app **Heartside order QC**, installed on bnf1em-ge.myshopify.com with only `read_orders` and `write_orders`. It uses the app's client credentials: there is no long-lived token to make, copy or store.
 
 ## How it signs in

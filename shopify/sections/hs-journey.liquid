@@ -4,8 +4,9 @@
     1. this first screen (the hook),
     2. the photo (?step=photo), kept on the phone,
     3. the style (?step=look),
-    4. the tone (?step=tone), which changes the painting's scene and light, never the dog's face,
-    5. the gifts (?step=gifts), each with its colour or frame, chosen once; "Start painting" opens
+    4. the tone (?step=tone), which changes the painting's scene and light; Roast adds a wink,
+    5. the spot (?step=spot), where the dog rules the house,
+    6. the gifts (?step=gifts), each with its colour or frame, chosen once; "Start painting" opens
        the first gift's page, which paints at once and asks about the dog and the note while it
        paints (snippets/hs-journey-choose.liquid), then shows the painting on the real product.
   Behaviour lives in assets/hs-journey.js. This file holds the first screen, so it shows before
@@ -168,7 +169,7 @@
     <p class="hsj-small hsj-resume" data-hsj-resume hidden><button type="button" class="hsj-link" data-hsj-resume-go>Pick up where you left off</button> · <button type="button" class="hsj-link" data-hsj-restart>Start over</button></p>
     <div class="hsj-dock hsj-dock--pin">
       {%- if price_line != blank -%}<p class="hsj-price">{{ price_line | strip }}</p>{%- endif -%}
-      <a class="hsj-btn hs-btn-heart" href="?step=photo" data-hsj-go="photo"><span{% if words_first != 'off' %} data-fw-off{% endif %}>{{ s.start }}</span>{% if words_first != 'off' %}<span data-fw-on>See my dog painted</span>{% endif %}<svg class="hsj-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></a>
+      <a class="hsj-btn hs-btn-heart" href="?step=photo" data-hsj-go="photo"><span>{{ s.start }}</span><svg class="hsj-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></a>
     </div>
     {%- comment -%} From a photo to a gift (Krish, 3 Nov: on desktop it belongs in the carousel's section). On a phone it
       follows the first screen, as before; on desktop it fills the column under the button. {%- endcomment -%}
@@ -207,7 +208,7 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Gifts from your dog" },
     { "type": "text", "id": "headline", "label": "Headline", "default": "Your dog" },
     { "type": "text", "id": "headline_em", "label": "Headline, italic part", "default": "loves you too." },
-    { "type": "text", "id": "start", "label": "Button", "default": "Design yours in minutes" },
+    { "type": "text", "id": "start", "label": "Button", "default": "See my dog painted" },
     { "type": "text", "id": "flow_heading", "label": "Photo to gift heading", "default": "From a photo to a gift" },
     { "type": "textarea", "id": "privacy", "label": "AI privacy note", "default": "Your answers go to our writing service only to write your dog's note. Your photo stays on your device until you choose a gift." },
     { "type": "header", "content": "Retired 3 Nov (not shown)" },

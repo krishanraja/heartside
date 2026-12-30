@@ -418,7 +418,7 @@ test('the gift screen: once the last order day has passed, the Christmas line is
     await page.waitForURL(/step=tone/); await page.locator('[data-hsj-next]').click();
     await toSpot(page);
     await page.waitForSelector('[data-hsj-screen="gifts"]');
-    assert.equal(await page.locator('.hsj-when').textContent(), 'Made after you order: printing takes 2 to 5 business days, then 3 to 7 to arrive in the US.Free US shipping.');
+    assert.equal(await page.locator('.hsj-when').textContent(), 'Made after you order: printing takes 2 to 5 business days, then another 3 to 7 business days to arrive in the US.Free US shipping.');
   } finally { await ctx.close(); }
 });
 

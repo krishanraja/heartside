@@ -29,13 +29,13 @@ Lead line: **"Your dog loves you too."** The Christmas line, "This year, the dog
 
 1. Add one clear photo of the dog on heartside.io.
 2. Pick a look (style) and a feel (tone). The tones run from sentimental to Roast, where the dog teases the person it loves. Answer a few taps about the dog, such as where it rules the house.
-3. The painter paints the dog in about a minute. The buyer sees the painting on the gift before adding it to the cart.
+3. The painter paints the dog in 1 to 3 minutes. The buyer sees the painting on the gift before adding it to the cart.
 4. The paid order goes to Printful on its own, the note is added, and Printful prints and ships it. A person looks first only when the order carries an Artist's touch, a line the workflow does not know, or an address it cannot use (`n8n/SEND-TO-PRINTFUL.md`).
 
 ## Promises we can make (each one is backed by a live policy or a live system)
 
 - **Free standard shipping** on every US order, to US addresses only.
-- **Timing:** printing usually takes 2 to 5 business days, then delivery takes 3 to 7. These are typical times, not guarantees.
+- **Timing:** printing usually takes 2 to 5 business days, then delivery takes another 3 to 7 business days. These are typical times, not guarantees.
 - **Christmas 2026:** closed. The order-by date was December 4. Promise no Christmas delivery.
 - **Something wrong:** if a gift arrives misprinted, damaged or wrong, tell us within 30 days of delivery with a photo. We refund in full, shipping included, or remake it free. Nothing needs to be sent back.
 - **Cancellation:** a full refund until the order goes to print. Personalized pieces can't be returned for a change of mind after printing.
@@ -48,7 +48,7 @@ Lead line: **"Your dog loves you too."** The Christmas line, "This year, the dog
 - **It sounds like their dog.** The note is written from the owner's own answers and the breed's personality, so a Border Collie and a Poodle don't sound alike. The story behind it is a blind model test and Krish's ruling that Claude writes the note (`NOW.md`).
 - **Roast.** A tone where the dog teases the person it loves, with affection: who throws the ball badly, who steals the couch. It is shareable and funny, and it is never cruel.
 - **The gift from the dog.** People already sign cards "from the dog", and Heartside makes that real for partners, parents, best friends and dog moms and dads.
-- **Fast and easy on a phone.** One photo, a few taps, and the painting is ready in about a minute. You see it before you pay.
+- **Fast and easy on a phone.** One photo, a few taps, and the painting is ready in 1 to 3 minutes. You see it before you pay.
 - **The buyer sees it first.** The painting is on the gift before anything is added to the cart, and the buyer confirms it is their dog.
 
 ## Claims we must not make (yet)

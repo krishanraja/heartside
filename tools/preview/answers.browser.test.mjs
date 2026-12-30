@@ -32,10 +32,11 @@ before(async () => {
 });
 after(async () => { await browser.close(); server.close(); });
 
-async function open(file, {width = 360, height = 740, js = true} = {}) {
+async function open(file, {width = 360, height = 740, js = true, now = null} = {}) {
   const phone = width < 720;
   const ctx = await browser.newContext({viewport: {width, height}, hasTouch: phone, isMobile: phone, javaScriptEnabled: js});
   const page = await ctx.newPage();
+  if (now) await page.clock.setFixedTime(new Date(now));
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.route((url) => !url.href.startsWith(base) && !/^(data|blob):/.test(url.href), (r) => r.abort());
@@ -94,7 +95,7 @@ test('the article keeps its structured data, and the FAQ answer is the short ans
 });
 
 test('the library: Christmas first, every question on "All", every card there without JavaScript', async () => {
-  const {ctx, page} = await open('answers.html');
+  const {ctx, page} = await open('answers.html', {now: '2026-11-26T15:00:00Z'});
   assert.equal(await page.locator('[data-hs-lib-chip="christmas"]').getAttribute('aria-pressed'), 'true');
   const shown = () => page.$$eval('.hs-lib__item', (ls) => ls.filter((l) => !l.hidden).map((l) => l.getAttribute('data-tags')));
   const xmas = await shown();
@@ -102,6 +103,9 @@ test('the library: Christmas first, every question on "All", every card there wi
   await page.click('[data-hs-lib-chip="all"]');
   assert.equal((await shown()).length, 6);
   await ctx.close();
+  const spring = await open('answers.html', {now: '2027-01-01T15:00:00Z'});
+  assert.equal(await spring.page.locator('[data-hs-lib-chip="all"]').getAttribute('aria-pressed'), 'true', 'after 25 December the library opens on every question');
+  await spring.ctx.close();
   const plain = await open('answers.html', {js: false});
   assert.equal(await plain.page.locator('.hs-lib__item:visible').count(), 6, 'no JavaScript: every question shows');
   assert.equal(await plain.page.locator('[data-hs-lib-chips]').isVisible(), false, 'and the chips that need it stay out of the way');
