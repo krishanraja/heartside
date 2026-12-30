@@ -35,7 +35,7 @@ Lead line: **"Your dog loves you too."** The Christmas line, "This year, the dog
 ## Promises we can make (each one is backed by a live policy or a live system)
 
 - **Free standard shipping** on every US order, to US addresses only.
-- **Timing:** printing usually takes 2 to 5 business days, then delivery takes 3 to 7. These are typical times, not guarantees.
+- **Timing:** printing usually takes 2 to 5 business days, then delivery takes another 3 to 7 business days. These are typical times, not guarantees.
 - **Christmas 2026:** closed. The order-by date was December 4. Promise no Christmas delivery.
 - **Something wrong:** if a gift arrives misprinted, damaged or wrong, tell us within 30 days of delivery with a photo. We refund in full, shipping included, or remake it free. Nothing needs to be sent back.
 - **Cancellation:** a full refund until the order goes to print. Personalized pieces can't be returned for a change of mind after printing.

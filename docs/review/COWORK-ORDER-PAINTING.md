@@ -10,7 +10,7 @@ On #1013's order status page in customer accounts, the mug line shows the exampl
 
 ## Before you start
 
-- Pull branch `ccr-00dfb7a0-l0vbjn` of `krishanraja/heartside`, or `main` if Krish says it has merged.
+- Pull `main` of `krishanraja/heartside`: the app merged there.
 - You need Node 20 or later.
 - Never write a credential, the store's myshopify address or any customer detail into a file or report.
 

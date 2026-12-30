@@ -65,6 +65,8 @@ Secure credential setup uses two managed references: (1) Crypto v2 credential, f
 
 Do not substitute generic OAuth2 and assume its Bearer header is accepted: Shopify documents X-Shopify-Access-Token. The built-in Shopify OAuth credential has the right header but currently hides its grant type and broad default scope. This workflow avoids both uncertainties using managed Custom Auth and a transient token header reference. Crypto v2 and Custom Auth were verified in the actual n8n 2.43.5 tenant before the managed credentials were bound. No custom node or additional host is required by the candidate.
 
+**Before any rebuild:** the live workflow also has a failure diary node that this builder does not make, so importing a fresh build would drop it. Add it back, or leave the live workflow alone.
+
 Build/import procedure: copy checkout-image.config.json to a private configuration file; retain the private reviewed variant IDs, shop hostname and actual CDN prefix; the committed configuration uses synthetic fixtures; add cryptoCredentialId and shopifyCredentialId using metadata IDs only; set enabled=true only for the authorized runtime check; run `node n8n/build-checkout-image-workflow.mjs PRIVATE_CONFIG_PATH PRIVATE_OUTPUT_PATH`. Import the output inactive into the existing n8n Cloud tenant, bind/read back both credentials and the exact app-proxy path, then activate only under the parent's deployment authority. Never import over Buddy's typed/compose workflows. Rollback is disable the storefront flag and deactivate this separate workflow.
 
 ## Optional admission limit on the existing n8n host

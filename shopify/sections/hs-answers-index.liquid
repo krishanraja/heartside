@@ -65,8 +65,9 @@
       items.forEach(function (li) { li.hidden = tag !== 'all' && (' ' + li.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') < 0; });
     };
     chips.addEventListener('click', function (e) { var b = e.target.closest('[data-hs-lib-chip]'); if (b) pick(b.getAttribute('data-hs-lib-chip')); });
-    // Christmas first while it has questions (Krish, 3 Nov)
-    pick(chips.querySelector('[data-hs-lib-chip="christmas"]') ? 'christmas' : 'all');
+    // Christmas first while it has questions (Krish, 3 Nov), from 1 October to 25 December; the rest of the year, all
+    var d = new Date(), season = d.getMonth() >= 9 && !(d.getMonth() === 11 && d.getDate() > 25);
+    pick(season && chips.querySelector('[data-hs-lib-chip="christmas"]') ? 'christmas' : 'all');
   })(document.currentScript.previousElementSibling);
 </script>
 

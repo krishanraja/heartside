@@ -70,7 +70,7 @@
   var GIFT_ORDER = ['print', 'mug', 'blanket'];
   // the store's own published words on timing (policies/shipping-policy and the Answers article on the last
   // day to order), quoted, never improved on (Krish, 5 Nov: we never told buyers when it arrives)
-  var MAKE_TIME = 'Made after you order: printing takes 2 to 5 business days, then 3 to 7 to arrive in the US.';
+  var MAKE_TIME = 'Made after you order: printing takes 2 to 5 business days, then another 3 to 7 business days to arrive in the US.';
   // Krish, 5 Nov ("earlier date, both true"): the policy's longest times, 5 business days to print and 7 to arrive,
   // plus its own "December can add a few days", make Friday 4 December the last date both statements hold.
   // Said only until that day ends, Eastern (1796446800 is 5 Dec 2026 05:00 UTC; stale-dates.test.mjs)

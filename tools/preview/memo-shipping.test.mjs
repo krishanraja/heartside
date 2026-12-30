@@ -14,7 +14,8 @@ const engine=new Liquid();
 // the strip renders the schema defaults unless a test passes the text a store saved earlier
 // the one-line memo is what shows with the Christmas offer switched off (Krish, 3 Nov: the strip is the offer by default)
 const render=(template,deadline='',saved={})=>engine.parseAndRender(body,{template,section:{settings:{...defaults,offer_on:false,...saved,deadline}}});
-const renderOffer=(deadline='2026-12-10',saved={})=>engine.parseAndRender(body,{template:{name:'index',suffix:''},section:{settings:{...defaults,...saved,deadline}}});
+// the strip reads the clock (Christmas shows from 1 October to 25 December), so each render says its own day
+const renderOffer=(deadline='2026-12-10',saved={},day='2026-11-26')=>engine.parseAndRender(body.replace("'now' | date: '%m%d'",`'${day}' | date: '%m%d'`),{template:{name:'index',suffix:''},section:{settings:{...defaults,...saved,deadline}}});
 const msg=html=>html.match(/class="hs2-memo__msg">([^<]*)<\/span>/)[1];
 const templates=[{name:'product',suffix:'blanket-native'},{name:'product',suffix:'mug-native'},{name:'product',suffix:'portrait-native'},{name:'product',suffix:'gift'},{name:'product',suffix:'blanket-art-preview'},{name:'product',suffix:''},{name:'index',suffix:'blanket-native'},{name:'index',suffix:''},{name:'cart',suffix:''}];
 
@@ -54,4 +55,13 @@ test('by default the strip is the one Christmas offer: badge, countdown, free sh
   assert.match(await renderOffer('2026-12-10',{bundle_offer_live:true}),/Fast, free US shipping<span aria-hidden="true"> · <\/span>15% off 2 gifts, 20% off 3<\/p>/);
   // a deal line the theme editor saved before 6 Nov still leads with fast shipping (Krish, 6 Nov)
   assert.match(await renderOffer('2026-12-10',{offer_deal:'Free US shipping'}),/class="hs2-memo__deal">Fast, free US shipping<\/p>/);
+});
+test('the strip names Christmas from 1 October to 25 December, and keeps shipping and the saving all year',async()=>{
+  for(const day of ['2026-10-01','2026-12-25']) assert.match(await renderOffer('',{},day),/Christmas offer/,day);
+  for(const day of ['2026-12-26','2027-01-01','2027-05-10','2027-09-30']) {
+    const html=await renderOffer('',{bundle_offer_live:true},day);
+    assert.doesNotMatch(html,/Christmas|data-hs2-countdown/,day);
+    assert.match(html,/class="hs2-memo__deal">Fast, free US shipping<span aria-hidden="true"> · <\/span>15% off 2 gifts, 20% off 3<\/p>/,day);
+  }
+  assert.match(await renderOffer('',{offer_title:"Mother's Day offer"},'2027-05-01'),/Mother&#39;s Day offer/,'a badge line that does not name Christmas shows all year');
 });

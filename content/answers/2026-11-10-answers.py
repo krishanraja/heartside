@@ -1,13 +1,13 @@
 # The 13 Answers articles added on 10 Nov 2026 (Krish: "11 out of 10 discoverable in every way by SEO and GEO").
-# Source of truth for what was published to the store's Answers blog; facts from docs/SELLING.md.
+# The source for the next update of the store's Answers blog; facts from docs/SELLING.md. It no longer matches what
+# is published: the December 4 order date, the ended $12 card and "a person checks" are out here and still live in Shopify.
 H = 'https://heartside.io'
 MUG, BLANKET, PORTRAIT = H + '/products/your-dogs-illustrated-mug', H + '/products/your-dogs-personality-blanket', H + '/products/your-dogs-portrait'
 HOW = (f'<h2>How Heartside does it</h2><p><a href="{H}/">Heartside</a> paints your dog from one photo onto an '
        f'<a href="{MUG}">illustrated mug</a> ($45), a <a href="{BLANKET}">sherpa blanket</a> ($129) or a '
        f'<a href="{PORTRAIT}">12 × 18 inch portrait</a> ($59 unframed, $119 framed in black, white or red oak). '
        'You see the painting before it goes in your cart. Each gift carries the painting only; a short note in your dog\'s own voice '
-       'comes in the box and on a free digital card. Shipping is free on every US order. '
-       'Order by December 4 for Christmas delivery to a US address.</p>')
+       'comes in the box and on a free digital card. Shipping is free on every US order.</p>')
 def rel(*qa): return '<h2>Related questions</h2><ul>' + ''.join(f'<li><strong>{q}</strong> {a}</li>' for q, a in qa) + '</ul>'
 
 A = [
@@ -16,7 +16,7 @@ A = [
   body='<p>A custom dog mug starts with one good photo. The difference between a mug people keep on the shelf and one they use every morning is the artwork: a painting of the dog, not a photo stretched around a cup.</p>'
   '<h2>The three steps</h2><ul><li><strong>Add a photo.</strong> One dog, facing the camera, in daylight. A phone photo is fine.</li><li><strong>Choose the look and the feel.</strong> Painterly, comic book, fine ink, screenprint and more, then a tone: Sentimental, Warm, Hilarious or Roast.</li><li><strong>Check the painting.</strong> It takes about a minute, and you see it on the mug before it goes in your cart.</li></ul>'
   '<h2>What you get</h2><p>An 11 oz ceramic mug, painted all the way around, with a black, dark blue, dark green, red or pink inside, rim and handle. No words are printed on it. The note from your dog travels in the box.</p>'
-  '<h2>Why a painting beats a photo print</h2><p>A painting smooths out a busy background and odd lighting, and it holds up on a curved surface. It also looks like a gift rather than a phone snapshot.</p>'
+  '<h2>Why a painting beats a photo print</h2><p>A painting smooths out a busy background and odd lighting. It also looks like a gift rather than a phone snapshot.</p>'
   + HOW + rel(('How much is it?','$45, with free shipping on every US order.'),('Can I order two or three gifts?','Yes. Two gifts save 15% and three or more save 20%, applied automatically.'),('Can I choose the color inside?','Yes: black, dark blue, dark green, red or pink.'))),
  dict(handle='blanket-with-your-dogs-face', title="Where can I get a blanket with my dog's face on it?", tags=['answers','blanket','how-it-works','christmas'],
   summary="Heartside makes a 50 × 60 inch sherpa blanket covered in your dog's painting, made from one photo you upload. It is $129 with free US shipping, and you see the painting before you order.",
@@ -24,7 +24,7 @@ A = [
   '<h2>What it is</h2><ul><li>50 × 60 inches, with soft sherpa.</li><li>Your dog painted from your photo, in the style you choose.</li><li>No words printed on it. The note from your dog comes in the box.</li></ul>'
   '<h2>Who it suits</h2><p>The person the dog sleeps on. The couch the dog has claimed. A grandparent who misses the dog between visits.</p>'
   '<h2>Getting the photo right</h2><p>Use a clear photo where the dog fills a good part of the frame and its face is sharp. If a photo will not work, you are told why before anything is made.</p>'
-  + HOW + rel(('How much is the blanket?','$129, with free US shipping.'),('Can I see it first?','Yes. You review the painting before it goes in your cart.'),('Will it arrive by Christmas?','Order by December 4 for delivery to a US address.'))),
+  + HOW + rel(('How much is the blanket?','$129, with free US shipping.'),('Can I see it first?','Yes. You review the painting before it goes in your cart.'))),
  dict(handle='turn-a-photo-of-your-dog-into-a-painting', title='How do you turn a photo of your dog into a painted portrait?', tags=['answers','portrait','how-it-works'],
   summary='Upload a clear photo of your dog to Heartside, choose a style such as painterly, comic book or fine ink, and the painter paints it in about a minute. Order it as a 12 × 18 inch portrait, $59 unframed or $119 framed in black, white or red oak.',
   body='<p>You do not need an artist on retainer to get your dog painted. You need one good photo and a few minutes.</p>'
@@ -60,21 +60,21 @@ A = [
   '<h2>The everyday one</h2><p>An 11 oz mug, painted all the way around, black inside. It goes from the shelf to his desk and back, which means he sees the dog every morning.</p>'
   '<h2>The couch one</h2><p>A 50 × 60 inch sherpa blanket covered in the dog\'s painting, for the guy who watches the game with the dog on his feet.</p>'
   '<h2>Let the dog roast him</h2><p>Pick the Roast tone and the note teases him, gently. One customer, Christopher J. in Chicago, found out Winston thinks his husband is not great at sharing snacks.</p>'
-  + HOW + rel(('How fast does it ship?','Printing usually takes 2 to 5 business days, then delivery another 3 to 7.'),('Is there a Christmas cutoff?','Order by December 4 for delivery to a US address.'))),
+  + HOW + rel(('How fast does it ship?','Printing usually takes 2 to 5 business days, then delivery another 3 to 7 business days.'))),
  dict(handle='birthday-gift-from-the-dog', title='What can I give someone for their birthday from the dog?', tags=['answers','from-the-dog','birthday'],
   summary="Give them something with the dog painted on it, signed by the dog. A mug, a blanket or a portrait painted from the dog's photo, with a short birthday note in the dog's voice in the box, reads as if the dog went shopping.",
   body='<p>A birthday gift from the dog is one of the few that makes people laugh first and tear up second.</p>'
   '<h2>Choose the gift</h2><ul><li><strong>A mug</strong> ($45) for the coffee drinker.</li><li><strong>A blanket</strong> ($129) for the napper.</li><li><strong>A portrait</strong> ($59 unframed, $119 framed) for a milestone birthday.</li></ul>'
   '<h2>Let the dog sign it</h2><p>The note names what the dog loves about them, in the dog\'s voice, and ends with "Love," and the dog\'s name.</p>'
-  '<h2>Time it</h2><p>Each gift is made after you order. Printing usually takes 2 to 5 business days and delivery another 3 to 7, so order about two weeks ahead.</p>'
+  '<h2>Time it</h2><p>Each gift is made after you order. Printing usually takes 2 to 5 business days and delivery another 3 to 7 business days, so order about two and a half weeks ahead.</p>'
   + HOW + rel(('Can it go straight to them?','Yes. Enter their address at checkout.'),('Is there a free card?','Yes. Every gift comes with a free digital card from the dog.'))),
  dict(handle='secret-santa-gift-for-a-dog-lover-under-50', title='What is a good Secret Santa gift for a dog lover under $50?', tags=['answers','christmas','secret-santa','mug'],
-  summary="A mug with their dog painted all the way around it, $45 with free US shipping. It is personal, it is under $50, and it comes with a note from their dog in the box. Order by December 4 for Christmas.",
+  summary="A mug with their dog painted all the way around it, $45 with free US shipping. It is personal, it is under $50, and it comes with a note from their dog in the box.",
   body='<p>Secret Santa rewards the person who knows one detail about you. For a dog lover, that detail is the dog.</p>'
   '<h2>The $45 option</h2><p>Heartside\'s illustrated mug: their dog, painted from a photo, all the way around an 11 oz ceramic mug, with a colored inside, rim and handle. Shipping is free in the US.</p>'
   '<h2>Getting a photo without giving it away</h2><p>Their own posts, a team chat, or a friend. One clear photo with the dog\'s face in focus is enough.</p>'
   '<h2>Keep it a secret</h2><p>Ship it to yourself to wrap, or straight to them. The note comes from the dog, so nobody needs to know who the Santa was.</p>'
-  + HOW + rel(('What if I do not know the dog\'s habits?','Every question has a "Not sure" option, and a warm note still comes out.'),('When is the last day for Christmas?','Order by December 4 for delivery to a US address.'))),
+  + HOW + rel(('What if I do not know the dog\'s habits?','Most questions have answers to tap, and a warm note comes out of short answers.'))),
  dict(handle='gift-for-someone-who-just-got-a-puppy', title='What do you get someone who just got a puppy?', tags=['answers','puppy','from-the-dog'],
   summary="Paint the puppy before it grows. A portrait or a mug painted from a puppy photo keeps that tiny face forever, and a note from the puppy in the box makes it the first gift the dog ever gave.",
   body='<p>New puppy owners take hundreds of photos and print none of them. A painted gift turns the best one into something they keep.</p>'
@@ -88,12 +88,11 @@ A = [
   '<h2>The framed portrait</h2><p>A 12 × 18 inch portrait in black, white or red oak, painted from your favorite photo of the dog. $119 framed, or $59 unframed if you have a frame in mind.</p>'
   '<h2>The note</h2><p>In the dog\'s voice, about the two of you: who it waits for at the door, whose side of the bed it steals, the walk it loves most.</p>'
   '<h2>Make it a set</h2><p>Add a mug or a blanket and save 15% on two gifts, or 20% on three.</p>'
-  + HOW + rel(('Can the dog roast us both?','Yes. Pick the Roast tone and the dog teases, gently.'),('How long does it take?','Printing usually takes 2 to 5 business days, then delivery another 3 to 7.'))),
+  + HOW + rel(('Can the dog roast us both?','Yes. Pick the Roast tone and the dog teases, gently.'),('How long does it take?','Printing usually takes 2 to 5 business days, then delivery another 3 to 7 business days.'))),
  dict(handle='how-long-does-a-custom-dog-gift-take', title='How long does a custom dog gift take to arrive?', tags=['answers','shipping','how-it-works','christmas'],
-  summary="Printing usually takes 2 to 5 business days and US delivery another 3 to 7, so plan on one to two weeks. For Christmas, order by December 4. Shipping is free on every US order, and you get tracking by email.",
+  summary="Printing usually takes 2 to 5 business days and US delivery another 3 to 7 business days, so plan on one to two and a half weeks. Shipping is free on every US order, and you get tracking by email.",
   body='<p>Custom gifts are made after you order, so they take longer than something off a shelf. Here is the honest timeline.</p>'
   '<h2>The steps</h2><ul><li><strong>Painting:</strong> about a minute, while you are on the site.</li><li><strong>Printing:</strong> usually 2 to 5 business days.</li><li><strong>Delivery:</strong> usually 3 to 7 business days in the US.</li></ul>'
-  '<h2>Christmas</h2><p>Order by December 4 for Christmas delivery to a US address. Even at the slowest times, an order placed on December 4 arrives by December 22.</p>'
   '<h2>Tracking</h2><p>You get a tracking email when each parcel ships. Several gifts can arrive separately.</p>'
   + HOW + rel(('What if something arrives damaged?','Tell us within 30 days with a photo and we refund in full or remake it free. Nothing needs to be sent back.'),('Do you ship outside the US?','Not yet. US addresses only.'))),
  dict(handle='gift-for-mom-from-the-dog', title='What can I get my mom from the dog?', tags=['answers','from-the-dog','mom','family'],
@@ -102,5 +101,5 @@ A = [
   '<h2>What moms keep</h2><ul><li><strong>A portrait</strong> for the hallway, framed in black, white or red oak.</li><li><strong>A mug</strong> she will use every morning and show everyone who visits.</li><li><strong>A blanket</strong> for the chair the dog always takes.</li></ul>'
   '<h2>What the dog says</h2><p>The note comes in the dog\'s voice: what it notices about her, where it waits, what it loves. One customer, Jessica M. in Austin, said she "actually got emotional opening it."</p>'
   '<h2>Send it to her</h2><p>Enter her address at checkout. Shipping is free in the US.</p>'
-  + HOW + rel(('Can siblings go in together?','Yes. Two gifts save 15%, three or more save 20%.'),('Is there a card?','Every gift comes with a free digital card from the dog. A printed card is a $12 add-on until December 3.'))),
+  + HOW + rel(('Can siblings go in together?','Yes. Two gifts save 15%, three or more save 20%.'),('Is there a card?','Every gift comes with a free digital card from the dog.'))),
 ]

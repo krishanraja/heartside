@@ -23,6 +23,6 @@
 | --- | --- | --- |
 | Orders by payment status | `read_orders` | The growth engine's app has it |
 | Visits and cart additions, by an app | `read_reports`, and Shopify's approval for Level 2 protected customer data ([Shopify's page](https://shopify.dev/docs/apps/build/shopifyql/graphql-admin-api)) | The growth engine's app has neither. Krish decides whether to widen it |
-| Survey answers | The counting workflow in the survey's own pull request | Not built or switched on |
+| Survey answers | The survey's counting workflow (`n8n/build-survey-workflow.mjs`, merged in #202) | Built and not switched on |
 
 Until Krish widens that app, a session he has connected to Shopify can run the visits question, as one did on 25 December.
