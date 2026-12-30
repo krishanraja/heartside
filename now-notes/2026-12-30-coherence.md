@@ -1,4 +1,0 @@
-Status: The shop's source, documents and checks agree with each other, and Krish's four choices of 30 December are in the source. Nothing shipped: the site is paused, and the live shop keeps its old words until he reopens it. Teeinblue, the app that paints the dogs, is not installed, so nobody could order today even with the password off.
-Changed: Krish chose one date for the shop and its growth engine (29 March 2027), the exact boxed note shown before the buyer pays, a card greeting that follows the season, a painting time of 1 to 3 minutes, and one start button, "See my dog painted". Before this ships, read the note workflow in n8n and check that it shortens the note the same way.
-Next: Find the cause of the three unexplained real-buyer failures (issue #139), which needs Teeinblue back on the shop.
-North Star check (2026-12-30): holds.

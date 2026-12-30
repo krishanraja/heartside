@@ -45,6 +45,7 @@ The range is built and the shop is shut. The mug ($45), the portrait ($59 unfram
 
 Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoints are in [`docs/history/`](docs/history/README.md) for provenance only.
 
+- The shop's source, documents and checks agree with each other, and Krish's four choices of 30 December are in the source. Nothing shipped: the site is paused, and the live shop keeps its old words until he reopens it. Teeinblue, the app that paints the dogs, is not installed, so nobody could order today even with the password off. (2026-12-30)
 - **Two apps the shop needs are missing.** Shopify's list of installed apps, read on 30 December, has neither Teeinblue, which paints the dogs, nor Function Studio, which shows the buyer's own painting at checkout for $69 a month. Without Teeinblue nobody can order. Reinstalling Teeinblue is on Krish's list in Control Center.
 - **The new look is built and not live** (#210): Brygada 1918, Karla and burgundy #9E1A45, from the two brand pictures Krish approved. It is on one unpublished copy of the theme, pushed on 27 December, before the 30 December corrections. The live theme is still the 15 December push at `fc1a9ee`.
 - **The source is right and the live shop is not yet.** Krish chose on 27 December to stop saying a person checks every order (#213). The live theme, the help chat in n8n, about 20 answer articles, the shop's description and the shipping, refund and privacy policies still say it. The shipping policy and the articles still name the December 4 order date. Corrected policy words are in `content/policies/README.md`.
@@ -56,6 +57,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What changed recently
 
+- 2026-12-30 Krish chose one date for the shop and its growth engine (29 March 2027), the exact boxed note shown before the buyer pays, a card greeting that follows the season, a painting time of 1 to 3 minutes, and one start button, "See my dog painted". Before this ships, read the note workflow in n8n and check that it shortens the note the same way.
 - 2026-12-30 Everything about the shop was read against everything else. The pages now give one contact address, say the note comes in the box, count delivery in business days, and name Christmas from October to 25 December only. `tools/preview/shop-facts.test.mjs` holds the first three. Nothing shipped.
 - 2026-12-25 Three earlier rulings no longer hold in the theme source: the 2 November type system (Fraunces, DM Sans, the dog's name in stamp red), the gift page's one sans family, and the pink of the pinned button and offer strip. Krish approved the look on the two brand pictures and said the shop is part of the upgrade; he has not seen a shop page in it. The guarded theme push can now reach an unpublished theme while the store is behind its password page; for the live theme it still stops. On a phone held sideways at 844 by 390, the reveal step of the live theme almost certainly asks the buyer to approve a painting it does not draw; the source fixes the painting, the photo and the note.
 - 2026-12-27 A rebuilt look reached an unpublished theme copy (#210), and the theme check on pull requests stopped failing when one of Shopify's public files arrives broken: it asks again up to three times, then uses the copy the checker ships with (#206). Test tools only, so nothing ships to the store.
@@ -64,7 +66,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-30): find the cause of the three unexplained real-buyer failures (#139), which needs Teeinblue back on the shop.
+- Next (2026-12-30): Find the cause of the three unexplained real-buyer failures (issue #139), which needs Teeinblue back on the shop.
 - **When Krish lifts the pause, in this order:** Teeinblue reinstalled and one painting proved; the real-buyer failures explained; payments read once more; the new look approved and pushed; the help chat, articles, shop description and policies corrected; the Christmas card taken off sale. Each step that ships needs his yes.
 - **Waiting on Krish:**
   - **CoWork run:** on hold with the site. No result is recorded for the 28 October prompt, and its theme release has been overtaken by later pushes, so only its payments check and mock orders still apply. Krish gave the yes up front on 28 October; reconfirm it when the pause lifts.
