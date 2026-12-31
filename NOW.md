@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-30
-head: fec6b9d
+as_of: 2026-12-31
+head: 56a7a03
 lifecycle: live
 production_url: https://heartside.io
 state_doc: NOW.md
@@ -37,7 +37,7 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-30)
+## Where it is right now (as of 2026-12-31)
 
 The range is built and the shop is shut. The mug ($45), the portrait ($59 unframed, $119 framed) and the word-free sherpa blanket ($129) are active in Shopify at those prices (read 30 December), and the storefront password is on. No customer has bought through the site yet. The one paid order since 19 October, #1013 for $45, was Krish's own, delivered on 8 November (`n8n/MARK-FULFILLED.md`). Paid orders are sent to Printful and confirmed on their own; a person is asked only about the exceptions in `n8n/SEND-TO-PRINTFUL.md`. A fee-free test order produced a print file, never a physical sample, so make no claim about physical quality until the real blanket sample is inspected; that order is Krish's to place.
 
