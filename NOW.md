@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/heartside
 product: Heartside (heartside.io)
-as_of: 2026-12-31
-head: 56a7a03
+as_of: 2027-01-01
+head: fdc8ae3
 lifecycle: live
 production_url: https://heartside.io
 state_doc: NOW.md
@@ -37,7 +37,7 @@ Angles a writer can use:
 
 Objection it answers: "AI-written personalization is generic." The record shows the work it took to make a Border Collie and a Poodle sound different on the same answers (`fd00399`, `9aa8f98`).
 
-## Where it is right now (as of 2026-12-31)
+## Where it is right now (as of 2027-01-01)
 
 The range is built and the shop is shut. The mug ($45), the portrait ($59 unframed, $119 framed) and the word-free sherpa blanket ($129) are active in Shopify at those prices (read 30 December), and the storefront password is on. No customer has bought through the site yet. The one paid order since 19 October, #1013 for $45, was Krish's own, delivered on 8 November (`n8n/MARK-FULFILLED.md`). Paid orders are sent to Printful and confirmed on their own; a person is asked only about the exceptions in `n8n/SEND-TO-PRINTFUL.md`. A fee-free test order produced a print file, never a physical sample, so make no claim about physical quality until the real blanket sample is inspected; that order is Krish's to place.
 
@@ -48,8 +48,7 @@ Earlier handoffs, execution queues, pricing scenarios and pre-release checkpoint
 - The shop's source, documents and checks agree with each other, and Krish's four choices of 30 December are in the source. Nothing shipped: the site is paused, and the live shop keeps its old words until he reopens it. Teeinblue, the app that paints the dogs, is not installed, so nobody could order today even with the password off. (2026-12-30)
 - **Two apps the shop needs are missing.** Shopify's list of installed apps, read on 30 December, has neither Teeinblue, which paints the dogs, nor Function Studio, which shows the buyer's own painting at checkout for $69 a month. Without Teeinblue nobody can order. Reinstalling Teeinblue is on Krish's list in Control Center.
 - **The new look is built and not live** (#210): Brygada 1918, Karla and burgundy #9E1A45, from the two brand pictures Krish approved. It is on one unpublished copy of the theme, pushed on 27 December, before the 30 December corrections. The live theme is still the 15 December push at `fc1a9ee`.
-- **The source is right and the live shop is not yet.** Krish chose on 27 December to stop saying a person checks every order (#213). The live theme, the help chat in n8n, about 20 answer articles, the shop's description and the shipping, refund and privacy policies still say it. The shipping policy and the articles still name the December 4 order date. Corrected policy words are in `content/policies/README.md`.
-- **The ended Christmas card** ($12, closed December 3) is still an active product in Shopify.
+- **The source is right and the live shop is not yet.** Krish chose on 27 December to stop saying a person checks every order (#213). The live theme, the help chat in n8n, about 20 answer articles, the shop's description and the shipping, refund and privacy policies still say it. The shipping policy and the articles still name the December 4 order date. Corrected policy words are in `content/policies/README.md`. The ended Christmas card ($12, closed December 3) is also still an active product in Shopify.
 - **Built and switched off, waiting for the shop to reopen:** the words-first homepage (its test is graded B, 14 of 18, record `docs/evidence/2026-12-25-value-proposition.md`), the question after payment (`shopify/apps/thank-you-survey`), the page for the social profiles' one link (`/?view=bio`), and three emails in `content/emails/`. `tools/readback` counts visits, carts and orders; it is proved on made-up data only.
 - **No customer has bought through the shop.** From 19 October to 15 December, 543 visits from social made 1 add-to-cart and no checkout. The proposed direction is to sell what the dog says.
 - **The weekly real buyer has failed every week since 9 November** (issue #139). Until 14 December four of six failed: one was the test script's own fault, fixed in #190, and three have no known cause. Since #190 a locked store starts no buyers. The cause must be found before reopening, because it may stop real buyers too.
